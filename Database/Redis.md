@@ -1,0 +1,41 @@
+# Redis
+
+## نقش
+
+- Cache management
+- Session storage
+- Temporary data storage
+- Buffer برای ClickHouse
+
+## استفاده‌ها
+
+### 1. Caching
+
+- API response caching
+- Database query caching
+- Session caching
+
+### 2. Buffer برای ClickHouse
+
+- لاگ‌ها و آمارها در Redis ذخیره می‌شوند
+- هر 15 دقیقه یکبار به ClickHouse منتقل می‌شوند
+- استفاده از Redis Streams یا List structure
+
+### 3. Session Management
+
+- User sessions
+- Temporary tokens
+- Rate limiting counters
+
+## Configuration
+
+- Redis Cluster برای high availability
+- Redis Sentinel برای failover
+- TTL management
+
+## Monitoring
+
+- Redis Insight
+- Integration با Prometheus
+- Memory usage monitoring
+

@@ -1,0 +1,94 @@
+# صفحه اصلی سایت
+
+## هدف
+
+صفحه اصلی سایت که نقطه ورود کاربران به سیستم است.
+
+## قابلیت‌ها
+
+### 1. Landing Page
+
+- معرفی سیستم
+- ویژگی‌های کلیدی
+- Call-to-action buttons
+- Navigation menu
+
+### 2. Authentication
+
+- Login form
+- Registration (در صورت نیاز)
+- Password recovery
+- Social login options
+
+### 3. Public Information
+
+- درباره ما
+- تماس با ما
+- مستندات عمومی
+- FAQ
+
+## ساختار
+
+### Components
+
+```
+main-page/
+├── Header/
+│   ├── Navigation
+│   ├── User Menu
+│   └── Language Selector
+├── Hero Section/
+│   ├── Title
+│   ├── Description
+│   └── CTA Buttons
+├── Features Section/
+│   └── Feature Cards
+├── Footer/
+│   ├── Links
+│   └── Social Media
+└── Login Modal/
+    ├── Login Form
+    └── Registration Form
+```
+
+## تکنولوژی‌ها
+
+- **React**: UI framework
+- **TypeScript**: Type safety
+- **React Router**: Routing
+- **Material-UI**: UI components
+- **React Hook Form**: Form management
+
+## Routing
+
+```typescript
+<Routes>
+  <Route path="/" element={<HomePage />} />
+  <Route path="/about" element={<AboutPage />} />
+  <Route path="/contact" element={<ContactPage />} />
+  <Route path="/login" element={<LoginPage />} />
+  <Route path="/register" element={<RegisterPage />} />
+</Routes>
+```
+
+## State Management
+
+- **React Query**: برای server state
+- **Context API**: برای global state
+- **Local State**: برای component state
+
+## Responsive Design
+
+- **Mobile-first**: طراحی اول برای mobile
+- **Breakpoints**:
+    - Mobile: < 768px
+    - Tablet: 768px - 1024px
+    - Desktop: > 1024px
+
+## SEO
+
+- **Meta Tags**: برای SEO
+- **Structured Data**: Schema.org
+- **Sitemap**: XML sitemap
+- **Robots.txt**: برای crawlers
+

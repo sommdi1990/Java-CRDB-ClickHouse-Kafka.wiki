@@ -1,0 +1,91 @@
+# CI/CD Pipeline
+
+## نمای کلی
+
+Pipeline شامل مراحل زیر است:
+
+### 1. CI (Continuous Integration)
+
+#### مرحله 1: Code Quality
+
+- **Linting**: Checkstyle, ESLint
+- **Formatting**: Prettier, Google Java Format
+- **Code Analysis**: SonarQube
+
+#### مرحله 2: Testing
+
+- **Unit Tests**: JUnit, Jest
+- **Integration Tests**: Testcontainers
+- **Coverage**: JaCoCo, Istanbul
+
+#### مرحله 3: Build
+
+- **Backend**: Maven build
+- **Frontend**: Vite build
+- **Docker Images**: Build و push به registry
+
+#### مرحله 4: Security
+
+- **Dependency Scanning**: Snyk, OWASP Dependency Check
+- **Container Scanning**: Trivy
+- **Secret Scanning**: GitGuardian
+
+### 2. CD (Continuous Deployment)
+
+#### مرحله 1: Staging Deployment
+
+- Deploy به محیط staging
+- Smoke tests
+- Integration tests
+
+#### مرحله 2: Production Deployment
+
+- Manual approval (برای production)
+- Blue-Green deployment
+- Health checks
+- Rollback capability
+
+## ساختار Pipeline
+
+```yaml
+# .github/workflows/ci-cd.yml
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Run tests
+        run: mvn test
+      
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Build Docker image
+        run: docker build -t app:${{ github.sha }} .
+      
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to production
+        run: ./deploy.sh
+```
+
+## Tools پیشنهادی
+
+- **GitHub Actions** یا **GitLab CI/CD**
+- **Jenkins** (برای self-hosted)
+- **ArgoCD** (برای GitOps)
+- **Helm** (برای Kubernetes)
+

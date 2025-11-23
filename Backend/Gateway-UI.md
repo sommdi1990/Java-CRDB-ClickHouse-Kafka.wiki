@@ -1,0 +1,82 @@
+# Gateway UI
+
+## هدف
+
+Gateway برای APIهای مخصوص رابط کاربری با کمترین business logic.
+
+## مسئولیت‌ها
+
+### 1. API Aggregation
+
+- Aggregation از چندین microservices
+- کاهش تعداد requests از client
+- بهبود performance
+
+### 2. Response Transformation
+
+- تبدیل response format
+- Filtering unnecessary data
+- Data enrichment
+
+### 3. Caching
+
+- Caching responses
+- کاهش load روی backend services
+- بهبود response time
+
+### 4. Authentication & Authorization
+
+- JWT token validation
+- Role-based access control
+- User context management
+
+## تکنولوژی‌ها
+
+- **Spring Cloud Gateway**: API Gateway framework
+- **Spring Security**: امنیت
+- **Redis**: Caching
+- **Circuit Breaker**: Resilience
+
+## API Endpoints
+
+### Aggregated Endpoints
+
+- `GET /api/ui/dashboard` - Dashboard data aggregation
+- `GET /api/ui/user-profile` - User profile with permissions
+- `GET /api/ui/notifications` - User notifications
+
+### Proxy Endpoints
+
+- `GET /api/ui/orders` - Proxy to Order Service
+- `GET /api/ui/documents` - Proxy to Document Service
+- `GET /api/ui/reports` - Proxy to Report Service
+
+## Configuration
+
+```yaml
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: order-service
+          uri: http://order-service:8080
+          predicates:
+            - Path=/api/ui/orders/**
+        - id: document-service
+          uri: http://document-service:8080
+          predicates:
+            - Path=/api/ui/documents/**
+```
+
+## Caching Strategy
+
+- **Cache-Control**: HTTP headers
+- **Redis Cache**: برای frequently accessed data
+- **TTL Management**: مدیریت expiration
+
+## Security
+
+- **JWT Validation**: در gateway level
+- **Rate Limiting**: per user/IP
+- **CORS**: Cross-Origin Resource Sharing
+

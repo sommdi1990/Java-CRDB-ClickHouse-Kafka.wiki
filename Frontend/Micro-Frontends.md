@@ -1,0 +1,53 @@
+# معماری Micro Frontends
+
+## معرفی
+
+معماری Micro Frontends به ما امکان توسعه مستقل ماژول‌های frontend را می‌دهد.
+
+## ساختار
+
+```
+shell/                    # Container Application
+├── main-page/            # Micro Frontend 1
+├── user-panel/           # Micro Frontend 2
+└── admin-panel/          # Micro Frontend 3
+```
+
+## تکنولوژی‌ها
+
+- **Module Federation** (Webpack 5) یا **Vite Plugin Federation**
+- **Single-SPA** (جایگزین)
+- **qiankun** (جایگزین)
+
+## مزایا
+
+- توسعه مستقل
+- Deploy مستقل
+- استفاده از تکنولوژی‌های مختلف (در صورت نیاز)
+- تیم‌های مستقل
+
+## چالش‌ها
+
+- State management بین micro frontends
+- Routing
+- Shared dependencies
+- Styling conflicts
+
+## راه‌حل‌ها
+
+- استفاده از **Redux Toolkit** برای shared state
+- استفاده از **React Router** برای routing
+- استفاده از **Module Federation** برای shared dependencies
+- استفاده از **CSS Modules** یا **Styled Components** برای styling
+
+## مثال
+
+```javascript
+// shell/src/bootstrap.js
+import { mount } from 'main-page/MainPage';
+import { mount as mountUserPanel } from 'user-panel/UserPanel';
+
+mount(document.getElementById('main-page'));
+mountUserPanel(document.getElementById('user-panel'));
+```
+

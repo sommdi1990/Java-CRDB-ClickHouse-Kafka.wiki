@@ -1,0 +1,85 @@
+# Keycloak
+
+## معرفی
+
+Keycloak یک راه‌حل open-source برای Identity and Access Management است.
+
+## ویژگی‌ها
+
+- **Single Sign-On (SSO)**
+- **OAuth 2.0 / OpenID Connect**
+- **SAML 2.0**
+- **Social Login** (Google, Facebook, etc.)
+- **User Federation** (LDAP, Active Directory)
+- **Two-Factor Authentication (2FA)**
+
+## Integration با Spring Boot
+
+### Dependency
+
+```xml
+<dependency>
+    <groupId>org.keycloak</groupId>
+    <artifactId>keycloak-spring-boot-starter</artifactId>
+</dependency>
+```
+
+### Configuration
+
+```yaml
+keycloak:
+  realm: your-realm
+  auth-server-url: http://localhost:8080/auth
+  resource: your-client
+  credentials:
+    secret: your-secret
+```
+
+## جایگزین‌های پیشنهادی
+
+### 1. Auth0
+
+- **نوع**: Cloud-based (SaaS)
+- **مزایا**: Managed service، پشتیبانی عالی
+- **معایب**: هزینه بالا برای enterprise
+
+### 2. Okta
+
+- **نوع**: Enterprise-grade
+- **مزایا**: Enterprise features، امنیت بالا
+- **معایب**: هزینه بسیار بالا
+
+### 3. Ory Hydra
+
+- **نوع**: Open-source، Cloud-native
+- **مزایا**: Lightweight، Kubernetes-native
+- **معایب**: نیاز به setup بیشتر
+
+### 4. Zitadel
+
+- **نوع**: Open-source، Modern
+- **مزایا**: UI مدرن، قابلیت‌های پیشرفته
+- **معایب**: جامعه کوچک‌تر
+
+## توصیه
+
+- **Keycloak**: برای پروژه‌های open-source و self-hosted
+- **Auth0**: اگر بودجه دارید و نیاز به managed service
+- **Okta**: برای سازمان‌های بزرگ enterprise
+
+## Setup
+
+```bash
+docker run -p 8080:8080 \
+  -e KEYCLOAK_ADMIN=admin \
+  -e KEYCLOAK_ADMIN_PASSWORD=admin \
+  quay.io/keycloak/keycloak:latest \
+  start-dev
+```
+
+## Integration با سیستم
+
+- Synchronization با Infrastructure Service
+- User management integration
+- Role-based access control (RBAC)
+

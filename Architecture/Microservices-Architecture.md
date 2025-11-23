@@ -1,0 +1,142 @@
+# معماری میکروسرویس‌ها
+
+## نمای کلی
+
+این پروژه از معماری میکروسرویس استفاده می‌کند که هر سرویس مسئولیت خاص خود را دارد و به صورت مستقل deploy می‌شود.
+
+## اصول معماری میکروسرویس
+
+### 1. Service Independence
+
+- هر سرویس به صورت مستقل deploy می‌شود
+- Database per service
+- Technology independence
+
+### 2. Communication
+
+- **Synchronous**: REST API برای request/response
+- **Asynchronous**: Kafka برای event-driven communication
+- **API Gateway**: Single entry point
+
+### 3. Data Management
+
+- هر سرویس database خودش را دارد (در این پروژه: shared database با schema separation)
+- Event-driven برای data synchronization
+- CQRS pattern برای read/write separation
+
+## ساختار سرویس‌ها
+
+### Core Services
+
+1. **Infrastructure Service**
+    - امنیت و احراز هویت
+    - مدیریت کاربران
+    - زیرساخت مشترک
+
+2. **WorkFlow Service**
+    - مدیریت روندهای کاری
+    - Business Role Management
+    - Business Rules Engine
+
+3. **Report Manager Service**
+    - مدیریت گزارش‌ها
+    - JasperServer + DynamicReports
+    - گزارشات حسابداری
+
+### Gateway Services
+
+4. **UI Gateway**
+    - APIهای مخصوص UI
+    - Aggregation
+    - Response transformation
+
+5. **External Gateway**
+    - APIهای عمومی
+    - Rate limiting
+    - API versioning
+
+6. **Input Gateway**
+    - سرویس‌های ورودی
+    - Webhook management
+    - External service integration
+
+### Business Services (DDD)
+
+7. **Accounting Service**
+    - سیستم حسابداری
+    - اسناد و حساب‌ها
+    - دفاتر سالیانه
+
+8. **Domain Services**
+    - هر دامنه به صورت مستقل
+    - DDD architecture
+
+### Infrastructure Services
+
+9. **GraphQL Service**
+    - GraphQL API
+    - Query optimization
+
+10. **Messaging Service**
+    - SMS, Email, Notifications
+    - Template management
+
+11. **Document Archive Service**
+    - مدیریت اسناد
+    - Full-text search
+
+12. **eSignature Service**
+    - امضای دیجیتال
+    - Integration با سرویس‌های eSignature
+
+13. **Document Versioning Service**
+    - مدیریت نسخه‌های اسناد
+    - Version control
+
+14. **ClickHouse Manager Service**
+    - مدیریت لاگ‌ها و آمارها
+    - Analytics
+
+15. **Schedule & Event Manager Service**
+    - مدیریت Scheduleها
+    - Job scheduling
+
+## Communication Patterns
+
+### Synchronous Communication
+
+- REST API
+- GraphQL
+- gRPC (در صورت نیاز)
+
+### Asynchronous Communication
+
+- Apache Kafka
+- Event-driven architecture
+- Pub/Sub pattern
+
+## Service Discovery
+
+- **Spring Cloud Gateway**: برای routing
+- **Consul**: برای service discovery
+- **Nginx**: برای load balancing
+
+## Data Consistency
+
+- **Eventual Consistency**: بین سرویس‌ها
+- **Transactional Outbox Pattern**: برای reliable event publishing
+- **Saga Pattern**: برای distributed transactions
+
+## Deployment
+
+- **Docker**: Containerization
+- **Kubernetes**: Orchestration (در صورت نیاز)
+- **Docker Compose**: برای development
+
+## Monitoring
+
+- **Spring Boot Admin**: Application monitoring
+- **Prometheus**: Metrics
+- **Grafana**: Visualization
+- **Jaeger**: Distributed tracing
+

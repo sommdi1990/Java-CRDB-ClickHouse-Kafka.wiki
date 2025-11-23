@@ -1,0 +1,81 @@
+# Spring Boot Admin
+
+## هدف
+
+مانیتورینگ و مدیریت Spring Boot applications.
+
+## قابلیت‌ها
+
+### 1. Application Monitoring
+
+- Health status
+- Metrics
+- Logs
+- Threads
+
+### 2. Management
+
+- JMX beans
+- Environment variables
+- Configuration properties
+- Log level management
+
+### 3. Notifications
+
+- Email notifications
+- Slack notifications
+- Custom notifications
+
+## Setup
+
+### Server Configuration
+
+```yaml
+spring:
+  boot:
+    admin:
+      server:
+        url: http://localhost:9090
+```
+
+### Client Configuration
+
+```yaml
+spring:
+  boot:
+    admin:
+      client:
+        url: http://localhost:9090
+        instance:
+          name: ${spring.application.name}
+```
+
+## Features
+
+### Health Monitoring
+
+- Application health
+- Database health
+- Disk space
+- Memory usage
+
+### Metrics
+
+- JVM metrics
+- HTTP metrics
+- Custom metrics
+- Performance metrics
+
+### Logs
+
+- Real-time logs
+- Log level management
+- Log filtering
+- Log download
+
+## Security
+
+- **Authentication**: Basic auth یا OAuth
+- **Authorization**: Role-based access
+- **HTTPS**: SSL/TLS encryption
+

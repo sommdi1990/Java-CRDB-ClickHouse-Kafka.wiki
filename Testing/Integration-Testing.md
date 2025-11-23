@@ -1,0 +1,51 @@
+# Integration Testing
+
+## هدف
+
+تست integration بین components.
+
+## Types
+
+### 1. API Integration
+
+- REST API testing
+- GraphQL testing
+- Contract testing
+
+### 2. Database Integration
+
+- Repository testing
+- Transaction testing
+- Data consistency
+
+### 3. Service Integration
+
+- Microservices communication
+- Event-driven testing
+- Message queue testing
+
+## Testcontainers
+
+### Example
+
+```java
+@SpringBootTest
+@Testcontainers
+class OrderIntegrationTest {
+    @Container
+    static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:15");
+    
+    @Test
+    void shouldCreateOrder() {
+        // Integration test
+    }
+}
+```
+
+## Best Practices
+
+1. **Test Real Integrations**: تست integrations واقعی
+2. **Isolate Tests**: جداسازی tests
+3. **Fast Execution**: تست‌های سریع
+4. **Clean State**: state تمیز
+

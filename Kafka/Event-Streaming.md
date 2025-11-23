@@ -1,0 +1,84 @@
+# Event Streaming
+
+## هدف
+
+Event streaming با Kafka برای communication بین services.
+
+## Event Types
+
+### Domain Events
+
+- Business events
+- State changes
+- User actions
+
+### Integration Events
+
+- Cross-service events
+- System events
+- Notification events
+
+## Event Structure
+
+### Event Schema
+
+```json
+{
+  "eventId": "uuid",
+  "eventType": "OrderCreated",
+  "aggregateId": "order-123",
+  "timestamp": "2024-01-01T00:00:00Z",
+  "payload": {
+    // Event data
+  }
+}
+```
+
+## Producer
+
+### Spring Kafka Producer
+
+```java
+@Service
+public class EventProducer {
+    @Autowired
+    private KafkaTemplate<String, Object> kafkaTemplate;
+    
+    public void publishEvent(DomainEvent event) {
+        kafkaTemplate.send("domain-events", event);
+    }
+}
+```
+
+## Consumer
+
+### Spring Kafka Consumer
+
+```java
+@KafkaListener(topics = "domain-events")
+public void consumeEvent(DomainEvent event) {
+    // Process event
+}
+```
+
+## Event Sourcing
+
+### Event Store
+
+- Store events as source of truth
+- Replay events
+- Time travel
+
+### CQRS
+
+- Separate read and write models
+- Event-driven updates
+- Eventual consistency
+
+## Best Practices
+
+1. **Idempotency**: Consumers باید idempotent باشند
+2. **Ordering**: حفظ ترتیب events
+3. **Error Handling**: retry و dead letter queue
+4. **Monitoring**: monitoring events
+
