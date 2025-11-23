@@ -1,5 +1,13 @@
 # ClickHouse Manager Service
 
+<div align="right">
+
+[← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 مدیریت و جستجوی لاگ‌ها و آمارها در ClickHouse.
@@ -121,4 +129,12 @@ ORDER BY hour DESC
 - [Grafana ClickHouse Integration](https://grafana.com/docs/grafana/latest/datasources/clickhouse/)
 - [Redis Documentation](https://redis.io/docs/)
 - [Spring Scheduler Documentation](https://docs.spring.io/spring-framework/reference/integration/scheduling.html)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#clickhouse-manager-service) | [← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

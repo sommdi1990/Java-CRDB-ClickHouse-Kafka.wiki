@@ -1,5 +1,13 @@
 # نسخه‌گذاری (Versioning)
 
+<div align="right">
+
+[← بازگشت به CI-CD](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## استراتژی
 
 استفاده از **Semantic Versioning** (SemVer):
@@ -72,4 +80,12 @@ git push origin :refs/tags/v1.0.0
 - [Conventional Commits](https://www.conventionalcommits.org/)
 - [semantic-release Documentation](https://semantic-release.gitbook.io/semantic-release/)
 - [Keep a Changelog](https://keepachangelog.com/)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#نسخهگذاری-versioning) | [← بازگشت به CI-CD](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

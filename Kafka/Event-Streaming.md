@@ -1,5 +1,13 @@
 # Event Streaming
 
+<div align="right">
+
+[← بازگشت به Kafka](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 Event streaming با Kafka برای communication بین services.
@@ -90,4 +98,12 @@ public void consumeEvent(DomainEvent event) {
 - [CQRS Pattern](https://martinfowler.com/bliki/CQRS.html)
 - [Idempotency Pattern](https://restfulapi.net/idempotent-rest-apis/)
 - [Dead Letter Queue Pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#event-streaming) | [← بازگشت به Kafka](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

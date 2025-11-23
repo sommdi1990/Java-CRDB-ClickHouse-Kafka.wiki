@@ -1,5 +1,13 @@
 # Web Responsive & PWA
 
+<div align="right">
+
+[← بازگشت به Frontend](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 پیاده‌سازی Web Responsive و Progressive Web App (PWA) برای دسترسی بهینه از موبایل و تبلت.
@@ -181,4 +189,12 @@ const subscription = await registration.pushManager.subscribe({
 - [Lighthouse Documentation](https://developer.chrome.com/docs/lighthouse/)
 - [Responsive Design Guidelines](https://web.dev/responsive-web-design-basics/)
 - [Mobile-First Design](https://www.smashingmagazine.com/2012/07/responsive-web-design-guidelines-tutorials/)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#web-responsive--pwa) | [← بازگشت به Frontend](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

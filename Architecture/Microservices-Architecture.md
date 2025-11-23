@@ -1,5 +1,13 @@
 # معماری میکروسرویس‌ها
 
+<div align="right">
+
+[← بازگشت به Architecture](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## نمای کلی
 
 این پروژه از معماری میکروسرویس استفاده می‌کند که هر سرویس مسئولیت خاص خود را دارد و به صورت مستقل deploy می‌شود.
@@ -148,4 +156,12 @@
 - [API Gateway Pattern](https://microservices.io/patterns/apigateway.html)
 - [Event-Driven Architecture](https://martinfowler.com/articles/201701-event-driven.html)
 - [Distributed Tracing](https://opentracing.io/)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#معماری-میکروسرویسها) | [← بازگشت به Architecture](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

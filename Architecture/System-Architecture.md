@@ -1,5 +1,13 @@
 # معماری کلی سیستم
 
+<div align="right">
+
+[← بازگشت به Architecture](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## نمای کلی
 
 سیستم با معماری میکروسرویس طراحی شده است که شامل لایه‌های زیر می‌شود:
@@ -66,4 +74,12 @@ Response
 - [Event-Driven Architecture](https://martinfowler.com/articles/201701-event-driven.html)
 - [Caching Strategies](https://aws.amazon.com/caching/best-practices/)
 - [Redis Documentation](https://redis.io/docs/)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#معماری-کلی-سیستم) | [← بازگشت به Architecture](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

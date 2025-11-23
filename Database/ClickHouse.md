@@ -1,5 +1,13 @@
 # ClickHouse
 
+<div align="right">
+
+[← بازگشت به Database](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## نقش
 
 دیتابیس تحلیلی برای لاگ‌ها و آمارها که همه ماژول‌ها به صورت یکپارچه از آن استفاده می‌کنند.
@@ -43,4 +51,12 @@
 - [ClickHouse Performance Tuning](https://clickhouse.com/docs/en/guides/improving-query-performance/)
 - [Grafana ClickHouse Integration](https://grafana.com/docs/grafana/latest/datasources/clickhouse/)
 - [ClickHouse Admin UI](https://github.com/ClickHouse/ClickHouse/tree/master/programs/server)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#clickhouse) | [← بازگشت به Database](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

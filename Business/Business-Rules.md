@@ -1,5 +1,13 @@
 # قواعد تجاری
 
+<div align="right">
+
+[← بازگشت به Business](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 قواعد تجاری و business logic در سیستم.
@@ -69,4 +77,12 @@ end
 - [Business Rules Engine](https://en.wikipedia.org/wiki/Business_rules_engine)
 - [Rule-Based Systems](https://en.wikipedia.org/wiki/Rule-based_system)
 - [Drools Examples](https://www.drools.org/learn/examples.html)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#قواعد-تجاری) | [← بازگشت به Business](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

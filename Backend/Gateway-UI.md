@@ -1,5 +1,13 @@
 # Gateway UI
 
+<div align="right">
+
+[← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 Gateway برای APIهای مخصوص رابط کاربری با کمترین business logic.
@@ -89,4 +97,12 @@ spring:
 - [Resilience4j Documentation](https://resilience4j.readme.io/) - Circuit Breaker
 - [API Gateway Pattern](https://microservices.io/patterns/apigateway.html)
 - [CORS Documentation](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#gateway-ui) | [← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

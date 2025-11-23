@@ -1,5 +1,13 @@
 # مدیریت کاربران
 
+<div align="right">
+
+[← بازگشت به Security](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 مدیریت کاربران و پروفایل‌ها در سیستم.
@@ -72,4 +80,12 @@ public class UserService {
 - [Spring Security Documentation](https://spring.io/projects/spring-security)
 - [Password Policy Best Practices](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
 - [Account Lockout Strategies](https://owasp.org/www-community/controls/Account_Lockout)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#مدیریت-کاربران) | [← بازگشت به Security](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

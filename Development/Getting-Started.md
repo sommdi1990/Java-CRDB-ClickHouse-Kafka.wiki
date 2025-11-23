@@ -1,5 +1,13 @@
 # راهنمای شروع
 
+<div align="right">
+
+[← بازگشت به Development](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## پیش‌نیازها
 
 ### نرم‌افزارهای مورد نیاز
@@ -125,4 +133,12 @@ docker-compose restart
 - مطالعه [استانداردهای کدنویسی](./Coding-Standards.md)
 - مطالعه [Git Workflow](./Git-Workflow.md)
 - مطالعه [API Documentation](./API-Documentation.md)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#راهنمای-شروع) | [← بازگشت به Development](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

@@ -1,5 +1,13 @@
 # SSL/TLS
 
+<div align="right">
+
+[← بازگشت به Nginx](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 پیکربندی SSL/TLS در Nginx.
@@ -55,4 +63,12 @@ certbot renew --dry-run
 - [SSL Labs SSL Test](https://www.ssllabs.com/ssltest/)
 - [Mozilla SSL Configuration Generator](https://ssl-config.mozilla.org/)
 - [HSTS Documentation](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#ssltls) | [← بازگشت به Nginx](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

@@ -1,5 +1,13 @@
 # استانداردهای کدنویسی
 
+<div align="right">
+
+[← بازگشت به Development](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 استانداردهای کدنویسی برای consistency.
@@ -49,4 +57,12 @@
 - [ESLint Documentation](https://eslint.org/)
 - [Prettier Documentation](https://prettier.io/)
 - [TypeScript Documentation](https://www.typescriptlang.org/docs/)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#استانداردهای-کدنویسی) | [← بازگشت به Development](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

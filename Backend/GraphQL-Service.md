@@ -1,5 +1,13 @@
 # GraphQL Service
 
+<div align="right">
+
+[← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 ارائه APIهای GraphQL برای کوئری‌های پیشرفته و انعطاف‌پذیر در تمام سرویس‌ها و گزارش‌ها.
@@ -118,4 +126,12 @@ type Report {
 - [GraphQL Tools Documentation](https://www.graphql-tools.com/docs/introduction)
 - [Apollo GraphQL](https://www.apollographql.com/docs/) - GraphQL platform
 - [GraphQL Tutorial](https://graphql.org/learn/)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#graphql-service) | [← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

@@ -1,5 +1,13 @@
 # پنل کاربران
 
+<div align="right">
+
+[← بازگشت به Frontend](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 پنل کاربران با دسترسی بر اساس نقش کاربر.
@@ -117,4 +125,12 @@ const { data, isLoading } = useGetDocumentsQuery({
 - [React Documentation](https://react.dev/)
 - [TypeScript Documentation](https://www.typescriptlang.org/docs/)
 - [Role-Based Access Control](https://en.wikipedia.org/wiki/Role-based_access_control)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#پنل-کاربران) | [← بازگشت به Frontend](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

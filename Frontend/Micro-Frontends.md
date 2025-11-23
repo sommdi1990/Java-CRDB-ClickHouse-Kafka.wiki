@@ -1,5 +1,13 @@
 # معماری Micro Frontends
 
+<div align="right">
+
+[← بازگشت به Frontend](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## معرفی
 
 معماری Micro Frontends به ما امکان توسعه مستقل ماژول‌های frontend را می‌دهد.
@@ -59,4 +67,12 @@ mountUserPanel(document.getElementById('user-panel'));
 - [Micro Frontends Guide](https://micro-frontends.org/)
 - [Webpack Module Federation](https://webpack.js.org/concepts/module-federation/)
 - [Vite Plugin Federation](https://github.com/originjs/vite-plugin-federation)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#معماری-micro-frontends) | [← بازگشت به Frontend](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

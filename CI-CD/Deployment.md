@@ -1,5 +1,13 @@
 # Deployment
 
+<div align="right">
+
+[← بازگشت به CI-CD](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 استراتژی deployment برای production environment.
@@ -130,4 +138,12 @@ readinessProbe:
 - [Blue-Green Deployment](https://martinfowler.com/bliki/BlueGreenDeployment.html)
 - [Canary Deployment](https://martinfowler.com/bliki/CanaryRelease.html)
 - [Health Checks Best Practices](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#deployment) | [← بازگشت به CI-CD](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

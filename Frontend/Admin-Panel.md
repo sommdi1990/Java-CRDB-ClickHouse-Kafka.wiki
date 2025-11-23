@@ -1,5 +1,13 @@
 # پنل مدیران
 
+<div align="right">
+
+[← بازگشت به Frontend](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 پنل مدیران با دسترسی کامل و مدیریت سیستم.
@@ -125,4 +133,12 @@ const [updateRole] = useUpdateUserRoleMutation();
 - [React Query Documentation](https://tanstack.com/query/latest)
 - [Admin Panel Best Practices](https://www.smashingmagazine.com/2016/11/comprehensive-guide-building-admin-panels/)
 - [Two-Factor Authentication](https://www.okta.com/identity-101/what-is-two-factor-authentication/)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#پنل-مدیران) | [← بازگشت به Frontend](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

@@ -13,6 +13,7 @@
 - [CockroachDB](CockroachDB)
 - [ClickHouse](ClickHouse)
 - [Redis](Redis)
+- [Flyway](Flyway) - Database Migration
 
 ---
 
@@ -23,6 +24,7 @@
 - **CockroachDB**: دیتابیس اصلی برای ذخیره‌سازی داده‌های تراکنشی
 - **ClickHouse**: دیتابیس تحلیلی برای لاگ‌ها و آمارها
 - **Redis**: Cache و Buffer برای بهبود عملکرد
+- **Flyway**: ابزار مدیریت migration دیتابیس برای مدیریت تغییرات schema
 
 ---
 

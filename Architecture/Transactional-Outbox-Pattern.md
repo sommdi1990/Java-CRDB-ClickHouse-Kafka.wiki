@@ -1,5 +1,13 @@
 # Transactional Outbox Pattern
 
+<div align="right">
+
+[← بازگشت به Architecture](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## مشکل Dual-Write
 
 ### تعریف مشکل
@@ -298,4 +306,12 @@ public class OutboxEvent {
 - [Saga Pattern](https://microservices.io/patterns/data/saga.html)
 - [Distributed Transactions](https://martinfowler.com/articles/patterns-of-distributed-systems/)
 - [Spring Kafka Documentation](https://docs.spring.io/spring-kafka/reference/html/)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#transactional-outbox-pattern) | [← بازگشت به Architecture](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

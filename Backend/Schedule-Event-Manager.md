@@ -1,5 +1,13 @@
 # Schedule & Event Manager Service
 
+<div align="right">
+
+[← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 مدیریت Scheduleها و Eventها با استفاده از تقویم برای اجرای خودکار تسک‌ها.
@@ -165,4 +173,12 @@ public class Event {
 - [Persian Calendar Libraries](https://github.com/ilius/starcal)
 - [iCal Specification](https://icalendar.org/)
 - [RFC 5545 - iCalendar](https://datatracker.ietf.org/doc/html/rfc5545)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#schedule--event-manager-service) | [← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

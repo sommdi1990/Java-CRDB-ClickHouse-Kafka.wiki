@@ -1,5 +1,13 @@
 # Docker Compose
 
+<div align="right">
+
+[← بازگشت به Docker](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 Orchestration تمام services با Docker Compose.
@@ -139,4 +147,12 @@ docker-compose up -d --scale service-name=3
 - [Docker Networking](https://docs.docker.com/network/)
 - [Docker Volumes](https://docs.docker.com/storage/volumes/)
 - [Docker Best Practices](https://docs.docker.com/develop/dev-best-practices/)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#docker-compose) | [← بازگشت به Docker](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

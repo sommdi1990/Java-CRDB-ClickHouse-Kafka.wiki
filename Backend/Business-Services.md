@@ -1,5 +1,13 @@
 # Business Services (DDD)
 
+<div align="right">
+
+[← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 سرویس‌های دامنه‌محور که با استفاده از معماری DDD پیاده‌سازی شده‌اند.
@@ -116,4 +124,12 @@ public class DocumentApplicationService {
 - [Spring Data JPA Documentation](https://spring.io/projects/spring-data-jpa)
 - [GraphQL Documentation](https://graphql.org/learn/)
 - [gRPC Documentation](https://grpc.io/docs/)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#business-services-ddd) | [← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

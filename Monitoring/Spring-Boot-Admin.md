@@ -1,5 +1,13 @@
 # Spring Boot Admin
 
+<div align="right">
+
+[← بازگشت به Monitoring](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 مانیتورینگ و مدیریت Spring Boot applications.
@@ -86,4 +94,12 @@ spring:
 - [Spring Boot Actuator Documentation](https://docs.spring.io/spring-boot/docs/current/reference/html/actuator.html)
 - [JMX Documentation](https://docs.oracle.com/javase/tutorial/jmx/)
 - [Application Monitoring Best Practices](https://www.datadoghq.com/knowledge-center/monitoring/)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#spring-boot-admin) | [← بازگشت به Monitoring](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

@@ -1,5 +1,13 @@
 # Document Archive Service
 
+<div align="right">
+
+[← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 آرشیو و مدیریت اسناد، داکیومنت‌ها، نامه‌ها، عکس‌ها و فایل‌ها با قابلیت full-text search و versioning.
@@ -157,4 +165,12 @@ document-archive:
 - [Tesseract OCR Documentation](https://github.com/tesseract-ocr/tesseract)
 - [PDFBox Documentation](https://pdfbox.apache.org/)
 - [Object Storage Best Practices](https://www.min.io/resources/docs/Object-Storage-Checklist)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#document-archive-service) | [← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

@@ -1,5 +1,13 @@
 # Accounting Service
 
+<div align="right">
+
+[← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 سیستم حسابداری کامل با مدیریت اسناد، حساب‌ها و دفاتر سالیانه.
@@ -228,4 +236,12 @@ Accounting Domain
 - [DynamicReports Documentation](https://www.dynamicreports.org/documentation)
 - [Accounting Principles](https://www.accountingcoach.com/accounting-basics/explanation)
 - [Double-Entry Bookkeeping](https://www.investopedia.com/terms/d/double-entry.asp)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#accounting-service) | [← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

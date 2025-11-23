@@ -1,5 +1,13 @@
 # گزارش‌های مدیریتی
 
+<div align="right">
+
+[← بازگشت به Business](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 گزارش‌های مدیریتی و executive reports.
@@ -55,4 +63,12 @@
 - [Business Intelligence](https://en.wikipedia.org/wiki/Business_intelligence)
 - [Financial Reporting](https://www.investopedia.com/terms/f/financial-statements.asp)
 - [KPI Dashboards](https://www.klipfolio.com/resources/articles/what-is-a-kpi-dashboard)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#گزارشهای-مدیریتی) | [← بازگشت به Business](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

@@ -1,5 +1,13 @@
 # CI/CD Pipeline
 
+<div align="right">
+
+[← بازگشت به CI-CD](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## نمای کلی
 
 Pipeline شامل مراحل زیر است:
@@ -100,4 +108,12 @@ jobs:
 - [SonarQube Documentation](https://docs.sonarqube.org/)
 - [Trivy Documentation](https://aquasecurity.github.io/trivy/)
 - [Snyk Documentation](https://docs.snyk.io/)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#cicd-pipeline) | [← بازگشت به CI-CD](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

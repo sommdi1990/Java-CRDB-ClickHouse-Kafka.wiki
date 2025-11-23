@@ -44,6 +44,7 @@
 - **Backend**: Java Spring Boot با معماری DDD
 - **Frontend**: React + TypeScript با معماری Micro Frontends
 - **Database**: CockroachDB (اصلی) + ClickHouse (تحلیلی) + Redis (کش)
+- **Database Migration**: Flyway برای مدیریت schema و migrations
 - **Messaging**: Apache Kafka
 - **Security**: Keycloak
 - **Monitoring**: Grafana + Prometheus + Spring Boot Admin
@@ -189,6 +190,7 @@
 - **Keycloak**: Identity and Access Management
 - **Spring Boot Admin**: Application monitoring
 - **Grafana + Prometheus**: Metrics and Logging
+- **Flyway**: Database migration و schema versioning
 
 ---
 
@@ -241,6 +243,7 @@
 - استفاده از **CockroachDB Cloud** برای production
 - استفاده از **pgAdmin** یا **DBeaver** برای مدیریت
 - پیاده‌سازی **Connection Pooling** (HikariCP)
+- استفاده از **Flyway** برای database migrations و schema management
 
 ### 3.4. Database: ClickHouse
 
@@ -1089,16 +1092,22 @@ public class OutboxPoller {
 
 **راه‌حل:**
 
-- **Database Migrations**: Flyway, Liquibase
-- **Backward Compatibility**: Versioning
+- **Database Migrations**: Flyway برای مدیریت version-controlled migrations
+- **Backward Compatibility**: Versioning و backward compatible changes
 - **Feature Flags**: برای gradual rollout
 - **Blue-Green Deployment**: Zero-downtime deployment
 
 **پیاده‌سازی:**
 
-- Flyway برای database migrations
-- Schema versioning
-- Backward compatible changes
+- **Flyway** برای database migrations:
+    - Version-controlled migration scripts
+    - Automatic migration execution در Spring Boot
+    - Support برای multiple schemas (CockroachDB)
+    - Migration history tracking
+    - Integration با CI/CD pipeline
+- Schema versioning با naming convention واضح
+- Backward compatible changes برای zero-downtime deployments
+- Testing migrations در staging environment قبل از production
 
 ### 15.8. مشکل: Event Ordering
 

@@ -1,5 +1,13 @@
 # Multi-stage Builds
 
+<div align="right">
+
+[← بازگشت به Docker](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 کاهش اندازه Docker images و افزایش امنیت با multi-stage builds.
@@ -63,4 +71,12 @@ ENTRYPOINT ["java", "-jar", "app.jar"]
 - [.dockerignore Documentation](https://docs.docker.com/engine/reference/builder/#dockerignore-file)
 - [Alpine Linux](https://alpinelinux.org/) - Minimal base images
 - [Distroless Images](https://github.com/GoogleContainerTools/distroless)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#multi-stage-builds) | [← بازگشت به Docker](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

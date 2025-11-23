@@ -1,5 +1,13 @@
 # Git Workflow
 
+<div align="right">
+
+[← بازگشت به Development](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 Git workflow برای collaboration.
@@ -71,4 +79,12 @@ footer
 - [GitHub Flow](https://docs.github.com/en/get-started/quickstart/github-flow)
 - [Conventional Commits](https://www.conventionalcommits.org/)
 - [Pull Request Best Practices](https://github.com/blog/1943-how-to-write-the-perfect-pull-request)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#git-workflow) | [← بازگشت به Development](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

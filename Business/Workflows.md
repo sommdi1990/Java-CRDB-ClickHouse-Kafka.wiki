@@ -1,5 +1,13 @@
 # روندهای کاری
 
+<div align="right">
+
+[← بازگشت به Business](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 روندهای کاری و workflowها در سیستم.
@@ -61,4 +69,12 @@
 - [BPMN 2.0 Specification](https://www.omg.org/spec/BPMN/2.0/)
 - [Workflow Patterns](https://www.workflowpatterns.com/)
 - [Business Process Management](https://en.wikipedia.org/wiki/Business_process_management)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#روندهای-کاری) | [← بازگشت به Business](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

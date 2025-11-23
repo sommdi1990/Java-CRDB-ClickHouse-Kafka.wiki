@@ -1,5 +1,13 @@
 # معماری امنیت
 
+<div align="right">
+
+[← بازگشت به Architecture](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## نمای کلی
 
 معماری امنیت این پروژه بر اساس چند لایه امنیتی طراحی شده است.
@@ -148,4 +156,12 @@
 - [ISO 27001](https://www.iso.org/isoiec-27001-information-security.html)
 - [JWT.io](https://jwt.io/)
 - [OAuth 2.0 Specification](https://oauth.net/2/)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#معماری-امنیت) | [← بازگشت به Architecture](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

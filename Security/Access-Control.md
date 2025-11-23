@@ -1,5 +1,13 @@
 # مدیریت دسترسی‌ها
 
+<div align="right">
+
+[← بازگشت به Security](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 مدیریت دسترسی‌ها و permissions در سیستم.
@@ -97,4 +105,12 @@ public class AdminController {
 - [RBAC Pattern](https://en.wikipedia.org/wiki/Role-based_access_control)
 - [Principle of Least Privilege](https://en.wikipedia.org/wiki/Principle_of_least_privilege)
 - [Access Control Best Practices](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#مدیریت-دسترسیها) | [← بازگشت به Security](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

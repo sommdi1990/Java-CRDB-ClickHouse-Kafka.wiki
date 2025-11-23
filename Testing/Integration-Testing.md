@@ -1,5 +1,13 @@
 # Integration Testing
 
+<div align="right">
+
+[← بازگشت به Testing](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 تست integration بین components.
@@ -55,4 +63,12 @@ class OrderIntegrationTest {
 - [Integration Testing Best Practices](https://www.guru99.com/integration-testing.html)
 - [Contract Testing](https://docs.pact.io/)
 - [API Testing](https://www.postman.com/api-testing/)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#integration-testing) | [← بازگشت به Testing](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

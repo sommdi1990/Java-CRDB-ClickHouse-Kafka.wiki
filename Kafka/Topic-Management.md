@@ -1,5 +1,13 @@
 # Topic Management
 
+<div align="right">
+
+[← بازگشت به Kafka](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 مدیریت Topics در Kafka.
@@ -71,4 +79,12 @@ kafka:
 - [Kafdrop Documentation](https://github.com/obsidiandynamics/kafdrop)
 - [Confluent Control Center](https://docs.confluent.io/platform/current/control-center/index.html)
 - [Kafka Best Practices](https://kafka.apache.org/documentation/#bestPractices)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#topic-management) | [← بازگشت به Kafka](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

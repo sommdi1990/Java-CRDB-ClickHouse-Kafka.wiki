@@ -11,25 +11,21 @@
 ## فهرست مطالب
 
 ### Core Services
-
 - [پروژه Infrastructure](Infrastructure)
 - [پروژه WorkFlow](WorkFlow)
 - [پروژه Report Manager](Report-Manager)
 - [پروژه Accounting Service](Accounting-Service)
 
 ### Gateway Services
-
 - [Gateway UI](Gateway-UI)
 - [Gateway External](Gateway-External)
 - [Gateway Input](Gateway-Input)
 
 ### Business Services
-
 - [Business Services (DDD)](Business-Services)
 - [GraphQL Service](GraphQL-Service)
 
 ### Infrastructure Services
-
 - [Messaging Service](Messaging-Service)
 - [Document Archive Service](Document-Archive-Service)
 - [eSignature Service](eSignature-Service)

@@ -1,5 +1,13 @@
 # استراتژی تست
 
+<div align="right">
+
+[← بازگشت به Testing](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 استراتژی کلی تست برای پروژه.
@@ -74,4 +82,12 @@
 - [Test Strategy Guide](https://www.atlassian.com/continuous-delivery/software-testing/test-strategy)
 - [Test Coverage](https://en.wikipedia.org/wiki/Code_coverage)
 - [Mutation Testing](https://en.wikipedia.org/wiki/Mutation_testing)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#استراتژی-تست) | [← بازگشت به Testing](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

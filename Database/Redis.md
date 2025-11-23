@@ -1,5 +1,13 @@
 # Redis
 
+<div align="right">
+
+[← بازگشت به Database](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## نقش
 
 - Cache management
@@ -49,4 +57,12 @@
 - [Redis Sentinel](https://redis.io/docs/manual/sentinel/)
 - [Redis Cluster](https://redis.io/docs/manual/scaling/)
 - [Redis Insight](https://redis.io/insight/)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#redis) | [← بازگشت به Database](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

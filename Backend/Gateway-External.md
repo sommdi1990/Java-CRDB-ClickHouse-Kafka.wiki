@@ -1,5 +1,13 @@
 # Gateway External
 
+<div align="right">
+
+[← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 Gateway برای APIهای عمومی که به سیستم‌های خارجی ارائه می‌شود.
@@ -91,4 +99,12 @@ public class ApiKey {
 - [API Versioning Best Practices](https://restfulapi.net/versioning/)
 - [Rate Limiting Strategies](https://konghq.com/blog/how-to-design-a-scalable-rate-limiting-algorithm)
 - [API Key Management](https://www.okta.com/identity-101/api-keys/)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#gateway-external) | [← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

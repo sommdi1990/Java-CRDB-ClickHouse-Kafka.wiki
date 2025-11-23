@@ -1,5 +1,13 @@
 # Docker Security
 
+<div align="right">
+
+[← بازگشت به Docker](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## Best Practices
 
 ### 1. Base Images
@@ -86,4 +94,12 @@ read_only: true
 - [Trivy Documentation](https://aquasecurity.github.io/trivy/)
 - [Snyk Documentation](https://docs.snyk.io/)
 - [OWASP Docker Security](https://owasp.org/www-project-docker-top-10/)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#docker-security) | [← بازگشت به Docker](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

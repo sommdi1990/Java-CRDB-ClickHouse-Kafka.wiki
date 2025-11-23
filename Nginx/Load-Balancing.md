@@ -1,5 +1,13 @@
 # Load Balancing
 
+<div align="right">
+
+[← بازگشت به Nginx](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 Load balancing با Nginx.
@@ -69,4 +77,12 @@ upstream backend {
 - [Load Balancing Algorithms](https://www.nginx.com/resources/glossary/load-balancing/)
 - [Session Persistence](https://www.nginx.com/products/nginx/load-balancing/#session-persistence)
 - [Health Checks in Nginx](https://nginx.org/en/docs/http/ngx_http_upstream_hc_module.html)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#load-balancing) | [← بازگشت به Nginx](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

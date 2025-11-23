@@ -1,5 +1,13 @@
 # Grafana
 
+<div align="right">
+
+[← بازگشت به Monitoring](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 Visualization و monitoring metrics و logs.
@@ -91,4 +99,12 @@ grafana:
 - [Grafana Plugins](https://grafana.com/grafana/plugins/)
 - [Prometheus Data Source](https://grafana.com/docs/grafana/latest/datasources/prometheus/)
 - [ClickHouse Data Source](https://grafana.com/docs/grafana/latest/datasources/clickhouse/)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#grafana) | [← بازگشت به Monitoring](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

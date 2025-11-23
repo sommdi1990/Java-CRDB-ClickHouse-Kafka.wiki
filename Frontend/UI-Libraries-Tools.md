@@ -1,5 +1,13 @@
 # UI Libraries & Tools
 
+<div align="right">
+
+[← بازگشت به Frontend](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## معرفی
 
 این مستندات کتابخانه‌ها و ابزارهای UI استفاده شده در پروژه را پوشش می‌دهد.
@@ -235,4 +243,12 @@ export const Primary = {
 - [Redux Toolkit Documentation](https://redux-toolkit.js.org/)
 - [Zustand Documentation](https://zustand-demo.pmnd.rs/)
 - [Axios Documentation](https://axios-http.com/docs/intro)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#ui-libraries--tools) | [← بازگشت به Frontend](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

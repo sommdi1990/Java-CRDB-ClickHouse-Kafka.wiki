@@ -159,7 +159,6 @@
 ## 🛠️ تکنولوژی‌های کلیدی
 
 ### Backend
-
 - **Java Spring Boot 3.2.x** - Framework اصلی
 - **Spring Security** - امنیت
 - **Spring Cloud** - میکروسرویس
@@ -170,7 +169,6 @@
 - **Keycloak** - Identity & Access Management
 
 ### Frontend
-
 - **React 18+** - کتابخانه UI
 - **TypeScript** - Type safety
 - **Vite** - Build tool
@@ -179,13 +177,11 @@
 - **Micro Frontends** - معماری frontend
 
 ### Databases
-
 - **CockroachDB** - دیتابیس اصلی
 - **ClickHouse** - دیتابیس تحلیلی
 - **Redis** - Cache و Buffer
 
 ### Infrastructure
-
 - **Docker** - Containerization
 - **Nginx** - Reverse Proxy
 - **Grafana + Prometheus** - Monitoring
@@ -208,7 +204,6 @@
 ## 📞 تماس
 
 برای سوالات و پشتیبانی:
-
 - 📧 Issues: GitHub Issues
 - 📖 Wiki: [مستندات کامل](Home)
 

@@ -1,5 +1,13 @@
 # صفحه اصلی سایت
 
+<div align="right">
+
+[← بازگشت به Frontend](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 صفحه اصلی سایت که نقطه ورود کاربران به سیستم است.
@@ -102,4 +110,12 @@ main-page/
 - [React Query Documentation](https://tanstack.com/query/latest)
 - [SEO Best Practices](https://developers.google.com/search/docs/beginner/seo-starter-guide)
 - [Schema.org](https://schema.org/) - Structured data
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#صفحه-اصلی-سایت) | [← بازگشت به Frontend](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

@@ -1,5 +1,13 @@
 # Mobile Application
 
+<div align="right">
+
+[← بازگشت به Frontend](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 توسعه Mobile Application با استفاده از React Native یا PWA برای دسترسی به سیستم از طریق موبایل.
@@ -166,4 +174,12 @@ npx create-react-app pwa-app
 - [Appium Documentation](https://appium.io/docs/en/latest/)
 - [CodePush Documentation](https://docs.microsoft.com/en-us/appcenter/distribution/codepush/)
 - [PWA Documentation](https://web.dev/progressive-web-apps/)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#mobile-application) | [← بازگشت به Frontend](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

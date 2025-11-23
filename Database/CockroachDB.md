@@ -1,5 +1,13 @@
 # CockroachDB
 
+<div align="right">
+
+[← بازگشت به Database](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## نقش
 
 دیتابیس اصلی سیستم که همه ماژول‌ها به صورت یکپارچه از آن استفاده می‌کنند.
@@ -43,4 +51,12 @@
 - [PostgreSQL Compatibility](https://www.cockroachlabs.com/docs/stable/postgresql-compatibility.html)
 - [HikariCP Documentation](https://github.com/brettwooldridge/HikariCP)
 - [Database Design Best Practices](https://www.cockroachlabs.com/docs/stable/performance-best-practices-overview.html)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#cockroachdb) | [← بازگشت به Database](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

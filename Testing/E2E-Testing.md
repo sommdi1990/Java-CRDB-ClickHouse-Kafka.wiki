@@ -1,5 +1,13 @@
 # E2E Testing
 
+<div align="right">
+
+[← بازگشت به Testing](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 تست end-to-end scenarios.
@@ -46,4 +54,12 @@
 - [Selenium Documentation](https://www.selenium.dev/documentation/)
 - [E2E Testing Best Practices](https://kentcdodds.com/blog/common-mistakes-with-react-testing-library)
 - [Test Automation](https://www.guru99.com/test-automation.html)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#e2e-testing) | [← بازگشت به Testing](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

@@ -1,5 +1,13 @@
 # معماری DDD (Domain-Driven Design)
 
+<div align="right">
+
+[← بازگشت به Architecture](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## معرفی
 
 این پروژه از معماری Domain-Driven Design (DDD) برای business services استفاده می‌کند.
@@ -216,4 +224,12 @@ public interface DocumentRepository {
 - [Repository Pattern](https://martinfowler.com/eaaCatalog/repository.html)
 - [CQRS Pattern](https://martinfowler.com/bliki/CQRS.html)
 - [Event Sourcing](https://martinfowler.com/eaaDev/EventSourcing.html)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#معماری-ddd-domain-driven-design) | [← بازگشت به Architecture](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

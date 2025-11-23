@@ -1,5 +1,13 @@
 # Gateway Input
 
+<div align="right">
+
+[← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 Gateway برای مدیریت سرویس‌های ورودی و Webhookها از سیستم‌های خارجی.
@@ -116,4 +124,12 @@ public ResponseEntity<Void> handleWebhook(
 - [Webhook Security Best Practices](https://webhooks.fyi/best-practices/security)
 - [HMAC Signature Verification](https://en.wikipedia.org/wiki/HMAC)
 - [Dead Letter Queue Pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#gateway-input) | [← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

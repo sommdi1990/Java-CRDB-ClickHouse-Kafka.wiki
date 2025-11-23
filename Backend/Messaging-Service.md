@@ -1,5 +1,13 @@
 # Messaging Service
 
+<div align="right">
+
+[← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 ارسال پیام‌ها از طریق SMS، Email و Notification با قابلیت template management و delivery tracking.
@@ -157,4 +165,12 @@ messaging:
 - [Apple Push Notification Service](https://developer.apple.com/documentation/usernotifications)
 - [Thymeleaf Documentation](https://www.thymeleaf.org/documentation.html)
 - [Freemarker Documentation](https://freemarker.apache.org/docs/)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#messaging-service) | [← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

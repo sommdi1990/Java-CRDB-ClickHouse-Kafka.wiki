@@ -1,5 +1,13 @@
 # Prometheus
 
+<div align="right">
+
+[← بازگشت به Monitoring](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 Collection و storage metrics برای monitoring.
@@ -118,4 +126,12 @@ sum(rate(http_requests_total[5m])) by (service)
 - [Prometheus Best Practices](https://prometheus.io/docs/practices/)
 - [Micrometer Documentation](https://micrometer.io/docs)
 - [Spring Boot Actuator](https://docs.spring.io/spring-boot/docs/current/reference/html/actuator.html)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#prometheus) | [← بازگشت به Monitoring](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

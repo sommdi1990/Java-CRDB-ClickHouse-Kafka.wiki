@@ -1,5 +1,13 @@
 # معماری Kafka
 
+<div align="right">
+
+[← بازگشت به Kafka](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 معماری Kafka برای event-driven communication.
@@ -86,4 +94,12 @@ topic-name
 - [Schema Registry Documentation](https://docs.confluent.io/platform/current/schema-registry/index.html)
 - [Kafka Best Practices](https://kafka.apache.org/documentation/#bestPractices)
 - [Kafka Performance Tuning](https://kafka.apache.org/documentation/#performance)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#معماری-kafka) | [← بازگشت به Kafka](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

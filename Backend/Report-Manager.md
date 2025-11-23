@@ -1,5 +1,13 @@
 # پروژه Report Manager
 
+<div align="right">
+
+[← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 مدیریت تمام گزارش‌ها شامل نامه‌ها، گزارش‌های هوش تجاری و مدیریتی، و گزارش‌های چاپی.
@@ -68,4 +76,12 @@
 - [iText Documentation](https://itextpdf.com/en/resources/guides/itext-7)
 - [JasperReports Tutorial](https://www.tutorialspoint.com/jasper_reports/index.htm)
 - [Report Design Best Practices](https://community.jaspersoft.com/wiki/report-design-best-practices)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#پروژه-report-manager) | [← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

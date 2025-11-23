@@ -1,5 +1,13 @@
 # Document Versioning
 
+<div align="right">
+
+[← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 مدیریت نسخه‌های اسناد با قابلیت tracking تغییرات، diff viewing و rollback.
@@ -169,4 +177,12 @@ document-versioning:
 - [Delta Storage Pattern](https://en.wikipedia.org/wiki/Delta_encoding)
 - [Version Control Best Practices](https://www.atlassian.com/git/tutorials/comparing-workflows)
 - [Database Versioning Strategies](https://martinfowler.com/articles/evodb.html)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#document-versioning) | [← بازگشت به Backend](Home) | [← صفحه اصلی](../Home)
+
+</div>
 

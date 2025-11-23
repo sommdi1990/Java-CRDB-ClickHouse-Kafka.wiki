@@ -1,5 +1,13 @@
 # Routing Configuration
 
+<div align="right">
+
+[← بازگشت به Nginx](Home) | [← صفحه اصلی](../Home)
+
+</div>
+
+---
+
 ## هدف
 
 Routing configuration در Nginx.
@@ -38,18 +46,6 @@ location / {
 }
 ```
 
-## لینک‌های مفید
-
-- [Nginx Documentation](https://nginx.org/en/docs/)
-- [Nginx Beginner's Guide](https://nginx.org/en/docs/beginners_guide.html)
-- [Nginx Configuration Guide](https://nginx.org/en/docs/http/ngx_http_core_module.html)
-- [Nginx Load Balancing](https://nginx.org/en/docs/http/load_balancing.html)
-- [Nginx SSL/TLS](https://nginx.org/en/docs/http/configuring_https_servers.html)
-
-```
-
-## Load Balancing
-
 ### Upstream Configuration
 
 ```nginx
@@ -66,9 +62,7 @@ server {
 }
 ```
 
-## SSL/TLS
-
-### SSL Configuration
+### SSL/TLS Configuration
 
 ```nginx
 server {
@@ -78,3 +72,18 @@ server {
 }
 ```
 
+## لینک‌های مفید
+
+- [Nginx Documentation](https://nginx.org/en/docs/)
+- [Nginx Beginner's Guide](https://nginx.org/en/docs/beginners_guide.html)
+- [Nginx Configuration Guide](https://nginx.org/en/docs/http/ngx_http_core_module.html)
+- [Nginx Load Balancing](https://nginx.org/en/docs/http/load_balancing.html)
+- [Nginx SSL/TLS](https://nginx.org/en/docs/http/configuring_https_servers.html)
+
+---
+
+<div align="center">
+
+[↑ بازگشت به بالا](#routing-configuration) | [← بازگشت به Nginx](Home) | [← صفحه اصلی](../Home)
+
+</div>
