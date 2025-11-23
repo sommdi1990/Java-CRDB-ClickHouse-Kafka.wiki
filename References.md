@@ -44,12 +44,13 @@
 
 ## Databases
 
-| ابزار           | توضیح                                    | لینک Documentation                                      | لینک‌های اضافی                                                                  |
-|-----------------|------------------------------------------|---------------------------------------------------------|---------------------------------------------------------------------------------|
-| **CockroachDB** | Distributed SQL database                 | [CockroachDB Docs](https://www.cockroachlabs.com/docs/) | [CockroachDB University](https://university.cockroachlabs.com/)                 |
-| **ClickHouse**  | Columnar database برای analytics         | [ClickHouse Docs](https://clickhouse.com/docs)          | [ClickHouse Tutorial](https://clickhouse.com/docs/en/getting-started/tutorial/) |
-| **Redis**       | In-memory data structure store           | [Redis Docs](https://redis.io/docs/)                    | [Redis University](https://university.redis.com/)                               |
-| **PostgreSQL**  | Advanced open-source relational database | [PostgreSQL Docs](https://www.postgresql.org/docs/)     | [PostgreSQL Tutorial](https://www.postgresql.org/docs/current/tutorial.html)    |
+| ابزار           | توضیح                                    | لینک Documentation                                      | لینک‌های اضافی                                                                                |
+|-----------------|------------------------------------------|---------------------------------------------------------|-----------------------------------------------------------------------------------------------|
+| **CockroachDB** | Distributed SQL database                 | [CockroachDB Docs](https://www.cockroachlabs.com/docs/) | [CockroachDB University](https://university.cockroachlabs.com/)                               |
+| **ClickHouse**  | Columnar database برای analytics         | [ClickHouse Docs](https://clickhouse.com/docs)          | [ClickHouse Tutorial](https://clickhouse.com/docs/en/getting-started/tutorial/)               |
+| **Redis**       | In-memory data structure store           | [Redis Docs](https://redis.io/docs/)                    | [Redis University](https://university.redis.com/)                                             |
+| **PostgreSQL**  | Advanced open-source relational database | [PostgreSQL Docs](https://www.postgresql.org/docs/)     | [PostgreSQL Tutorial](https://www.postgresql.org/docs/current/tutorial.html)                  |
+| **Flyway**      | Database migration و versioning tool     | [Flyway Docs](https://flywaydb.org/documentation/)      | [Flyway Spring Boot Integration](https://flywaydb.org/documentation/usage/plugins/springboot) |
 
 ## Messaging & Event Streaming
 
