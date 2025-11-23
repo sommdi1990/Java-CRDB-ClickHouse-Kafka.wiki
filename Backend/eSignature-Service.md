@@ -153,3 +153,13 @@ esignature:
 - Integration با WorkFlow Service (برای signing workflows)
 - Integration با Document Versioning Service (برای versioned signatures)
 
+## لینک‌های مفید
+
+- [DocuSign API Documentation](https://developers.docusign.com/)
+- [Adobe Sign API Documentation](https://developer.adobe.com/document-services/apis/sign/)
+- [HelloSign API Documentation](https://app.hellosign.com/api/documentation)
+- [iText Documentation](https://itextpdf.com/en/resources/guides/itext-7)
+- [Bouncy Castle Documentation](https://www.bouncycastle.org/documentation.html)
+- [Digital Signature Standards](https://csrc.nist.gov/publications/detail/sp/800-106/final)
+- [eIDAS Regulation](https://digital-strategy.ec.europa.eu/en/policies/eidas-regulation)
+

@@ -171,3 +171,14 @@ const subscription = await registration.pushManager.subscribe({
 - **Responsive Design Mode**: Mobile testing
 - **Device Testing**: Real device testing
 
+## لینک‌های مفید
+
+- [PWA Documentation](https://web.dev/progressive-web-apps/)
+- [Service Workers API](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API)
+- [Web App Manifest](https://developer.mozilla.org/en-US/docs/Web/Manifest)
+- [Workbox Documentation](https://developers.google.com/web/tools/workbox)
+- [PWA Builder](https://www.pwabuilder.com/)
+- [Lighthouse Documentation](https://developer.chrome.com/docs/lighthouse/)
+- [Responsive Design Guidelines](https://web.dev/responsive-web-design-basics/)
+- [Mobile-First Design](https://www.smashingmagazine.com/2012/07/responsive-web-design-guidelines-tutorials/)
+

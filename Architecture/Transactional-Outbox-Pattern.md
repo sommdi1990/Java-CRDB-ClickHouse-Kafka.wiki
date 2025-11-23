@@ -289,3 +289,13 @@ public class OutboxEvent {
 - Retry count
 - Processing time
 
+## لینک‌های مفید
+
+- [Transactional Outbox Pattern](https://microservices.io/patterns/data/transactional-outbox.html)
+- [Outbox Pattern Explained](https://event-driven.io/en/outbox_inbox_patterns_and_delivery_guarantees/)
+- [Debezium Documentation](https://debezium.io/documentation/)
+- [Event Sourcing Pattern](https://martinfowler.com/eaaDev/EventSourcing.html)
+- [Saga Pattern](https://microservices.io/patterns/data/saga.html)
+- [Distributed Transactions](https://martinfowler.com/articles/patterns-of-distributed-systems/)
+- [Spring Kafka Documentation](https://docs.spring.io/spring-kafka/reference/html/)
+

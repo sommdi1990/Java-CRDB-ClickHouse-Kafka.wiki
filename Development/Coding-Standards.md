@@ -41,3 +41,12 @@
 3. **Testing**: نوشتن tests
 4. **Refactoring**: refactoring منظم
 
+## لینک‌های مفید
+
+- [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)
+- [Checkstyle Documentation](https://checkstyle.sourceforge.io/)
+- [Spotless Documentation](https://github.com/diffplug/spotless)
+- [ESLint Documentation](https://eslint.org/)
+- [Prettier Documentation](https://prettier.io/)
+- [TypeScript Documentation](https://www.typescriptlang.org/docs/)
+

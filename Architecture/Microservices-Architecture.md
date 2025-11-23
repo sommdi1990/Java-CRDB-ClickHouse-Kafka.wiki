@@ -140,3 +140,12 @@
 - **Grafana**: Visualization
 - **Jaeger**: Distributed tracing
 
+## لینک‌های مفید
+
+- [Microservices Patterns](https://microservices.io/patterns/)
+- [Spring Cloud Documentation](https://spring.io/projects/spring-cloud)
+- [Service Discovery](https://microservices.io/patterns/service-registry.html)
+- [API Gateway Pattern](https://microservices.io/patterns/apigateway.html)
+- [Event-Driven Architecture](https://martinfowler.com/articles/201701-event-driven.html)
+- [Distributed Tracing](https://opentracing.io/)
+

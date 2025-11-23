@@ -82,3 +82,13 @@ grafana:
 3. **Data Retention**: مدیریت retention
 4. **Performance**: بهینه‌سازی queries
 
+## لینک‌های مفید
+
+- [Grafana Documentation](https://grafana.com/docs/grafana/latest/)
+- [Grafana Getting Started](https://grafana.com/docs/grafana/latest/getting-started/getting-started/)
+- [Grafana Dashboards](https://grafana.com/docs/grafana/latest/dashboards/)
+- [Grafana Alerting](https://grafana.com/docs/grafana/latest/alerting/)
+- [Grafana Plugins](https://grafana.com/grafana/plugins/)
+- [Prometheus Data Source](https://grafana.com/docs/grafana/latest/datasources/prometheus/)
+- [ClickHouse Data Source](https://grafana.com/docs/grafana/latest/datasources/clickhouse/)
+

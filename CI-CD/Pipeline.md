@@ -89,3 +89,15 @@ jobs:
 - **ArgoCD** (برای GitOps)
 - **Helm** (برای Kubernetes)
 
+## لینک‌های مفید
+
+- [GitHub Actions Documentation](https://docs.github.com/en/actions)
+- [GitLab CI/CD Documentation](https://docs.gitlab.com/ee/ci/)
+- [Jenkins Documentation](https://www.jenkins.io/doc/)
+- [ArgoCD Documentation](https://argo-cd.readthedocs.io/)
+- [Helm Documentation](https://helm.sh/docs/)
+- [CI/CD Best Practices](https://www.atlassian.com/continuous-delivery/principles/continuous-integration-vs-delivery-vs-deployment)
+- [SonarQube Documentation](https://docs.sonarqube.org/)
+- [Trivy Documentation](https://aquasecurity.github.io/trivy/)
+- [Snyk Documentation](https://docs.snyk.io/)
+

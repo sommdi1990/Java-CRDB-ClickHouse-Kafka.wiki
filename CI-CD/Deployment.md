@@ -122,3 +122,12 @@ readinessProbe:
 3. **Gradual Rollout**: gradual rollout برای production
 4. **Monitoring**: monitoring در طول deployment
 
+## لینک‌های مفید
+
+- [Kubernetes Documentation](https://kubernetes.io/docs/home/)
+- [Kubernetes Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+- [Docker Documentation](https://docs.docker.com/)
+- [Blue-Green Deployment](https://martinfowler.com/bliki/BlueGreenDeployment.html)
+- [Canary Deployment](https://martinfowler.com/bliki/CanaryRelease.html)
+- [Health Checks Best Practices](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)
+

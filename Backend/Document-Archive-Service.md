@@ -147,3 +147,14 @@ document-archive:
 - Integration با Report Manager (برای report attachments)
 - Integration با Messaging Service (برای email attachments)
 
+## لینک‌های مفید
+
+- [MinIO Documentation](https://min.io/docs/)
+- [AWS S3 Documentation](https://docs.aws.amazon.com/s3/)
+- [Elasticsearch Documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html)
+- [Apache Tika Documentation](https://tika.apache.org/)
+- [ImageMagick Documentation](https://imagemagick.org/script/index.php)
+- [Tesseract OCR Documentation](https://github.com/tesseract-ocr/tesseract)
+- [PDFBox Documentation](https://pdfbox.apache.org/)
+- [Object Storage Best Practices](https://www.min.io/resources/docs/Object-Storage-Checklist)
+

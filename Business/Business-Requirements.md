@@ -65,3 +65,10 @@
 - Role-based permissions
 - Time limits for tasks
 
+## لینک‌های مفید
+
+- [Requirements Engineering](https://en.wikipedia.org/wiki/Requirements_engineering)
+- [Functional vs Non-Functional Requirements](https://www.altexsoft.com/blog/functional-and-non-functional-requirements-specification-and-types/)
+- [Performance Requirements](https://www.softwaretestinghelp.com/performance-requirements/)
+- [Security Requirements](https://owasp.org/www-community/vulnerabilities/Insufficient_Security_Requirements)
+

@@ -109,3 +109,13 @@ type Report {
 - Integration با Report Manager
 - Integration با Document Archive Service
 
+## لینک‌های مفید
+
+- [Spring GraphQL Documentation](https://docs.spring.io/spring-graphql/docs/current/reference/html/)
+- [GraphQL Specification](https://graphql.org/learn/)
+- [GraphQL Java Documentation](https://www.graphql-java.com/documentation/)
+- [GraphQL Best Practices](https://graphql.org/learn/best-practices/)
+- [GraphQL Tools Documentation](https://www.graphql-tools.com/docs/introduction)
+- [Apollo GraphQL](https://www.apollographql.com/docs/) - GraphQL platform
+- [GraphQL Tutorial](https://graphql.org/learn/)
+

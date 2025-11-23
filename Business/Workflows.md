@@ -55,3 +55,10 @@
 - **Messaging Service**: برای notifications
 - **Document Service**: برای document management
 
+## لینک‌های مفید
+
+- [Camunda BPM Documentation](https://docs.camunda.org/)
+- [BPMN 2.0 Specification](https://www.omg.org/spec/BPMN/2.0/)
+- [Workflow Patterns](https://www.workflowpatterns.com/)
+- [Business Process Management](https://en.wikipedia.org/wiki/Business_process_management)
+

@@ -132,3 +132,11 @@ docker-compose logs -f [service-name]
 docker-compose up -d --scale service-name=3
 ```
 
+## لینک‌های مفید
+
+- [Docker Compose Documentation](https://docs.docker.com/compose/)
+- [Docker Compose File Reference](https://docs.docker.com/compose/compose-file/)
+- [Docker Networking](https://docs.docker.com/network/)
+- [Docker Volumes](https://docs.docker.com/storage/volumes/)
+- [Docker Best Practices](https://docs.docker.com/develop/dev-best-practices/)
+

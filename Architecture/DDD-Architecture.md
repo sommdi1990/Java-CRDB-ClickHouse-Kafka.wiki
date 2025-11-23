@@ -207,3 +207,13 @@ public interface DocumentRepository {
 - **CQRS**: Separation of read and write models
 - **API Gateway**: برای aggregation
 
+## لینک‌های مفید
+
+- [Domain-Driven Design](https://martinfowler.com/bliki/DomainDrivenDesign.html)
+- [DDD Book by Eric Evans](https://www.domainlanguage.com/ddd/)
+- [DDD Patterns](https://martinfowler.com/bliki/DomainDrivenDesign.html)
+- [Aggregate Pattern](https://martinfowler.com/bliki/DDD_Aggregate.html)
+- [Repository Pattern](https://martinfowler.com/eaaCatalog/repository.html)
+- [CQRS Pattern](https://martinfowler.com/bliki/CQRS.html)
+- [Event Sourcing](https://martinfowler.com/eaaDev/EventSourcing.html)
+

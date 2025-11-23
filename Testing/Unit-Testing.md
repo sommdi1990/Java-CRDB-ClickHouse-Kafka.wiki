@@ -47,3 +47,10 @@ void shouldCalculateTotalPrice_WhenItemsAdded() {
 - **Branch Coverage**: حداقل 75%
 - **Mutation Testing**: برای کیفیت
 
+## لینک‌های مفید
+
+- [JUnit 5 Documentation](https://junit.org/junit5/docs/current/user-guide/)
+- [AAA Pattern](https://medium.com/@pjbgf/title-testing-code-ocd-and-the-aaa-pattern-d4533dcc5e89)
+- [Test Isolation](https://martinfowler.com/bliki/UnitTest.html)
+- [Test Naming Conventions](https://dzone.com/articles/7-popular-unit-test-naming)
+

@@ -35,3 +35,12 @@
 - Integration با Grafana
 - Query performance monitoring
 
+## لینک‌های مفید
+
+- [ClickHouse Documentation](https://clickhouse.com/docs)
+- [ClickHouse Tutorial](https://clickhouse.com/docs/en/getting-started/tutorial/)
+- [ClickHouse Best Practices](https://clickhouse.com/docs/en/guides/best-practices/)
+- [ClickHouse Performance Tuning](https://clickhouse.com/docs/en/guides/improving-query-performance/)
+- [Grafana ClickHouse Integration](https://grafana.com/docs/grafana/latest/datasources/clickhouse/)
+- [ClickHouse Admin UI](https://github.com/ClickHouse/ClickHouse/tree/master/programs/server)
+

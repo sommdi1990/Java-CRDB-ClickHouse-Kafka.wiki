@@ -49,3 +49,10 @@
 - **Accounting Service**: برای financial reports
 - **Analytics Service**: برای business intelligence
 
+## لینک‌های مفید
+
+- [JasperReports Documentation](https://community.jaspersoft.com/documentation)
+- [Business Intelligence](https://en.wikipedia.org/wiki/Business_intelligence)
+- [Financial Reporting](https://www.investopedia.com/terms/f/financial-statements.asp)
+- [KPI Dashboards](https://www.klipfolio.com/resources/articles/what-is-a-kpi-dashboard)
+

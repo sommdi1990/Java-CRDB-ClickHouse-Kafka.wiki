@@ -49,3 +49,13 @@
 - `PUT /api/business-roles/{id}` - به‌روزرسانی نقش
 - `POST /api/business-roles/{id}/assign` - تخصیص نقش به کاربر
 
+## لینک‌های مفید
+
+- [Camunda BPM Documentation](https://docs.camunda.org/)
+- [Camunda BPMN 2.0 Guide](https://docs.camunda.org/manual/latest/reference/bpmn20/)
+- [Drools Documentation](https://www.drools.org/learn/documentation.html)
+- [Drools Business Rules](https://www.drools.org/learn/businessRules.html)
+- [Spring State Machine Documentation](https://docs.spring.io/spring-statemachine/docs/current/reference/html/)
+- [BPMN 2.0 Specification](https://www.omg.org/spec/BPMN/2.0/)
+- [Workflow Patterns](https://www.workflowpatterns.com/)
+

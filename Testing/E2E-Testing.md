@@ -40,3 +40,10 @@
 3. **Maintenance**: نگهداری آسان tests
 4. **Performance**: توجه به performance
 
+## لینک‌های مفید
+
+- [Cypress Documentation](https://docs.cypress.io/)
+- [Selenium Documentation](https://www.selenium.dev/documentation/)
+- [E2E Testing Best Practices](https://kentcdodds.com/blog/common-mistakes-with-react-testing-library)
+- [Test Automation](https://www.guru99.com/test-automation.html)
+

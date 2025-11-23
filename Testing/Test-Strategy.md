@@ -68,3 +68,10 @@
 - Branch coverage
 - Mutation testing
 
+## لینک‌های مفید
+
+- [Testing Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html)
+- [Test Strategy Guide](https://www.atlassian.com/continuous-delivery/software-testing/test-strategy)
+- [Test Coverage](https://en.wikipedia.org/wiki/Code_coverage)
+- [Mutation Testing](https://en.wikipedia.org/wiki/Mutation_testing)
+

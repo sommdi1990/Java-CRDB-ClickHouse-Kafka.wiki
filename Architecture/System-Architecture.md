@@ -58,3 +58,12 @@ Response
 - **Asynchronous**: Kafka برای event-driven communication
 - **Caching**: Redis برای بهبود performance
 
+## لینک‌های مفید
+
+- [Microservices Architecture](https://microservices.io/)
+- [System Design Patterns](https://martinfowler.com/architecture/)
+- [REST API Design](https://restfulapi.net/)
+- [Event-Driven Architecture](https://martinfowler.com/articles/201701-event-driven.html)
+- [Caching Strategies](https://aws.amazon.com/caching/best-practices/)
+- [Redis Documentation](https://redis.io/docs/)
+

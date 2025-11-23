@@ -64,3 +64,12 @@ git push origin :refs/tags/v1.0.0
 - استفاده از **Conventional Commits** برای automatic versioning
 - استفاده از **semantic-release** برای automatic releases
 
+## لینک‌های مفید
+
+- [Semantic Versioning Specification](https://semver.org/)
+- [Git Documentation](https://git-scm.com/doc)
+- [GitHub Releases Documentation](https://docs.github.com/en/repositories/releasing-projects-on-github)
+- [Conventional Commits](https://www.conventionalcommits.org/)
+- [semantic-release Documentation](https://semantic-release.gitbook.io/semantic-release/)
+- [Keep a Changelog](https://keepachangelog.com/)
+

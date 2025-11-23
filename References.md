@@ -1,0 +1,163 @@
+# فهرست لینک‌های مفید و مستندات
+
+این صفحه شامل تمام لینک‌های مفید و مستندات رسمی تکنولوژی‌های استفاده شده در پروژه است.
+
+## Backend Frameworks & Libraries
+
+| ابزار                    | توضیح                                               | لینک Documentation                                                                        | لینک‌های اضافی                                                                                   |
+|--------------------------|-----------------------------------------------------|-------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
+| **Spring Boot**          | Framework اصلی برای توسعه Java applications         | [Spring Boot Docs](https://spring.io/projects/spring-boot)                                | [Spring Boot Guides](https://spring.io/guides)                                                   |
+| **Spring Security**      | Framework امنیت برای authentication و authorization | [Spring Security Docs](https://spring.io/projects/spring-security)                        | [Spring Security Reference](https://docs.spring.io/spring-security/reference/)                   |
+| **Spring Cloud**         | Tools برای microservices development                | [Spring Cloud Docs](https://spring.io/projects/spring-cloud)                              | [Spring Cloud Reference](https://docs.spring.io/spring-cloud/docs/current/reference/html/)       |
+| **Spring Data JPA**      | Data access layer برای JPA                          | [Spring Data JPA Docs](https://spring.io/projects/spring-data-jpa)                        | [Spring Data JPA Reference](https://docs.spring.io/spring-data/jpa/docs/current/reference/html/) |
+| **Spring GraphQL**       | GraphQL support برای Spring Boot                    | [Spring GraphQL Docs](https://docs.spring.io/spring-graphql/docs/current/reference/html/) | [GraphQL Specification](https://graphql.org/learn/)                                              |
+| **Spring Cloud Gateway** | API Gateway برای microservices                      | [Spring Cloud Gateway Docs](https://spring.io/projects/spring-cloud-gateway)              | [Gateway Reference](https://docs.spring.io/spring-cloud-gateway/docs/current/reference/html/)    |
+| **Spring Boot Admin**    | Admin UI برای Spring Boot applications              | [Spring Boot Admin Docs](https://codecentric.github.io/spring-boot-admin/current/)        | [GitHub Repository](https://github.com/codecentric/spring-boot-admin)                            |
+| **Micrometer**           | Metrics collection library                          | [Micrometer Docs](https://micrometer.io/docs)                                             | [Micrometer Concepts](https://micrometer.io/docs/concepts)                                       |
+
+## Workflow & Business Rules
+
+| ابزار                    | توضیح                            | لینک Documentation                                                                                   | لینک‌های اضافی                                                                 |
+|--------------------------|----------------------------------|------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
+| **Camunda BPM**          | Workflow engine برای BPMN 2.0    | [Camunda Docs](https://docs.camunda.org/)                                                            | [Camunda BPMN Guide](https://docs.camunda.org/manual/latest/reference/bpmn20/) |
+| **Drools**               | Business Rules Engine            | [Drools Docs](https://www.drools.org/learn/documentation.html)                                       | [Drools Examples](https://www.drools.org/learn/examples.html)                  |
+| **Spring State Machine** | State machine framework          | [Spring State Machine Docs](https://docs.spring.io/spring-statemachine/docs/current/reference/html/) | [State Machine Patterns](https://www.workflowpatterns.com/)                    |
+| **BPMN 2.0**             | استاندارد Business Process Model | [BPMN 2.0 Spec](https://www.omg.org/spec/BPMN/2.0/)                                                  | [BPMN Tutorial](https://www.omg.org/bpmn/Documents/BPMN_2.0_Tutorial.pdf)      |
+
+## Reporting
+
+| ابزار                    | توضیح                                        | لینک Documentation                                                                               | لینک‌های اضافی                                                                                      |
+|--------------------------|----------------------------------------------|--------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|
+| **JasperReports**        | Java reporting library                       | [JasperReports Docs](https://community.jaspersoft.com/documentation)                             | [JasperReports Tutorial](https://www.tutorialspoint.com/jasper_reports/index.htm)                   |
+| **JasperReports Server** | Enterprise reporting server                  | [JasperReports Server Docs](https://community.jaspersoft.com/documentation/jasperreports-server) | [JasperReports Server Guide](https://community.jaspersoft.com/wiki/jasperreports-server-user-guide) |
+| **DynamicReports**       | Dynamic report generation library            | [DynamicReports Docs](https://www.dynamicreports.org/documentation)                              | [DynamicReports Examples](https://www.dynamicreports.org/examples)                                  |
+| **Apache POI**           | Java library برای Microsoft Office documents | [Apache POI Docs](https://poi.apache.org/)                                                       | [POI Examples](https://poi.apache.org/components/spreadsheet/examples.html)                         |
+| **iText**                | PDF generation library                       | [iText Docs](https://itextpdf.com/en/resources/guides/itext-7)                                   | [iText Tutorial](https://kb.itextpdf.com/home/it7kb)                                                |
+
+## Databases
+
+| ابزار           | توضیح                                    | لینک Documentation                                      | لینک‌های اضافی                                                                  |
+|-----------------|------------------------------------------|---------------------------------------------------------|---------------------------------------------------------------------------------|
+| **CockroachDB** | Distributed SQL database                 | [CockroachDB Docs](https://www.cockroachlabs.com/docs/) | [CockroachDB University](https://university.cockroachlabs.com/)                 |
+| **ClickHouse**  | Columnar database برای analytics         | [ClickHouse Docs](https://clickhouse.com/docs)          | [ClickHouse Tutorial](https://clickhouse.com/docs/en/getting-started/tutorial/) |
+| **Redis**       | In-memory data structure store           | [Redis Docs](https://redis.io/docs/)                    | [Redis University](https://university.redis.com/)                               |
+| **PostgreSQL**  | Advanced open-source relational database | [PostgreSQL Docs](https://www.postgresql.org/docs/)     | [PostgreSQL Tutorial](https://www.postgresql.org/docs/current/tutorial.html)    |
+
+## Messaging & Event Streaming
+
+| ابزار                         | توضیح                                | لینک Documentation                                                                            | لینک‌های اضافی                                                                                         |
+|-------------------------------|--------------------------------------|-----------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------|
+| **Apache Kafka**              | Distributed event streaming platform | [Kafka Docs](https://kafka.apache.org/documentation/)                                         | [Kafka Tutorial](https://kafka.apache.org/documentation/#gettingStarted)                               |
+| **Kafka Streams**             | Stream processing library            | [Kafka Streams Docs](https://kafka.apache.org/documentation/streams/)                         | [Kafka Streams Examples](https://github.com/confluentinc/kafka-streams-examples)                       |
+| **Confluent Schema Registry** | Schema management برای Kafka         | [Schema Registry Docs](https://docs.confluent.io/platform/current/schema-registry/index.html) | [Schema Registry Guide](https://docs.confluent.io/platform/current/schema-registry/develop/using.html) |
+
+## Security & Authentication
+
+| ابزار              | توضیح                                      | لینک Documentation                                             | لینک‌های اضافی                                                       |
+|--------------------|--------------------------------------------|----------------------------------------------------------------|----------------------------------------------------------------------|
+| **Keycloak**       | Open-source identity and access management | [Keycloak Docs](https://www.keycloak.org/documentation)        | [Keycloak Guides](https://www.keycloak.org/guides)                   |
+| **OAuth 2.0**      | Authorization framework                    | [OAuth 2.0 Spec](https://oauth.net/2/)                         | [OAuth 2.0 Simplified](https://aaronparecki.com/oauth-2-simplified/) |
+| **OpenID Connect** | Identity layer on top of OAuth 2.0         | [OpenID Connect Spec](https://openid.net/connect/)             | [OpenID Connect Explained](https://openid.net/connect/faq/)          |
+| **JWT**            | JSON Web Token                             | [JWT.io](https://jwt.io/)                                      | [JWT Specification](https://datatracker.ietf.org/doc/html/rfc7519)   |
+| **SAML 2.0**       | Security assertion markup language         | [SAML 2.0 Spec](https://www.oasis-open.org/standards#samlv2.0) | [SAML Explained](https://www.okta.com/identity-101/what-is-saml/)    |
+
+## Frontend
+
+| ابزار               | توضیح                                | لینک Documentation                                                | لینک‌های اضافی                                                                         |
+|---------------------|--------------------------------------|-------------------------------------------------------------------|----------------------------------------------------------------------------------------|
+| **React**           | JavaScript library برای building UIs | [React Docs](https://react.dev/)                                  | [React Tutorial](https://react.dev/learn)                                              |
+| **TypeScript**      | Typed superset of JavaScript         | [TypeScript Docs](https://www.typescriptlang.org/docs/)           | [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html)         |
+| **Vite**            | Next generation frontend tooling     | [Vite Docs](https://vitejs.dev/)                                  | [Vite Guide](https://vitejs.dev/guide/)                                                |
+| **Redux Toolkit**   | State management library             | [Redux Toolkit Docs](https://redux-toolkit.js.org/)               | [Redux Toolkit Tutorial](https://redux-toolkit.js.org/tutorials/quick-start)           |
+| **RTK Query**       | Data fetching and caching            | [RTK Query Docs](https://redux-toolkit.js.org/rtk-query/overview) | [RTK Query Examples](https://redux-toolkit.js.org/rtk-query/usage/examples)            |
+| **React Query**     | Server state management              | [React Query Docs](https://tanstack.com/query/latest)             | [React Query Tutorial](https://tanstack.com/query/latest/docs/react/overview)          |
+| **React Hook Form** | Form library                         | [React Hook Form Docs](https://react-hook-form.com/)              | [React Hook Form Examples](https://react-hook-form.com/get-started)                    |
+| **AG Grid**         | Data grid component                  | [AG Grid Docs](https://www.ag-grid.com/documentation/)            | [AG Grid Examples](https://www.ag-grid.com/example/)                                   |
+| **TanStack Table**  | Headless UI for building tables      | [TanStack Table Docs](https://tanstack.com/table/latest)          | [TanStack Table Examples](https://tanstack.com/table/latest/docs/examples/react/basic) |
+| **Recharts**        | Composable charting library          | [Recharts Docs](https://recharts.org/)                            | [Recharts Examples](https://recharts.org/en-US/examples)                               |
+| **Chart.js**        | Simple charting library              | [Chart.js Docs](https://www.chartjs.org/docs/latest/)             | [Chart.js Examples](https://www.chartjs.org/docs/latest/samples/)                      |
+| **Storybook**       | Tool for building UI components      | [Storybook Docs](https://storybook.js.org/docs/)                  | [Storybook Tutorial](https://storybook.js.org/docs/react/get-started/introduction)     |
+| **React Native**    | Framework for mobile apps            | [React Native Docs](https://reactnative.dev/docs/getting-started) | [React Native Tutorial](https://reactnative.dev/docs/tutorial)                         |
+
+## Testing
+
+| ابزار                     | توضیح                         | لینک Documentation                                                                              | لینک‌های اضافی                                                                                         |
+|---------------------------|-------------------------------|-------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------|
+| **JUnit 5**               | Testing framework برای Java   | [JUnit 5 Docs](https://junit.org/junit5/docs/current/user-guide/)                               | [JUnit 5 Tutorial](https://junit.org/junit5/docs/current/user-guide/#writing-tests)                    |
+| **Mockito**               | Mocking framework             | [Mockito Docs](https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html) | [Mockito Tutorial](https://www.baeldung.com/mockito-series)                                            |
+| **Testcontainers**        | Integration testing با Docker | [Testcontainers Docs](https://www.testcontainers.org/)                                          | [Testcontainers Examples](https://www.testcontainers.org/modules/)                                     |
+| **Jest**                  | JavaScript testing framework  | [Jest Docs](https://jestjs.io/docs/getting-started)                                             | [Jest Tutorial](https://jestjs.io/docs/getting-started)                                                |
+| **React Testing Library** | Testing utilities for React   | [React Testing Library Docs](https://testing-library.com/react)                                 | [React Testing Library Examples](https://testing-library.com/docs/react-testing-library/example-intro) |
+| **Cypress**               | E2E testing framework         | [Cypress Docs](https://docs.cypress.io/)                                                        | [Cypress Tutorial](https://docs.cypress.io/guides/getting-started/installing-cypress)                  |
+
+## Containerization & DevOps
+
+| ابزار              | توضیح                                  | لینک Documentation                                      | لینک‌های اضافی                                                             |
+|--------------------|----------------------------------------|---------------------------------------------------------|----------------------------------------------------------------------------|
+| **Docker**         | Containerization platform              | [Docker Docs](https://docs.docker.com/)                 | [Docker Tutorial](https://docs.docker.com/get-started/)                    |
+| **Docker Compose** | Tool for defining multi-container apps | [Docker Compose Docs](https://docs.docker.com/compose/) | [Docker Compose Tutorial](https://docs.docker.com/compose/gettingstarted/) |
+| **Kubernetes**     | Container orchestration                | [Kubernetes Docs](https://kubernetes.io/docs/home/)     | [Kubernetes Tutorial](https://kubernetes.io/docs/tutorials/)               |
+| **Nginx**          | Web server and reverse proxy           | [Nginx Docs](https://nginx.org/en/docs/)                | [Nginx Beginner's Guide](https://nginx.org/en/docs/beginners_guide.html)   |
+
+## Monitoring & Observability
+
+| ابزار          | توضیح                             | لینک Documentation                                                   | لینک‌های اضافی                                                                                                 |
+|----------------|-----------------------------------|----------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
+| **Grafana**    | Analytics and monitoring platform | [Grafana Docs](https://grafana.com/docs/grafana/latest/)             | [Grafana Tutorial](https://grafana.com/docs/grafana/latest/getting-started/getting-started/)                   |
+| **Prometheus** | Monitoring and alerting toolkit   | [Prometheus Docs](https://prometheus.io/docs/introduction/overview/) | [Prometheus Tutorial](https://prometheus.io/docs/prometheus/latest/getting_started/)                           |
+| **Jaeger**     | Distributed tracing system        | [Jaeger Docs](https://www.jaegertracing.io/docs/)                    | [Jaeger Getting Started](https://www.jaegertracing.io/docs/1.50/getting-started/)                              |
+| **Zipkin**     | Distributed tracing system        | [Zipkin Docs](https://zipkin.io/pages/quickstart.html)               | [Zipkin Architecture](https://zipkin.io/pages/architecture.html)                                               |
+| **ELK Stack**  | Elasticsearch, Logstash, Kibana   | [Elastic Docs](https://www.elastic.co/guide/index.html)              | [ELK Stack Tutorial](https://www.elastic.co/guide/en/elastic-stack-get-started/current/get-started-stack.html) |
+
+## CI/CD
+
+| ابزار              | توضیح                      | لینک Documentation                                        | لینک‌های اضافی                                                                      |
+|--------------------|----------------------------|-----------------------------------------------------------|-------------------------------------------------------------------------------------|
+| **GitHub Actions** | CI/CD platform             | [GitHub Actions Docs](https://docs.github.com/en/actions) | [GitHub Actions Examples](https://docs.github.com/en/actions/examples)              |
+| **GitLab CI/CD**   | CI/CD platform             | [GitLab CI/CD Docs](https://docs.gitlab.com/ee/ci/)       | [GitLab CI/CD Tutorial](https://docs.gitlab.com/ee/ci/quick_start/)                 |
+| **Jenkins**        | Automation server          | [Jenkins Docs](https://www.jenkins.io/doc/)               | [Jenkins Tutorial](https://www.jenkins.io/doc/pipeline/tour/hello-world/)           |
+| **ArgoCD**         | GitOps continuous delivery | [ArgoCD Docs](https://argo-cd.readthedocs.io/)            | [ArgoCD Getting Started](https://argo-cd.readthedocs.io/en/stable/getting_started/) |
+
+## Additional Tools
+
+| ابزار       | توضیح                  | لینک Documentation                             | لینک‌های اضافی                                                                |
+|-------------|------------------------|------------------------------------------------|-------------------------------------------------------------------------------|
+| **Maven**   | Build automation tool  | [Maven Docs](https://maven.apache.org/guides/) | [Maven Getting Started](https://maven.apache.org/guides/getting-started/)     |
+| **Gradle**  | Build automation tool  | [Gradle Docs](https://docs.gradle.org/)        | [Gradle User Guide](https://docs.gradle.org/current/userguide/userguide.html) |
+| **Git**     | Version control system | [Git Docs](https://git-scm.com/doc)            | [Git Tutorial](https://git-scm.com/docs/gittutorial)                          |
+| **Node.js** | JavaScript runtime     | [Node.js Docs](https://nodejs.org/docs/)       | [Node.js Guide](https://nodejs.org/en/docs/guides/)                           |
+| **npm**     | Package manager        | [npm Docs](https://docs.npmjs.com/)            | [npm Getting Started](https://docs.npmjs.com/getting-started)                 |
+
+## Standards & Specifications
+
+| استاندارد               | توضیح                                | لینک                                                       |
+|-------------------------|--------------------------------------|------------------------------------------------------------|
+| **REST API**            | Architectural style for web services | [REST API Tutorial](https://restfulapi.net/)               |
+| **GraphQL**             | Query language for APIs              | [GraphQL Specification](https://graphql.org/learn/)        |
+| **OpenAPI**             | API specification format             | [OpenAPI Specification](https://swagger.io/specification/) |
+| **JSON Schema**         | Schema language for JSON             | [JSON Schema Docs](https://json-schema.org/learn/)         |
+| **Semantic Versioning** | Versioning scheme                    | [SemVer Specification](https://semver.org/)                |
+
+## Learning Resources
+
+| منبع                 | توضیح                              | لینک                                            |
+|----------------------|------------------------------------|-------------------------------------------------|
+| **Spring Academy**   | آموزش‌های Spring                   | [Spring Academy](https://spring.academy/)       |
+| **Baeldung**         | Java و Spring tutorials            | [Baeldung](https://www.baeldung.com/)           |
+| **Martin Fowler**    | مقالات معماری و design patterns    | [Martin Fowler Blog](https://martinfowler.com/) |
+| **Microservices.io** | Patterns و best practices          | [Microservices.io](https://microservices.io/)   |
+| **12-Factor App**    | Methodology for building SaaS apps | [12-Factor App](https://12factor.net/)          |
+
+## Community & Support
+
+| منبع                   | توضیح                   | لینک                                                                                     |
+|------------------------|-------------------------|------------------------------------------------------------------------------------------|
+| **Stack Overflow**     | Q&A platform            | [Stack Overflow](https://stackoverflow.com/)                                             |
+| **GitHub Discussions** | Discussion forums       | [GitHub](https://github.com/)                                                            |
+| **Reddit**             | Programming communities | [r/java](https://www.reddit.com/r/java/), [r/reactjs](https://www.reddit.com/r/reactjs/) |
+| **Dev.to**             | Developer community     | [Dev.to](https://dev.to/)                                                                |
+
+---
+
+**نکته**: این فهرست به صورت مداوم به‌روزرسانی می‌شود. برای آخرین نسخه، همیشه به مستندات رسمی هر ابزار مراجعه کنید.
+

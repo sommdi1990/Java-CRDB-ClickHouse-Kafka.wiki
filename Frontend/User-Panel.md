@@ -109,3 +109,12 @@ const { data, isLoading } = useGetDocumentsQuery({
 - **Tablet**: Layout مناسب tablet
 - **Desktop**: Full features
 
+## لینک‌های مفید
+
+- [Redux Toolkit Documentation](https://redux-toolkit.js.org/)
+- [RTK Query Documentation](https://redux-toolkit.js.org/rtk-query/overview)
+- [React Query Documentation](https://tanstack.com/query/latest)
+- [React Documentation](https://react.dev/)
+- [TypeScript Documentation](https://www.typescriptlang.org/docs/)
+- [Role-Based Access Control](https://en.wikipedia.org/wiki/Role-based_access_control)
+

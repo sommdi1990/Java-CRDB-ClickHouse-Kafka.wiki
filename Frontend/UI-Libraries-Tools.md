@@ -218,3 +218,21 @@ export const Primary = {
 - **Date-fns**: Date manipulation
 - **Axios**: HTTP client
 
+## لینک‌های مفید
+
+- [React Query Documentation](https://tanstack.com/query/latest)
+- [React Hook Form Documentation](https://react-hook-form.com/)
+- [AG Grid Documentation](https://www.ag-grid.com/documentation/)
+- [TanStack Table Documentation](https://tanstack.com/table/latest)
+- [Recharts Documentation](https://recharts.org/)
+- [Chart.js Documentation](https://www.chartjs.org/docs/latest/)
+- [Storybook Documentation](https://storybook.js.org/docs/)
+- [Zod Documentation](https://zod.dev/)
+- [Yup Documentation](https://github.com/jquense/yup)
+- [Material-UI Documentation](https://mui.com/)
+- [Ant Design Documentation](https://ant.design/)
+- [Chakra UI Documentation](https://chakra-ui.com/)
+- [Redux Toolkit Documentation](https://redux-toolkit.js.org/)
+- [Zustand Documentation](https://zustand-demo.pmnd.rs/)
+- [Axios Documentation](https://axios-http.com/docs/intro)
+

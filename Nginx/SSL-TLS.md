@@ -47,3 +47,12 @@ certbot renew --dry-run
 3. **HSTS**: HTTP Strict Transport Security
 4. **Certificate Renewal**: auto-renewal
 
+## لینک‌های مفید
+
+- [Nginx SSL/TLS Configuration](https://nginx.org/en/docs/http/configuring_https_servers.html)
+- [Let's Encrypt Documentation](https://letsencrypt.org/docs/)
+- [Certbot Documentation](https://eff-certbot.readthedocs.io/)
+- [SSL Labs SSL Test](https://www.ssllabs.com/ssltest/)
+- [Mozilla SSL Configuration Generator](https://ssl-config.mozilla.org/)
+- [HSTS Documentation](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security)
+

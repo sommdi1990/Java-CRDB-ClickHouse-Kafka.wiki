@@ -117,3 +117,12 @@ const [updateRole] = useUpdateUserRoleMutation();
 - **Audit Logging**: ثبت تمام actions
 - **Two-Factor Auth**: برای admin accounts
 
+## لینک‌های مفید
+
+- [React Documentation](https://react.dev/)
+- [Redux Toolkit Documentation](https://redux-toolkit.js.org/)
+- [RTK Query Documentation](https://redux-toolkit.js.org/rtk-query/overview)
+- [React Query Documentation](https://tanstack.com/query/latest)
+- [Admin Panel Best Practices](https://www.smashingmagazine.com/2016/11/comprehensive-guide-building-admin-panels/)
+- [Two-Factor Authentication](https://www.okta.com/identity-101/what-is-two-factor-authentication/)
+

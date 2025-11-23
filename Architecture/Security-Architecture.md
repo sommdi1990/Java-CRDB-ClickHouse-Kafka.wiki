@@ -138,3 +138,14 @@
 4. **Regular Updates**: به‌روزرسانی منظم
 5. **Security Monitoring**: مانیتورینگ مداوم
 
+## لینک‌های مفید
+
+- [OWASP Top 10](https://owasp.org/www-project-top-ten/)
+- [Spring Security Documentation](https://spring.io/projects/spring-security)
+- [Security Best Practices](https://cheatsheetseries.owasp.org/)
+- [OWASP Application Security Verification Standard](https://owasp.org/www-project-application-security-verification-standard/)
+- [GDPR Compliance](https://gdpr.eu/)
+- [ISO 27001](https://www.iso.org/isoiec-27001-information-security.html)
+- [JWT.io](https://jwt.io/)
+- [OAuth 2.0 Specification](https://oauth.net/2/)
+

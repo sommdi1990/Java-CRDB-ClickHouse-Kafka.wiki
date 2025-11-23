@@ -65,3 +65,11 @@ public class UserService {
 - **Account Lockout**: قفل کردن account بعد از تلاش‌های ناموفق
 - **Password Expiration**: انقضای رمز عبور
 
+## لینک‌های مفید
+
+- [Keycloak Documentation](https://www.keycloak.org/documentation)
+- [Keycloak User Management](https://www.keycloak.org/docs/latest/server_admin/#_user-management)
+- [Spring Security Documentation](https://spring.io/projects/spring-security)
+- [Password Policy Best Practices](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
+- [Account Lockout Strategies](https://owasp.org/www-community/controls/Account_Lockout)
+

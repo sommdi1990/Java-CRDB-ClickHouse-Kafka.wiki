@@ -83,3 +83,12 @@ public class ApiKey {
 - **Error Rates**: monitoring errors
 - **Performance**: response times
 
+## لینک‌های مفید
+
+- [Spring Cloud Gateway Documentation](https://spring.io/projects/spring-cloud-gateway)
+- [OpenAPI Specification](https://swagger.io/specification/)
+- [Swagger Documentation](https://swagger.io/docs/)
+- [API Versioning Best Practices](https://restfulapi.net/versioning/)
+- [Rate Limiting Strategies](https://konghq.com/blog/how-to-design-a-scalable-rate-limiting-algorithm)
+- [API Key Management](https://www.okta.com/identity-101/api-keys/)
+

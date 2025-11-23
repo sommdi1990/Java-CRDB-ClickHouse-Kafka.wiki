@@ -63,3 +63,12 @@ kafka:
 3. **Replication**: حداقل 3 replicas
 4. **Retention**: تنظیم مناسب retention
 
+## لینک‌های مفید
+
+- [Apache Kafka Documentation](https://kafka.apache.org/documentation/)
+- [Kafka Topic Configuration](https://kafka.apache.org/documentation/#topicconfigs)
+- [Kafka Manager](https://github.com/yahoo/kafka-manager)
+- [Kafdrop Documentation](https://github.com/obsidiandynamics/kafdrop)
+- [Confluent Control Center](https://docs.confluent.io/platform/current/control-center/index.html)
+- [Kafka Best Practices](https://kafka.apache.org/documentation/#bestPractices)
+

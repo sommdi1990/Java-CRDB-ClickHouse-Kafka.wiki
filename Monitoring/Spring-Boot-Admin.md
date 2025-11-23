@@ -79,3 +79,11 @@ spring:
 - **Authorization**: Role-based access
 - **HTTPS**: SSL/TLS encryption
 
+## لینک‌های مفید
+
+- [Spring Boot Admin Documentation](https://codecentric.github.io/spring-boot-admin/current/)
+- [Spring Boot Admin GitHub](https://github.com/codecentric/spring-boot-admin)
+- [Spring Boot Actuator Documentation](https://docs.spring.io/spring-boot/docs/current/reference/html/actuator.html)
+- [JMX Documentation](https://docs.oracle.com/javase/tutorial/jmx/)
+- [Application Monitoring Best Practices](https://www.datadoghq.com/knowledge-center/monitoring/)
+

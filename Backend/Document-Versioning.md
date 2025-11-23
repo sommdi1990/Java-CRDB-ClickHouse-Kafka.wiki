@@ -162,3 +162,11 @@ document-versioning:
 - Integration با WorkFlow Service (برای version approval)
 - Integration با Report Manager (برای report versions)
 
+## لینک‌های مفید
+
+- [Git Documentation](https://git-scm.com/doc) - Version control system
+- [Myers Diff Algorithm](https://en.wikipedia.org/wiki/Diff#Algorithm)
+- [Delta Storage Pattern](https://en.wikipedia.org/wiki/Delta_encoding)
+- [Version Control Best Practices](https://www.atlassian.com/git/tutorials/comparing-workflows)
+- [Database Versioning Strategies](https://martinfowler.com/articles/evodb.html)
+

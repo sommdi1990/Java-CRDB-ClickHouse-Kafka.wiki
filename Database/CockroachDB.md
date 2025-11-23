@@ -35,3 +35,12 @@
 - Integration با Prometheus
 - Query performance monitoring
 
+## لینک‌های مفید
+
+- [CockroachDB Documentation](https://www.cockroachlabs.com/docs/)
+- [CockroachDB University](https://university.cockroachlabs.com/)
+- [CockroachDB Architecture](https://www.cockroachlabs.com/docs/stable/architecture/overview.html)
+- [PostgreSQL Compatibility](https://www.cockroachlabs.com/docs/stable/postgresql-compatibility.html)
+- [HikariCP Documentation](https://github.com/brettwooldridge/HikariCP)
+- [Database Design Best Practices](https://www.cockroachlabs.com/docs/stable/performance-best-practices-overview.html)
+

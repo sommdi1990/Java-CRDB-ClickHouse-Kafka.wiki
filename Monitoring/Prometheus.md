@@ -110,3 +110,12 @@ sum(rate(http_requests_total[5m])) by (service)
 3. **Retention**: تنظیم retention
 4. **Scraping Interval**: تنظیم interval
 
+## لینک‌های مفید
+
+- [Prometheus Documentation](https://prometheus.io/docs/introduction/overview/)
+- [Prometheus Getting Started](https://prometheus.io/docs/prometheus/latest/getting_started/)
+- [PromQL Query Language](https://prometheus.io/docs/prometheus/latest/querying/basics/)
+- [Prometheus Best Practices](https://prometheus.io/docs/practices/)
+- [Micrometer Documentation](https://micrometer.io/docs)
+- [Spring Boot Actuator](https://docs.spring.io/spring-boot/docs/current/reference/html/actuator.html)
+

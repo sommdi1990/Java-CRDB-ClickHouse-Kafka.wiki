@@ -83,3 +83,14 @@ docker run -p 8080:8080 \
 - User management integration
 - Role-based access control (RBAC)
 
+## لینک‌های مفید
+
+- [Keycloak Documentation](https://www.keycloak.org/documentation)
+- [Keycloak Guides](https://www.keycloak.org/guides)
+- [Keycloak Server Administration](https://www.keycloak.org/docs/latest/server_admin/)
+- [Keycloak Securing Apps](https://www.keycloak.org/docs/latest/securing_apps/)
+- [OAuth 2.0 Specification](https://oauth.net/2/)
+- [OpenID Connect Specification](https://openid.net/connect/)
+- [SAML 2.0 Specification](https://www.oasis-open.org/standards#samlv2.0)
+- [JWT.io](https://jwt.io/) - JWT Token Debugger
+

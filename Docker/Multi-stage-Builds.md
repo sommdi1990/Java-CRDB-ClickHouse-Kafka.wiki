@@ -56,3 +56,11 @@ ENTRYPOINT ["java", "-jar", "app.jar"]
 3. **Minimal Base Images**: استفاده از alpine images
 4. **Non-root User**: اجرا با user غیر root
 
+## لینک‌های مفید
+
+- [Docker Multi-stage Builds](https://docs.docker.com/build/building/multi-stage/)
+- [Dockerfile Best Practices](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
+- [.dockerignore Documentation](https://docs.docker.com/engine/reference/builder/#dockerignore-file)
+- [Alpine Linux](https://alpinelinux.org/) - Minimal base images
+- [Distroless Images](https://github.com/GoogleContainerTools/distroless)
+

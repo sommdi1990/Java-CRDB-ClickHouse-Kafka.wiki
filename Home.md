@@ -1,108 +1,221 @@
-# Java-CRDB-ClickHouse-Kafka - مستندات پروژه
+# Java-CRDB-ClickHouse-Kafka
 
-## فهرست مطالب
+<div align="center">
 
-### 📋 [پروپوزال اولیه پروژه](./Proposal.md)
+**یک پلتفرم یکپارچه و مقیاس‌پذیر برای مدیریت سیستم‌های سازمانی بزرگ**
 
-مستندات کامل پروپوزال، معماری، و توجیهات فنی و بیزینسی
+با استفاده از معماری میکروسرویس و تکنولوژی‌های مدرن
 
-### 🏗️ [معماری سیستم](./Architecture/Home.md)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.x-brightgreen)](https://spring.io/projects/spring-boot)
+[![React](https://img.shields.io/badge/React-18+-blue)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue)](https://www.typescriptlang.org/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-blue)](https://www.docker.com/)
 
-- [معماری کلی سیستم](./Architecture/System-Architecture.md)
-- [معماری میکروسرویس‌ها](./Architecture/Microservices-Architecture.md)
-- [معماری DDD](./Architecture/DDD-Architecture.md)
-- [معماری امنیت](./Architecture/Security-Architecture.md)
-- [Transactional Outbox Pattern](./Architecture/Transactional-Outbox-Pattern.md)
+</div>
 
-### 🔧 [کامپوننت‌های Backend](./Backend/Home.md)
+---
 
-- [پروژه Infrastructure](./Backend/Infrastructure.md)
-- [پروژه WorkFlow](./Backend/WorkFlow.md)
-- [پروژه Report Manager](./Backend/Report-Manager.md)
-- [پروژه Accounting Service](./Backend/Accounting-Service.md)
-- [Gateway UI](./Backend/Gateway-UI.md)
-- [Gateway External](./Backend/Gateway-External.md)
-- [Gateway Input](./Backend/Gateway-Input.md)
-- [Business Services (DDD)](./Backend/Business-Services.md)
-- [GraphQL Service](./Backend/GraphQL-Service.md)
-- [Messaging Service](./Backend/Messaging-Service.md)
-- [Document Archive Service](./Backend/Document-Archive-Service.md)
-- [eSignature Service](./Backend/eSignature-Service.md)
-- [Document Versioning](./Backend/Document-Versioning.md)
-- [ClickHouse Manager](./Backend/ClickHouse-Manager.md)
-- [Schedule & Event Manager](./Backend/Schedule-Event-Manager.md)
-- [ماژول تست](./Backend/Testing-Module.md)
+## 📖 درباره پروژه
 
-### 🎨 [کامپوننت‌های Frontend](./Frontend/Home.md)
+این پروژه یک پلتفرم سازمانی کامل است که با استفاده از معماری میکروسرویس و تکنولوژی‌های مدرن، قابلیت‌های زیر را فراهم
+می‌کند:
 
-- [معماری Micro Frontends](./Frontend/Micro-Frontends.md)
-- [صفحه اصلی سایت](./Frontend/Main-Page.md)
-- [پنل کاربران](./Frontend/User-Panel.md)
-- [پنل مدیران](./Frontend/Admin-Panel.md)
-- [Mobile Application](./Frontend/Mobile-Application.md)
-- [Web Responsive & PWA](./Frontend/Web-Responsive-PWA.md)
-- [UI Libraries & Tools](./Frontend/UI-Libraries-Tools.md)
-- [تست‌های Frontend](./Frontend/Testing.md)
+- ✅ مدیریت یکپارچه کاربران و احراز هویت
+- ✅ سیستم مدیریت روندهای کاری (Workflow) و نقش‌های تجاری
+- ✅ سیستم گزارش‌دهی پیشرفته (JasperServer + DynamicReports)
+- ✅ مدیریت دامنه‌های تجاری با معماری DDD
+- ✅ سیستم حسابداری کامل با اسناد، حساب‌ها و دفاتر سالیانه
+- ✅ مانیتورینگ و لاگینگ پیشرفته
+- ✅ قابلیت مقیاس‌پذیری بالا و امنیت
+- ✅ GraphQL API برای کوئری‌های پیشرفته
+- ✅ امضای دیجیتال و مدیریت نسخه‌های اسناد
+- ✅ سیستم ارسال پیام‌ها (SMS, Email, Notification)
+- ✅ پشتیبانی از Mobile و PWA
 
-### 🗄️ [دیتابیس‌ها](./Database/Home.md)
+---
 
-- [CockroachDB](./Database/CockroachDB.md)
-- [ClickHouse](./Database/ClickHouse.md)
-- [Redis](./Database/Redis.md)
+## 🚀 شروع سریع
 
-### 🔐 [سیستم‌های امنیتی و احراز هویت](./Security/Home.md)
+### مستندات اصلی
 
-- [Keycloak](./Security/Keycloak.md)
-- [مدیریت کاربران](./Security/User-Management.md)
-- [مدیریت دسترسی‌ها](./Security/Access-Control.md)
+- 📋 **[پروپوزال اولیه پروژه](Proposal)** - مستندات کامل پروپوزال، معماری، و توجیهات فنی و بیزینسی
+- 🔗 **[فهرست لینک‌های مفید و مستندات](References)** - فهرست کامل تمام لینک‌های مفید و مستندات رسمی تکنولوژی‌های استفاده
+  شده
 
-### 📊 [مانیتورینگ و لاگینگ](./Monitoring/Home.md)
+### راهنماهای سریع
 
-- [Spring Boot Admin](./Monitoring/Spring-Boot-Admin.md)
-- [Grafana](./Monitoring/Grafana.md)
-- [Prometheus](./Monitoring/Prometheus.md)
+- 📚 **[راهنمای شروع](Development/Getting-Started)** - راهنمای نصب و راه‌اندازی پروژه
+- 🏗️ **[معماری سیستم](Architecture/System-Architecture)** - معماری کلی سیستم
+- 🔧 **[کامپوننت‌های Backend](Backend/Home)** - تمام سرویس‌های backend
+- 🎨 **[کامپوننت‌های Frontend](Frontend/Home)** - تمام کامپوننت‌های frontend
 
-### 🐳 [Docker و Containerization](./Docker/Home.md)
+---
 
-- [Docker Compose](./Docker/Docker-Compose.md)
-- [Docker Security](./Docker/Docker-Security.md)
-- [Multi-stage Builds](./Docker/Multi-stage-Builds.md)
+## 📚 فهرست مطالب
 
-### 🚀 [CI/CD و DevOps](./CI-CD/Home.md)
+### 🏗️ معماری سیستم
 
-- [CI/CD Pipeline](./CI-CD/Pipeline.md)
-- [نسخه‌گذاری](./CI-CD/Versioning.md)
-- [Deployment](./CI-CD/Deployment.md)
+- [معماری کلی سیستم](Architecture/System-Architecture)
+- [معماری میکروسرویس‌ها](Architecture/Microservices-Architecture)
+- [معماری DDD](Architecture/DDD-Architecture)
+- [معماری امنیت](Architecture/Security-Architecture)
+- [Transactional Outbox Pattern](Architecture/Transactional-Outbox-Pattern)
 
-### 🔄 [Kafka و Messaging](./Kafka/Home.md)
+### 🔧 کامپوننت‌های Backend
 
-- [معماری Kafka](./Kafka/Architecture.md)
-- [Topic Management](./Kafka/Topic-Management.md)
-- [Event Streaming](./Kafka/Event-Streaming.md)
+- [پروژه Infrastructure](Backend/Infrastructure)
+- [پروژه WorkFlow](Backend/WorkFlow)
+- [پروژه Report Manager](Backend/Report-Manager)
+- [پروژه Accounting Service](Backend/Accounting-Service)
+- [Gateway UI](Backend/Gateway-UI)
+- [Gateway External](Backend/Gateway-External)
+- [Gateway Input](Backend/Gateway-Input)
+- [Business Services (DDD)](Backend/Business-Services)
+- [GraphQL Service](Backend/GraphQL-Service)
+- [Messaging Service](Backend/Messaging-Service)
+- [Document Archive Service](Backend/Document-Archive-Service)
+- [eSignature Service](Backend/eSignature-Service)
+- [Document Versioning](Backend/Document-Versioning)
+- [ClickHouse Manager](Backend/ClickHouse-Manager)
+- [Schedule & Event Manager](Backend/Schedule-Event-Manager)
+- [ماژول تست](Backend/Testing-Module)
 
-### 🌐 [Nginx و Routing](./Nginx/Home.md)
+### 🎨 کامپوننت‌های Frontend
 
-- [Routing Configuration](./Nginx/Routing.md)
-- [Load Balancing](./Nginx/Load-Balancing.md)
-- [SSL/TLS](./Nginx/SSL-TLS.md)
+- [معماری Micro Frontends](Frontend/Micro-Frontends)
+- [صفحه اصلی سایت](Frontend/Main-Page)
+- [پنل کاربران](Frontend/User-Panel)
+- [پنل مدیران](Frontend/Admin-Panel)
+- [Mobile Application](Frontend/Mobile-Application)
+- [Web Responsive & PWA](Frontend/Web-Responsive-PWA)
+- [UI Libraries & Tools](Frontend/UI-Libraries-Tools)
+- [تست‌های Frontend](Frontend/Testing)
 
-### 📝 [مستندات بیزینسی](./Business/Home.md)
+### 🗄️ دیتابیس‌ها
 
-- [نیازمندی‌های بیزینسی](./Business/Business-Requirements.md)
-- [روندهای کاری](./Business/Workflows.md)
-- [قواعد تجاری](./Business/Business-Rules.md)
-- [گزارش‌های مدیریتی](./Business/Management-Reports.md)
+- [CockroachDB](Database/CockroachDB)
+- [ClickHouse](Database/ClickHouse)
+- [Redis](Database/Redis)
 
-### 🧪 [تست و کیفیت](./Testing/Home.md)
+### 🔐 سیستم‌های امنیتی و احراز هویت
 
-- [استراتژی تست](./Testing/Test-Strategy.md)
-- [Unit Testing](./Testing/Unit-Testing.md)
-- [Integration Testing](./Testing/Integration-Testing.md)
-- [E2E Testing](./Testing/E2E-Testing.md)
+- [Keycloak](Security/Keycloak)
+- [مدیریت کاربران](Security/User-Management)
+- [مدیریت دسترسی‌ها](Security/Access-Control)
 
-### 📚 [راهنماهای توسعه](./Development/Home.md)
+### 📊 مانیتورینگ و لاگینگ
 
-- [راهنمای شروع](./Development/Getting-Started.md)
-- [استانداردهای کدنویسی](./Development/Coding-Standards.md)
-- [Git Workflow](./Development/Git-Workflow.md)
-- [API Documentation](./Development/API-Documentation.md)
+- [Spring Boot Admin](Monitoring/Spring-Boot-Admin)
+- [Grafana](Monitoring/Grafana)
+- [Prometheus](Monitoring/Prometheus)
+
+### 🐳 Docker و Containerization
+
+- [Docker Compose](Docker/Docker-Compose)
+- [Docker Security](Docker/Docker-Security)
+- [Multi-stage Builds](Docker/Multi-stage-Builds)
+
+### 🚀 CI/CD و DevOps
+
+- [CI/CD Pipeline](CI-CD/Pipeline)
+- [نسخه‌گذاری](CI-CD/Versioning)
+- [Deployment](CI-CD/Deployment)
+
+### 🔄 Kafka و Messaging
+
+- [معماری Kafka](Kafka/Architecture)
+- [Topic Management](Kafka/Topic-Management)
+- [Event Streaming](Kafka/Event-Streaming)
+
+### 🌐 Nginx و Routing
+
+- [Routing Configuration](Nginx/Routing)
+- [Load Balancing](Nginx/Load-Balancing)
+- [SSL/TLS](Nginx/SSL-TLS)
+
+### 📝 مستندات بیزینسی
+
+- [نیازمندی‌های بیزینسی](Business/Business-Requirements)
+- [روندهای کاری](Business/Workflows)
+- [قواعد تجاری](Business/Business-Rules)
+- [گزارش‌های مدیریتی](Business/Management-Reports)
+
+### 🧪 تست و کیفیت
+
+- [استراتژی تست](Testing/Test-Strategy)
+- [Unit Testing](Testing/Unit-Testing)
+- [Integration Testing](Testing/Integration-Testing)
+- [E2E Testing](Testing/E2E-Testing)
+
+### 📚 راهنماهای توسعه
+
+- [راهنمای شروع](Development/Getting-Started)
+- [استانداردهای کدنویسی](Development/Coding-Standards)
+- [Git Workflow](Development/Git-Workflow)
+- [API Documentation](Development/API-Documentation)
+
+---
+
+## 🛠️ تکنولوژی‌های کلیدی
+
+### Backend
+
+- **Java Spring Boot 3.2.x** - Framework اصلی
+- **Spring Security** - امنیت
+- **Spring Cloud** - میکروسرویس
+- **Spring GraphQL** - GraphQL API
+- **Camunda BPM** - Workflow Engine
+- **JasperServer + DynamicReports** - گزارش‌دهی
+- **Apache Kafka** - Messaging
+- **Keycloak** - Identity & Access Management
+
+### Frontend
+
+- **React 18+** - کتابخانه UI
+- **TypeScript** - Type safety
+- **Vite** - Build tool
+- **Redux Toolkit + RTK Query** - State management
+- **React Query** - Server state management
+- **Micro Frontends** - معماری frontend
+
+### Databases
+
+- **CockroachDB** - دیتابیس اصلی
+- **ClickHouse** - دیتابیس تحلیلی
+- **Redis** - Cache و Buffer
+
+### Infrastructure
+
+- **Docker** - Containerization
+- **Nginx** - Reverse Proxy
+- **Grafana + Prometheus** - Monitoring
+
+---
+
+## 📖 مستندات بیشتر
+
+برای اطلاعات بیشتر، به [پروپوزال اولیه](Proposal) و [فهرست لینک‌های مفید](References) مراجعه کنید.
+
+---
+
+## 🤝 مشارکت
+
+برای مشارکت در پروژه، به [Git Workflow](Development/Git-Workflow) و [استانداردهای کدنویسی](Development/Coding-Standards)
+مراجعه کنید.
+
+---
+
+## 📞 تماس
+
+برای سوالات و پشتیبانی:
+
+- 📧 Issues: GitHub Issues
+- 📖 Wiki: [مستندات کامل](Home)
+
+---
+
+<div align="center">
+
+**نکته**: این مستندات به صورت مداوم به‌روزرسانی می‌شوند.
+
+</div>

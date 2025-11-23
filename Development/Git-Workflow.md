@@ -64,3 +64,11 @@ footer
 3. **Regular Pulls**: pull منظم
 4. **Code Reviews**: بررسی کد
 
+## لینک‌های مفید
+
+- [Git Documentation](https://git-scm.com/doc)
+- [Git Flow](https://nvie.com/posts/a-successful-git-branching-model/)
+- [GitHub Flow](https://docs.github.com/en/get-started/quickstart/github-flow)
+- [Conventional Commits](https://www.conventionalcommits.org/)
+- [Pull Request Best Practices](https://github.com/blog/1943-how-to-write-the-perfect-pull-request)
+

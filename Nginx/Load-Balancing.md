@@ -61,3 +61,12 @@ upstream backend {
 }
 ```
 
+## لینک‌های مفید
+
+- [Nginx Documentation](https://nginx.org/en/docs/)
+- [Nginx Load Balancing](https://nginx.org/en/docs/http/load_balancing.html)
+- [Nginx Upstream Module](https://nginx.org/en/docs/http/ngx_http_upstream_module.html)
+- [Load Balancing Algorithms](https://www.nginx.com/resources/glossary/load-balancing/)
+- [Session Persistence](https://www.nginx.com/products/nginx/load-balancing/#session-persistence)
+- [Health Checks in Nginx](https://nginx.org/en/docs/http/ngx_http_upstream_hc_module.html)
+

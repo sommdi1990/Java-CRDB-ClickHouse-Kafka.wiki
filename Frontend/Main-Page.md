@@ -92,3 +92,14 @@ main-page/
 - **Sitemap**: XML sitemap
 - **Robots.txt**: برای crawlers
 
+## لینک‌های مفید
+
+- [React Documentation](https://react.dev/)
+- [TypeScript Documentation](https://www.typescriptlang.org/docs/)
+- [React Router Documentation](https://reactrouter.com/)
+- [Material-UI Documentation](https://mui.com/)
+- [React Hook Form Documentation](https://react-hook-form.com/)
+- [React Query Documentation](https://tanstack.com/query/latest)
+- [SEO Best Practices](https://developers.google.com/search/docs/beginner/seo-starter-guide)
+- [Schema.org](https://schema.org/) - Structured data
+

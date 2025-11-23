@@ -39,3 +39,14 @@
 - Integration با Prometheus
 - Memory usage monitoring
 
+## لینک‌های مفید
+
+- [Redis Documentation](https://redis.io/docs/)
+- [Redis University](https://university.redis.com/)
+- [Redis Commands](https://redis.io/commands/)
+- [Redis Data Types](https://redis.io/docs/manual/data-types/)
+- [Redis Streams](https://redis.io/docs/manual/data-types/streams/)
+- [Redis Sentinel](https://redis.io/docs/manual/sentinel/)
+- [Redis Cluster](https://redis.io/docs/manual/scaling/)
+- [Redis Insight](https://redis.io/insight/)
+

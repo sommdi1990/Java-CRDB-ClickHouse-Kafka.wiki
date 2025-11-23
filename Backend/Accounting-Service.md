@@ -218,3 +218,14 @@ Accounting Domain
 - اصل تحقق درآمد
 - اصل تطابق هزینه با درآمد
 
+## لینک‌های مفید
+
+- [Spring Boot Documentation](https://spring.io/projects/spring-boot)
+- [Spring Data JPA Documentation](https://spring.io/projects/spring-data-jpa)
+- [Domain-Driven Design](https://martinfowler.com/bliki/DomainDrivenDesign.html)
+- [DDD Patterns](https://martinfowler.com/bliki/DomainDrivenDesign.html)
+- [JasperReports Documentation](https://community.jaspersoft.com/documentation)
+- [DynamicReports Documentation](https://www.dynamicreports.org/documentation)
+- [Accounting Principles](https://www.accountingcoach.com/accounting-basics/explanation)
+- [Double-Entry Bookkeeping](https://www.investopedia.com/terms/d/double-entry.asp)
+

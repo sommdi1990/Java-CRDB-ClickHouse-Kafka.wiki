@@ -58,3 +58,14 @@
 - `POST /api/templates` - آپلود template جدید
 - `GET /api/templates/{id}` - دریافت template
 
+## لینک‌های مفید
+
+- [JasperReports Documentation](https://community.jaspersoft.com/documentation)
+- [JasperReports Server Documentation](https://community.jaspersoft.com/documentation/jasperreports-server)
+- [DynamicReports Documentation](https://www.dynamicreports.org/documentation)
+- [DynamicReports Examples](https://www.dynamicreports.org/examples)
+- [Apache POI Documentation](https://poi.apache.org/)
+- [iText Documentation](https://itextpdf.com/en/resources/guides/itext-7)
+- [JasperReports Tutorial](https://www.tutorialspoint.com/jasper_reports/index.htm)
+- [Report Design Best Practices](https://community.jaspersoft.com/wiki/report-design-best-practices)
+

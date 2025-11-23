@@ -63,3 +63,10 @@ end
 - **Business Services**: برای domain rules
 - **Report Manager**: برای reporting rules
 
+## لینک‌های مفید
+
+- [Drools Documentation](https://www.drools.org/learn/documentation.html)
+- [Business Rules Engine](https://en.wikipedia.org/wiki/Business_rules_engine)
+- [Rule-Based Systems](https://en.wikipedia.org/wiki/Rule-based_system)
+- [Drools Examples](https://www.drools.org/learn/examples.html)
+

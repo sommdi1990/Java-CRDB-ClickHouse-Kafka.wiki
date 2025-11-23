@@ -108,3 +108,12 @@ public ResponseEntity<Void> handleWebhook(
 - **Error Rates**: monitoring errors
 - **Processing Time**: performance metrics
 
+## لینک‌های مفید
+
+- [Spring Cloud Gateway Documentation](https://spring.io/projects/spring-cloud-gateway)
+- [Spring WebFlux Documentation](https://docs.spring.io/spring-framework/reference/web/webflux.html)
+- [Apache Kafka Documentation](https://kafka.apache.org/documentation/)
+- [Webhook Security Best Practices](https://webhooks.fyi/best-practices/security)
+- [HMAC Signature Verification](https://en.wikipedia.org/wiki/HMAC)
+- [Dead Letter Queue Pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html)
+

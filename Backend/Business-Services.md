@@ -105,3 +105,15 @@ public class DocumentApplicationService {
 - **API Gateway**: برای external access
 - **Shared Database**: با schema separation
 
+## لینک‌های مفید
+
+- [Domain-Driven Design](https://martinfowler.com/bliki/DomainDrivenDesign.html)
+- [DDD Patterns](https://martinfowler.com/bliki/DomainDrivenDesign.html)
+- [Aggregate Pattern](https://martinfowler.com/bliki/DDD_Aggregate.html)
+- [Event Sourcing](https://martinfowler.com/eaaDev/EventSourcing.html)
+- [CQRS Pattern](https://martinfowler.com/bliki/CQRS.html)
+- [Bounded Context](https://martinfowler.com/bliki/BoundedContext.html)
+- [Spring Data JPA Documentation](https://spring.io/projects/spring-data-jpa)
+- [GraphQL Documentation](https://graphql.org/learn/)
+- [gRPC Documentation](https://grpc.io/docs/)
+

@@ -82,3 +82,12 @@ public void consumeEvent(DomainEvent event) {
 3. **Error Handling**: retry و dead letter queue
 4. **Monitoring**: monitoring events
 
+## لینک‌های مفید
+
+- [Apache Kafka Documentation](https://kafka.apache.org/documentation/)
+- [Spring Kafka Documentation](https://docs.spring.io/spring-kafka/reference/html/)
+- [Event Sourcing Pattern](https://martinfowler.com/eaaDev/EventSourcing.html)
+- [CQRS Pattern](https://martinfowler.com/bliki/CQRS.html)
+- [Idempotency Pattern](https://restfulapi.net/idempotent-rest-apis/)
+- [Dead Letter Queue Pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html)
+

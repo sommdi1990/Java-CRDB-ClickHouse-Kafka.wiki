@@ -112,3 +112,13 @@ ORDER BY hour DESC
 - **Grafana**: برای visualization
 - **Prometheus**: برای metrics
 
+## لینک‌های مفید
+
+- [ClickHouse Documentation](https://clickhouse.com/docs)
+- [ClickHouse SQL Reference](https://clickhouse.com/docs/en/sql-reference/)
+- [ClickHouse Performance Tuning](https://clickhouse.com/docs/en/guides/improving-query-performance/)
+- [ClickHouse Best Practices](https://clickhouse.com/docs/en/guides/best-practices/)
+- [Grafana ClickHouse Integration](https://grafana.com/docs/grafana/latest/datasources/clickhouse/)
+- [Redis Documentation](https://redis.io/docs/)
+- [Spring Scheduler Documentation](https://docs.spring.io/spring-framework/reference/integration/scheduling.html)
+

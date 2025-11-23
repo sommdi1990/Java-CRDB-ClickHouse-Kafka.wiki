@@ -156,3 +156,13 @@ public class Event {
 - **WorkFlow Service**: برای workflow execution
 - **Report Manager**: برای scheduled reports
 
+## لینک‌های مفید
+
+- [Quartz Scheduler Documentation](https://www.quartz-scheduler.org/documentation/)
+- [Quartz Tutorial](https://www.quartz-scheduler.org/documentation/quartz-2.3.0/tutorials/)
+- [Spring Scheduler Documentation](https://docs.spring.io/spring-framework/reference/integration/scheduling.html)
+- [Cron Expression Guide](https://www.quartz-scheduler.org/documentation/quartz-2.3.0/tutorials/crontrigger.html)
+- [Persian Calendar Libraries](https://github.com/ilius/starcal)
+- [iCal Specification](https://icalendar.org/)
+- [RFC 5545 - iCalendar](https://datatracker.ietf.org/doc/html/rfc5545)
+

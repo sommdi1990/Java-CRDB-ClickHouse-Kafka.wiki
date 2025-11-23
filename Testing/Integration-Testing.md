@@ -49,3 +49,10 @@ class OrderIntegrationTest {
 3. **Fast Execution**: تست‌های سریع
 4. **Clean State**: state تمیز
 
+## لینک‌های مفید
+
+- [Testcontainers Documentation](https://www.testcontainers.org/)
+- [Integration Testing Best Practices](https://www.guru99.com/integration-testing.html)
+- [Contract Testing](https://docs.pact.io/)
+- [API Testing](https://www.postman.com/api-testing/)
+

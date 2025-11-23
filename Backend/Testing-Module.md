@@ -128,3 +128,13 @@ class OrderE2ETest {
 4. **Clear Names**: نام‌های واضح برای تست‌ها
 5. **Mock External Dependencies**: Mock کردن dependencies خارجی
 
+## لینک‌های مفید
+
+- [JUnit 5 Documentation](https://junit.org/junit5/docs/current/user-guide/)
+- [Mockito Documentation](https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html)
+- [AssertJ Documentation](https://assertj.github.io/doc/)
+- [Testcontainers Documentation](https://www.testcontainers.org/)
+- [WireMock Documentation](http://wiremock.org/docs/)
+- [Spring Boot Test Documentation](https://docs.spring.io/spring-boot/docs/current/reference/html/features.html#features.testing)
+- [Testing Best Practices](https://martinfowler.com/articles/practical-test-pyramid.html)
+

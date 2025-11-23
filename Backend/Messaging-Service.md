@@ -145,3 +145,16 @@ messaging:
 - Integration با Document Archive Service (برای email attachments)
 - Integration با eSignature Service (برای email notifications)
 
+## لینک‌های مفید
+
+- [Spring Mail Documentation](https://docs.spring.io/spring-framework/reference/integration/email.html)
+- [Twilio Documentation](https://www.twilio.com/docs)
+- [Twilio SMS API](https://www.twilio.com/docs/sms)
+- [SendGrid Documentation](https://docs.sendgrid.com/)
+- [Mailgun Documentation](https://documentation.mailgun.com/)
+- [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging)
+- [OneSignal Documentation](https://documentation.onesignal.com/)
+- [Apple Push Notification Service](https://developer.apple.com/documentation/usernotifications)
+- [Thymeleaf Documentation](https://www.thymeleaf.org/documentation.html)
+- [Freemarker Documentation](https://freemarker.apache.org/docs/)
+

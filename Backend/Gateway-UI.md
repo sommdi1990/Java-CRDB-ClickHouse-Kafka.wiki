@@ -80,3 +80,13 @@ spring:
 - **Rate Limiting**: per user/IP
 - **CORS**: Cross-Origin Resource Sharing
 
+## لینک‌های مفید
+
+- [Spring Cloud Gateway Documentation](https://spring.io/projects/spring-cloud-gateway)
+- [Spring Cloud Gateway Reference](https://docs.spring.io/spring-cloud-gateway/docs/current/reference/html/)
+- [Spring Security Documentation](https://spring.io/projects/spring-security)
+- [Redis Documentation](https://redis.io/docs/)
+- [Resilience4j Documentation](https://resilience4j.readme.io/) - Circuit Breaker
+- [API Gateway Pattern](https://microservices.io/patterns/apigateway.html)
+- [CORS Documentation](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)
+

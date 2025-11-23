@@ -90,3 +90,11 @@ public class AdminController {
 3. **Permission Granularity**: دسترسی‌های دقیق
 4. **Audit Logging**: ثبت تمام دسترسی‌ها
 
+## لینک‌های مفید
+
+- [Spring Security Documentation](https://spring.io/projects/spring-security)
+- [Spring Security Method Security](https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html)
+- [RBAC Pattern](https://en.wikipedia.org/wiki/Role-based_access_control)
+- [Principle of Least Privilege](https://en.wikipedia.org/wiki/Principle_of_least_privilege)
+- [Access Control Best Practices](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+

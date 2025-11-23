@@ -51,3 +51,12 @@ mount(document.getElementById('main-page'));
 mountUserPanel(document.getElementById('user-panel'));
 ```
 
+## لینک‌های مفید
+
+- [Module Federation Documentation](https://webpack.js.org/concepts/module-federation/)
+- [Single-SPA Documentation](https://single-spa.js.org/docs/getting-started-overview)
+- [qiankun Documentation](https://qiankun.umijs.org/)
+- [Micro Frontends Guide](https://micro-frontends.org/)
+- [Webpack Module Federation](https://webpack.js.org/concepts/module-federation/)
+- [Vite Plugin Federation](https://github.com/originjs/vite-plugin-federation)
+

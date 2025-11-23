@@ -155,3 +155,15 @@ npx create-react-app pwa-app
 - Service worker registration
 - Manifest configuration
 
+## لینک‌های مفید
+
+- [React Native Documentation](https://reactnative.dev/docs/getting-started)
+- [React Navigation Documentation](https://reactnavigation.org/)
+- [Redux Toolkit Documentation](https://redux-toolkit.js.org/)
+- [React Query Documentation](https://tanstack.com/query/latest)
+- [React Native Paper Documentation](https://callstack.github.io/react-native-paper/)
+- [Detox Documentation](https://wix.github.io/Detox/)
+- [Appium Documentation](https://appium.io/docs/en/latest/)
+- [CodePush Documentation](https://docs.microsoft.com/en-us/appcenter/distribution/codepush/)
+- [PWA Documentation](https://web.dev/progressive-web-apps/)
+
