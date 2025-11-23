@@ -2,7 +2,7 @@
 
 <div align="right">
 
-[← بازگشت به Architecture](Architecture-Home) | [← صفحه اصلی](Architecture-Home)
+[← بازگشت به Architecture](Architecture-Home) | [← صفحه اصلی](Home)
 
 </div>
 
@@ -311,7 +311,7 @@ public class OutboxEvent {
 
 <div align="center">
 
-[↑ بازگشت به بالا](#transactional-outbox-pattern) | [← بازگشت به Architecture](Architecture-Home) | [← صفحه اصلی](Architecture-Home)
+[↑ بازگشت به بالا](#transactional-outbox-pattern) | [← بازگشت به Architecture](Architecture-Home) | [← صفحه اصلی](Home)
 
 </div>
 

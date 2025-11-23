@@ -2,7 +2,7 @@
 
 <div align="right">
 
-[← بازگشت به Architecture](Architecture-Home) | [← صفحه اصلی](Architecture-Home)
+[← بازگشت به Architecture](Architecture-Home) | [← صفحه اصلی](Home)
 
 </div>
 
@@ -79,7 +79,7 @@ Response
 
 <div align="center">
 
-[↑ بازگشت به بالا](#معماری-کلی-سیستم) | [← بازگشت به Architecture](Architecture-Home) | [← صفحه اصلی](Architecture-Home)
+[↑ بازگشت به بالا](#معماری-کلی-سیستم) | [← بازگشت به Architecture](Architecture-Home) | [← صفحه اصلی](Home)
 
 </div>
 

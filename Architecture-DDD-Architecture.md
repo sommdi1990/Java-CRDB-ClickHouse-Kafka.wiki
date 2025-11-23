@@ -2,7 +2,7 @@
 
 <div align="right">
 
-[← بازگشت به Architecture](Architecture-Home) | [← صفحه اصلی](Architecture-Home)
+[← بازگشت به Architecture](Architecture-Home) | [← صفحه اصلی](Home)
 
 </div>
 
@@ -229,7 +229,7 @@ public interface DocumentRepository {
 
 <div align="center">
 
-[↑ بازگشت به بالا](#معماری-ddd-domain-driven-design) | [← بازگشت به Architecture](Architecture-Home) | [← صفحه اصلی](Architecture-Home)
+[↑ بازگشت به بالا](#معماری-ddd-domain-driven-design) | [← بازگشت به Architecture](Architecture-Home) | [← صفحه اصلی](Home)
 
 </div>
 
