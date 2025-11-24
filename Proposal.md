@@ -27,6 +27,8 @@
 - سیستم ارسال پیام‌ها (SMS, Email, Notification)
 - پشتیبانی از Mobile و Web Responsive و PWA
 - سیستم آرشیو و مدیریت اسناد
+- **Mayan EDMS**: سیستم مدیریت اسناد یکپارچه به عنوان بخشی از کانتینر Docker
+- **سیستم تقویم پیشرفته**: سیستم تقویم شبیه Google Calendar با پشتیبانی از تقویم شمسی و میلادی و اطلاع‌رسانی رویدادها
 - سیستم حسابداری کامل (Accounting Service) با اسناد، حساب‌ها و دفاتر سالیانه
 
 ### 1.2. چالش‌های موجود
@@ -120,7 +122,14 @@
     - APIهای جستجو و تحلیل
 
 7. **Schedule & Event Manager Service**
-    - مدیریت تقویم و رویدادها
+    - سیستم تقویم پیشرفته شبیه Google Calendar
+    - پشتیبانی از تقویم شمسی (Persian/Jalali) و میلادی (Gregorian)
+    - ثبت و مدیریت رویدادها (Events)
+    - اطلاع‌رسانی به کاربران برای رویدادها (Notifications)
+    - Reminders و Alerts
+    - تقویم اشتراکی (Shared Calendars)
+    - تقویم گروهی (Group Calendars)
+    - همگام‌سازی با تقویم‌های خارجی (iCal, Google Calendar)
     - اجرای خودکار تسک‌ها
     - Job Scheduling (Quartz/Spring Scheduler)
 
@@ -148,6 +157,10 @@
     - ذخیره‌سازی عکس‌ها و فایل‌ها
     - Document Versioning
     - Full-text search
+    - **Mayan EDMS Integration**: استفاده از Mayan EDMS به عنوان سیستم مدیریت اسناد یکپارچه
+    - Integration با Mayan EDMS از طریق API
+    - مدیریت فایل‌ها و اسناد در Mayan EDMS
+    - اتصال به پروژه‌های Java و Frontend
 
 12. **eSignature Service**
     - امضای دیجیتال اسناد
@@ -191,6 +204,7 @@
 - **Spring Boot Admin**: Application monitoring
 - **Grafana + Prometheus**: Metrics and Logging
 - **Flyway**: Database migration و schema versioning
+- **Mayan EDMS**: سیستم مدیریت اسناد و فایل‌ها (به عنوان بخشی از کانتینر یکپارچه Docker)
 
 ---
 
@@ -728,6 +742,187 @@ business-services/
 - Integration با eSignature برای امضای اسناد
 - Integration با WorkFlow برای approval workflows
 
+### 13.8. Calendar System (Google Calendar-like)
+
+**هدف:**
+سیستم تقویم پیشرفته شبیه Google Calendar با پشتیبانی از تقویم شمسی و میلادی برای ثبت و مدیریت رویدادها.
+
+**قابلیت‌ها:**
+
+- **پشتیبانی از تقویم‌های مختلف**:
+    - تقویم شمسی (Persian/Jalali Calendar)
+    - تقویم میلادی (Gregorian Calendar)
+    - تبدیل خودکار بین تقویم‌ها
+    - نمایش همزمان هر دو تقویم
+
+- **مدیریت رویدادها (Events)**:
+    - ایجاد، ویرایش و حذف رویدادها
+    - رویدادهای تک‌باره (One-time events)
+    - رویدادهای تکراری (Recurring events)
+    - رویدادهای تمام‌روزه (All-day events)
+    - رویدادهای با زمان مشخص (Timed events)
+    - رویدادهای چندروزه (Multi-day events)
+
+- **تقویم‌های اشتراکی**:
+    - تقویم شخصی (Personal Calendar)
+    - تقویم گروهی (Group Calendar)
+    - تقویم سازمانی (Organization Calendar)
+    - اشتراک‌گذاری تقویم با کاربران دیگر
+    - مدیریت دسترسی (خواندن/نوشتن)
+
+- **اطلاع‌رسانی و یادآوری**:
+    - اطلاع‌رسانی به کاربران برای رویدادها
+    - یادآوری‌های چندگانه (Multiple reminders)
+    - یادآوری از طریق Email
+    - یادآوری از طریق SMS
+    - Push Notifications
+    - In-app Notifications
+    - یادآوری‌های قابل تنظیم (قبل از رویداد)
+
+- **ویژگی‌های پیشرفته**:
+    - نمایش تقویم به صورت روزانه، هفتگی، ماهانه
+    - جستجوی رویدادها
+    - فیلتر رویدادها بر اساس نوع، تاریخ، کاربر
+    - رنگ‌بندی رویدادها
+    - دسته‌بندی رویدادها (Categories/Tags)
+    - مکان رویداد (Location)
+    - توضیحات و یادداشت‌ها
+    - ضمیمه‌ها (Attachments)
+
+- **همگام‌سازی**:
+    - Export به iCal format
+    - Import از iCal format
+    - همگام‌سازی با Google Calendar (در صورت نیاز)
+    - همگام‌سازی با Outlook Calendar (در صورت نیاز)
+
+- **تعطیلات و رویدادهای خاص**:
+    - تعطیلات رسمی ایران (شمسی)
+    - تعطیلات بین‌المللی (میلادی)
+    - رویدادهای سازمانی
+    - رویدادهای قابل تنظیم
+
+**تکنولوژی:**
+
+- Spring Boot 3.2.x
+- Persian Calendar Libraries (مانند `time4j` یا `persian-calendar`)
+- Quartz Scheduler برای یادآوری‌ها
+- Integration با Messaging Service برای اطلاع‌رسانی
+- REST API برای Frontend
+- WebSocket برای Real-time updates
+
+**Integration:**
+
+- Integration با Messaging Service برای ارسال Email، SMS و Notifications
+- Integration با Schedule & Event Manager Service
+- Integration با WorkFlow Service برای رویدادهای مرتبط با workflow
+- Integration با Document Archive Service برای ضمیمه‌ها
+
+### 13.9. Mayan EDMS Integration
+
+**هدف:**
+استفاده از Mayan EDMS به عنوان بخشی از کانتینر یکپارچه Docker برای مدیریت فایل‌ها و اسناد و اتصال به پروژه‌های Java و
+Frontend.
+
+**قابلیت‌ها:**
+
+- **Mayan EDMS به عنوان Document Management System**:
+    - مدیریت کامل اسناد و فایل‌ها
+    - Version control برای اسناد
+    - Metadata management
+    - Full-text search
+    - Document indexing
+    - OCR capabilities
+    - Document preview
+    - Access control و permissions
+
+- **Integration با Docker**:
+    - اجرای Mayan EDMS به عنوان بخشی از Docker Compose
+    - کانتینر یکپارچه با سایر سرویس‌ها
+    - Networking بین سرویس‌ها
+    - Volume management برای persistence
+    - Health checks و monitoring
+
+- **اتصال به پروژه‌های Java**:
+    - REST API integration
+    - Mayan EDMS REST API client
+    - Spring Boot integration
+    - Document upload/download از Java services
+    - Metadata management از Java
+    - Event-driven integration با Kafka
+
+- **اتصال به Frontend**:
+    - REST API calls از React
+    - Document viewer component
+    - Upload/download UI components
+    - Search interface
+    - Metadata editing interface
+
+- **ویژگی‌های Mayan EDMS**:
+    - Document types و categories
+    - Workflow integration
+    - Document check-in/check-out
+    - Document approval workflows
+    - Audit trail
+    - Document retention policies
+    - Document encryption
+
+**تکنولوژی:**
+
+- **Mayan EDMS**: Open-source Document Management System
+- **Docker**: Containerization
+- **Docker Compose**: Orchestration
+- **REST API**: برای integration
+- **Python**: Mayan EDMS backend (managed separately)
+- **PostgreSQL**: Database برای Mayan EDMS
+- **Redis**: Cache برای Mayan EDMS
+
+**معماری Integration:**
+
+```
+┌─────────────────────────────────────────┐
+│         Docker Compose Network         │
+├─────────────────────────────────────────┤
+│                                         │
+│  ┌──────────────┐    ┌──────────────┐  │
+│  │  Java        │    │  Mayan EDMS  │  │
+│  │  Services    │◄──►│  Container   │  │
+│  └──────────────┘    └──────────────┘  │
+│         │                    │         │
+│         │                    │         │
+│  ┌──────▼────────────────────▼──────┐  │
+│  │      Frontend (React)            │  │
+│  └──────────────────────────────────┘  │
+│                                         │
+└─────────────────────────────────────────┘
+```
+
+**Integration Points:**
+
+- **Java Services**:
+    - REST API client برای Mayan EDMS
+    - Document upload/download service
+    - Metadata synchronization
+    - Event publishing به Kafka برای document events
+
+- **Frontend**:
+    - Document viewer component
+    - Upload/download functionality
+    - Search interface
+    - Metadata management UI
+
+- **Document Archive Service**:
+    - Integration با Mayan EDMS به عنوان storage backend
+    - یا استفاده از Mayan EDMS به عنوان primary DMS
+    - یا استفاده از Mayan EDMS برای specific document types
+
+**Configuration:**
+
+- Docker Compose configuration برای Mayan EDMS
+- Environment variables
+- Network configuration
+- Volume mounts
+- Health checks
+
 ---
 
 ## 14. Transactional Outbox Pattern
@@ -1258,9 +1453,11 @@ Deployment چندین سرویس به صورت هماهنگ چالش است.
 - GraphQL Service
 - Messaging Service
 - Document Archive Service
+- **Mayan EDMS Integration**: راه‌اندازی و integration با Mayan EDMS
 - eSignature Service
 - Document Versioning
 - Accounting Service
+- **Calendar System (Google Calendar-like)**: سیستم تقویم پیشرفته با پشتیبانی از تقویم شمسی و میلادی
 - Transactional Outbox Pattern implementation
 
 ### Phase 6: Mobile (4-6 هفته)

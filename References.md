@@ -127,6 +127,44 @@
 | **Jenkins**        | Automation server          | [Jenkins Docs](https://www.jenkins.io/doc/)               | [Jenkins Tutorial](https://www.jenkins.io/doc/pipeline/tour/hello-world/)           |
 | **ArgoCD**         | GitOps continuous delivery | [ArgoCD Docs](https://argo-cd.readthedocs.io/)            | [ArgoCD Getting Started](https://argo-cd.readthedocs.io/en/stable/getting_started/) |
 
+## Calendar & Event Management
+
+| ابزار                    | توضیح                             | لینک Documentation                                                                                     | لینک‌های اضافی                                                                                                                                 |
+|--------------------------|-----------------------------------|--------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Quartz Scheduler**     | Job scheduling library            | [Quartz Scheduler Docs](https://www.quartz-scheduler.org/documentation/)                               | [Quartz Tutorial](https://www.quartz-scheduler.org/documentation/quartz-2.3.0/tutorials/)                                                      |
+| **Spring Scheduler**     | Spring scheduling support         | [Spring Scheduler Docs](https://docs.spring.io/spring-framework/reference/integration/scheduling.html) | [Spring @Scheduled](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/annotation/Scheduled.html) |
+| **Persian Calendar**     | Persian/Jalali calendar libraries | [starcal GitHub](https://github.com/ilius/starcal)                                                     | [time4j GitHub](https://github.com/MenoData/Time4J), [persian-calendar GitHub](https://github.com/omid/Persian-Calendar)                       |
+| **Joda-Time**            | Date and time library             | [Joda-Time Docs](https://www.joda.org/joda-time/)                                                      | [Joda-Time User Guide](https://www.joda.org/joda-time/userguide.html)                                                                          |
+| **Java 8 Date/Time API** | Modern date/time API              | [Java 8 Date/Time API](https://docs.oracle.com/javase/8/docs/api/java/time/package-summary.html)       | [Java Date/Time Tutorial](https://docs.oracle.com/javase/tutorial/datetime/)                                                                   |
+| **iCalendar (iCal)**     | Calendar data exchange format     | [iCal Specification](https://icalendar.org/)                                                           | [RFC 5545](https://datatracker.ietf.org/doc/html/rfc5545), [RFC 7986](https://datatracker.ietf.org/doc/html/rfc7986)                           |
+| **CalDAV**               | Calendar server protocol          | [CalDAV RFC 4791](https://datatracker.ietf.org/doc/html/rfc4791)                                       | [CalDAV Guide](https://caldav.calconnect.org/)                                                                                                 |
+| **Google Calendar API**  | Google Calendar integration       | [Google Calendar API](https://developers.google.com/calendar/api)                                      | [Google Calendar Java Client](https://developers.google.com/api-client-library/java/apis/calendar/v3)                                          |
+| **FullCalendar**         | JavaScript calendar component     | [FullCalendar Docs](https://fullcalendar.io/)                                                          | [FullCalendar Examples](https://fullcalendar.io/docs#toc)                                                                                      |
+| **React Big Calendar**   | React calendar component          | [React Big Calendar GitHub](https://github.com/jquense/react-big-calendar)                             | [React Big Calendar Examples](https://github.com/jquense/react-big-calendar/tree/master/examples)                                              |
+
+## Document Management
+
+| ابزار                  | توضیح                                  | لینک Documentation                                                                | لینک‌های اضافی                                                                                                                                                                                  |
+|------------------------|----------------------------------------|-----------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Mayan EDMS**         | Open-source document management system | [Mayan EDMS Docs](https://docs.mayan-edms.com/)                                   | [Mayan EDMS GitHub](https://github.com/mayan-edms/mayan-edms), [Mayan EDMS Docker](https://hub.docker.com/r/mayanedms/mayanedms), [Mayan EDMS API](https://docs.mayan-edms.com/topics/api.html) |
+| **Apache Tika**        | Content analysis toolkit               | [Apache Tika Docs](https://tika.apache.org/)                                      | [Tika Java API](https://tika.apache.org/1.28/api/)                                                                                                                                              |
+| **Tesseract OCR**      | OCR engine                             | [Tesseract GitHub](https://github.com/tesseract-ocr/tesseract)                    | [Tesseract Java Wrapper](https://github.com/nguyenq/tess4j)                                                                                                                                     |
+| **PDFBox**             | PDF library for Java                   | [PDFBox Docs](https://pdfbox.apache.org/)                                         | [PDFBox Java API](https://pdfbox.apache.org/docs/2.0.28/javadocs/)                                                                                                                              |
+| **ImageMagick**        | Image manipulation library             | [ImageMagick Docs](https://imagemagick.org/script/index.php)                      | [ImageMagick Java API](https://imagemagick.org/script/api.php)                                                                                                                                  |
+| **MinIO**              | S3-compatible object storage           | [MinIO Docs](https://min.io/docs/)                                                | [MinIO Java SDK](https://docs.min.io/docs/java-client-quickstart-guide.html)                                                                                                                    |
+| **AWS S3**             | Cloud object storage                   | [AWS S3 Docs](https://docs.aws.amazon.com/s3/)                                    | [AWS S3 Java SDK](https://docs.aws.amazon.com/sdk-for-java/)                                                                                                                                    |
+| **Azure Blob Storage** | Cloud object storage                   | [Azure Blob Storage Docs](https://learn.microsoft.com/en-us/azure/storage/blobs/) | [Azure Storage Java SDK](https://learn.microsoft.com/en-us/azure/developer/java/sdk/storage/)                                                                                                   |
+
+## eSignature Solutions
+
+| ابزار                           | توضیح                                 | لینک Documentation                                                              | لینک‌های اضافی                                                                         |
+|---------------------------------|---------------------------------------|---------------------------------------------------------------------------------|----------------------------------------------------------------------------------------|
+| **DocuSign API**                | Cloud-based eSignature service        | [DocuSign API Docs](https://developers.docusign.com/)                           | [DocuSign Java SDK](https://github.com/docusign/docusign-java-client)                  |
+| **Adobe Sign API**              | Adobe eSignature service              | [Adobe Sign API Docs](https://developer.adobe.com/document-services/apis/sign/) | [Adobe Sign Java SDK](https://developer.adobe.com/document-services/docs/overview/)    |
+| **HelloSign API**               | eSignature service                    | [HelloSign API Docs](https://app.hellosign.com/api/documentation)               | [HelloSign Java SDK](https://github.com/HelloFax/hellosign-java-sdk)                   |
+| **Bouncy Castle**               | Cryptography library                  | [Bouncy Castle Docs](https://www.bouncycastle.org/documentation.html)           | [Bouncy Castle Java API](https://www.bouncycastle.org/documentation.html)              |
+| **Digital Signature Standards** | NIST standards for digital signatures | [NIST SP 800-106](https://csrc.nist.gov/publications/detail/sp/800-106/final)   | [eIDAS Regulation](https://digital-strategy.ec.europa.eu/en/policies/eidas-regulation) |
+
 ## Additional Tools
 
 | ابزار       | توضیح                  | لینک Documentation                             | لینک‌های اضافی                                                                |
@@ -149,13 +187,15 @@
 
 ## Learning Resources
 
-| منبع                 | توضیح                              | لینک                                            |
-|----------------------|------------------------------------|-------------------------------------------------|
-| **Spring Academy**   | آموزش‌های Spring                   | [Spring Academy](https://spring.academy/)       |
-| **Baeldung**         | Java و Spring tutorials            | [Baeldung](https://www.baeldung.com/)           |
-| **Martin Fowler**    | مقالات معماری و design patterns    | [Martin Fowler Blog](https://martinfowler.com/) |
-| **Microservices.io** | Patterns و best practices          | [Microservices.io](https://microservices.io/)   |
-| **12-Factor App**    | Methodology for building SaaS apps | [12-Factor App](https://12factor.net/)          |
+| منبع                 | توضیح                               | لینک                                                                              |
+|----------------------|-------------------------------------|-----------------------------------------------------------------------------------|
+| **Spring Academy**   | آموزش‌های Spring                    | [Spring Academy](https://spring.academy/)                                         |
+| **Baeldung**         | Java و Spring tutorials             | [Baeldung](https://www.baeldung.com/)                                             |
+| **Martin Fowler**    | مقالات معماری و design patterns     | [Martin Fowler Blog](https://martinfowler.com/)                                   |
+| **Microservices.io** | Patterns و best practices           | [Microservices.io](https://microservices.io/)                                     |
+| **12-Factor App**    | Methodology for building SaaS apps  | [12-Factor App](https://12factor.net/)                                            |
+| **Accounting Coach** | Accounting principles and tutorials | [Accounting Coach](https://www.accountingcoach.com/accounting-basics/explanation) |
+| **Investopedia**     | Financial and accounting resources  | [Investopedia](https://www.investopedia.com/)                                     |
 
 ## Community & Support
 

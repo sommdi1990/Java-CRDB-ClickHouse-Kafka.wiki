@@ -2,7 +2,7 @@
 
 <div align="right">
 
-[← بازگشت به صفحه اصلی](Frontend-Home) | [پروپوزال](Proposal)
+[← بازگشت به صفحه اصلی](Home) | [پروپوزال](Proposal)
 
 </div>
 
