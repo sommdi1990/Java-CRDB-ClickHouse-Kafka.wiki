@@ -14,6 +14,8 @@
 - [معماری میکروسرویس‌ها](Architecture-Microservices-Architecture)
 - [معماری DDD](Architecture-DDD-Architecture)
 - [معماری امنیت](Architecture-Security-Architecture)
+- [Loose Coupling](Architecture-Loose-Coupling)
+- [Event-Driven Architecture](Architecture-Event-Driven-Architecture)
 - [Transactional Outbox Pattern](Architecture-Transactional-Outbox-Pattern)
 
 ---

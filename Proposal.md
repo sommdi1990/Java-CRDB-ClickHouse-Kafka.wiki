@@ -206,6 +206,118 @@
 - **Flyway**: Database migration و schema versioning
 - **Mayan EDMS**: سیستم مدیریت اسناد و فایل‌ها (به عنوان بخشی از کانتینر یکپارچه Docker)
 
+### 2.3. اصول معماری: Loose Coupling و Event-Driven Architecture
+
+#### 2.3.1. Loose Coupling (اتصال سست)
+
+**هدف:**
+کاهش وابستگی بین میکروسرویس‌ها و افزایش استقلال هر سرویس برای توسعه، deploy و نگهداری مستقل.
+
+**استراتژی‌های پیاده‌سازی:**
+
+1. **Messaging و Events به جای Direct API Calls**
+    - استفاده از Apache Kafka برای ارتباط asynchronous
+    - سرویس‌ها از طریق events با یکدیگر ارتباط برقرار می‌کنند
+    - عدم وابستگی مستقیم به APIهای سایر سرویس‌ها
+    - کاهش coupling بین سرویس‌ها
+
+2. **Event-Driven Communication**
+    - هر سرویس events خود را publish می‌کند
+    - سایر سرویس‌ها به events مورد نیاز subscribe می‌کنند
+    - عدم نیاز به دانستن location یا implementation سایر سرویس‌ها
+
+3. **API Gateway Pattern**
+    - استفاده از Gateway برای decoupling frontend از backend services
+    - Aggregation و transformation در Gateway
+    - Single entry point برای clientها
+
+4. **Database per Service**
+    - هر سرویس database خود را دارد
+    - عدم دسترسی مستقیم به database سایر سرویس‌ها
+    - Data synchronization از طریق events
+
+5. **Contract-Based Communication**
+    - استفاده از event schemas (Schema Registry)
+    - Versioning برای backward compatibility
+    - Contract testing برای اطمینان از compatibility
+
+**مزایا:**
+
+- توسعه مستقل سرویس‌ها
+- Deploy مستقل بدون تأثیر بر سایر سرویس‌ها
+- مقیاس‌پذیری بهتر
+- Fault isolation
+- Technology diversity
+
+#### 2.3.2. Event-Driven Architecture
+
+**هدف:**
+پیاده‌سازی معماری مبتنی بر events برای ارتباط بین میکروسرویس‌ها و ایجاد سیستم‌های reactive و responsive.
+
+**مفاهیم اصلی:**
+
+1. **Event Producers**
+    - سرویس‌هایی که events را تولید و publish می‌کنند
+    - استفاده از Transactional Outbox Pattern برای reliable event publishing
+    - Event schema definition و versioning
+
+2. **Event Consumers**
+    - سرویس‌هایی که به events subscribe می‌کنند
+    - Idempotent processing
+    - Error handling و retry mechanisms
+    - Dead letter queue برای failed events
+
+3. **Event Broker (Apache Kafka)**
+    - Central event streaming platform
+    - Topic management
+    - Partitioning برای scalability
+    - Retention policies
+    - Schema Registry برای event schemas
+
+4. **Event Types**
+    - **Domain Events**: رویدادهای دامنه تجاری (OrderCreated, DocumentApproved)
+    - **Integration Events**: رویدادهای یکپارچه‌سازی بین سرویس‌ها
+    - **System Events**: رویدادهای سیستم (ServiceStarted, HealthCheck)
+
+**الگوهای Event-Driven:**
+
+1. **Event Sourcing**
+    - ذخیره events به عنوان source of truth
+    - Replay events برای rebuild state
+    - Complete audit trail
+
+2. **CQRS (Command Query Responsibility Segregation)**
+    - Separation of read and write models
+    - Event-driven updates برای read models
+    - Optimized queries برای read operations
+
+3. **Saga Pattern**
+    - Distributed transactions با events
+    - Compensation logic برای rollback
+    - Choreography یا Orchestration
+
+4. **Transactional Outbox Pattern**
+    - Reliable event publishing
+    - Atomic writes به database و outbox
+    - Outbox poller برای publishing events
+
+**مزایا:**
+
+- Scalability بالا
+- Loose coupling بین سرویس‌ها
+- Real-time responsiveness
+- Eventual consistency
+- Audit trail کامل
+- Resilience و fault tolerance
+
+**پیاده‌سازی در پروژه:**
+
+- استفاده از **Apache Kafka** به عنوان event broker
+- **Spring Kafka** برای integration
+- **Confluent Schema Registry** برای schema management
+- **Transactional Outbox Pattern** برای reliable publishing
+- **Kafka Streams** برای stream processing (در صورت نیاز)
+
 ---
 
 ## 3. تکنولوژی‌های انتخابی و توجیهات

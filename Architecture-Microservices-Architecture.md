@@ -20,13 +20,23 @@
 - Database per service
 - Technology independence
 
-### 2. Communication
+### 2. Loose Coupling
+
+- کاهش وابستگی بین سرویس‌ها
+- استفاده از messaging و events به جای direct API calls
+- Contract-based communication
+- Service discovery برای dynamic service location
+- برای جزئیات بیشتر: [Loose Coupling](Architecture-Loose-Coupling)
+
+### 3. Communication
 
 - **Synchronous**: REST API برای request/response
 - **Asynchronous**: Kafka برای event-driven communication
 - **API Gateway**: Single entry point
+- **Event-Driven Architecture**: برای loose coupling و scalability
+- برای جزئیات بیشتر: [Event-Driven Architecture](Architecture-Event-Driven-Architecture)
 
-### 3. Data Management
+### 4. Data Management
 
 - هر سرویس database خودش را دارد (در این پروژه: shared database با schema separation)
 - Event-driven برای data synchronization

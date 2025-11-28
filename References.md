@@ -60,6 +60,19 @@
 | **Kafka Streams**             | Stream processing library            | [Kafka Streams Docs](https://kafka.apache.org/documentation/streams/)                         | [Kafka Streams Examples](https://github.com/confluentinc/kafka-streams-examples)                       |
 | **Confluent Schema Registry** | Schema management برای Kafka         | [Schema Registry Docs](https://docs.confluent.io/platform/current/schema-registry/index.html) | [Schema Registry Guide](https://docs.confluent.io/platform/current/schema-registry/develop/using.html) |
 
+## Architecture Patterns & Principles
+
+| الگو/اصل                      | توضیح                                 | لینک Documentation                                                                                                       | لینک‌های اضافی                                                                                               |
+|-------------------------------|---------------------------------------|--------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
+| **Loose Coupling**            | کاهش وابستگی بین سرویس‌ها             | [Loose Coupling in Microservices](https://microservices.io/patterns/decomposition/decompose-by-business-capability.html) | [Coupling Metrics](https://www.stefanroock.de/2011/05/afferent-and-efferent-coupling/)                       |
+| **Event-Driven Architecture** | معماری مبتنی بر events                | [Event-Driven Architecture](https://martinfowler.com/articles/201701-event-driven.html)                                  | [Event-Driven Patterns](https://www.enterpriseintegrationpatterns.com/patterns/messaging/)                   |
+| **Event Sourcing**            | ذخیره events به عنوان source of truth | [Event Sourcing](https://martinfowler.com/eaaDev/EventSourcing.html)                                                     | [Event Sourcing Guide](https://eventstore.com/docs/getting-started/event-sourcing-basics/index.html)         |
+| **CQRS**                      | جداسازی read و write models           | [CQRS Pattern](https://martinfowler.com/bliki/CQRS.html)                                                                 | [CQRS Guide](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)                             |
+| **Saga Pattern**              | Distributed transactions با events    | [Saga Pattern](https://microservices.io/patterns/data/saga.html)                                                         | [Saga Pattern Guide](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/saga/saga) |
+| **Transactional Outbox**      | Reliable event publishing             | [Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html)                                 | [Outbox Pattern Guide](https://www.kamilgrzybek.com/blog/the-outbox-pattern)                                 |
+| **Publish-Subscribe**         | الگوی publish/subscribe               | [Pub/Sub Pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html)         | [Pub/Sub Explained](https://aws.amazon.com/pub-sub-messaging/)                                               |
+| **API Gateway Pattern**       | Single entry point برای APIs          | [API Gateway Pattern](https://microservices.io/patterns/apigateway.html)                                                 | [API Gateway Guide](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway)       |
+
 ## Security & Authentication
 
 | ابزار              | توضیح                                      | لینک Documentation                                             | لینک‌های اضافی                                                       |
@@ -187,15 +200,17 @@
 
 ## Learning Resources
 
-| منبع                 | توضیح                               | لینک                                                                              |
-|----------------------|-------------------------------------|-----------------------------------------------------------------------------------|
-| **Spring Academy**   | آموزش‌های Spring                    | [Spring Academy](https://spring.academy/)                                         |
-| **Baeldung**         | Java و Spring tutorials             | [Baeldung](https://www.baeldung.com/)                                             |
-| **Martin Fowler**    | مقالات معماری و design patterns     | [Martin Fowler Blog](https://martinfowler.com/)                                   |
-| **Microservices.io** | Patterns و best practices           | [Microservices.io](https://microservices.io/)                                     |
-| **12-Factor App**    | Methodology for building SaaS apps  | [12-Factor App](https://12factor.net/)                                            |
-| **Accounting Coach** | Accounting principles and tutorials | [Accounting Coach](https://www.accountingcoach.com/accounting-basics/explanation) |
-| **Investopedia**     | Financial and accounting resources  | [Investopedia](https://www.investopedia.com/)                                     |
+| منبع                                | توضیح                               | لینک                                                                                         |
+|-------------------------------------|-------------------------------------|----------------------------------------------------------------------------------------------|
+| **Spring Academy**                  | آموزش‌های Spring                    | [Spring Academy](https://spring.academy/)                                                    |
+| **Baeldung**                        | Java و Spring tutorials             | [Baeldung](https://www.baeldung.com/)                                                        |
+| **Martin Fowler**                   | مقالات معماری و design patterns     | [Martin Fowler Blog](https://martinfowler.com/)                                              |
+| **Microservices.io**                | Patterns و best practices           | [Microservices.io](https://microservices.io/)                                                |
+| **12-Factor App**                   | Methodology for building SaaS apps  | [12-Factor App](https://12factor.net/)                                                       |
+| **Event-Driven Architecture**       | Event-driven patterns و practices   | [Event-Driven Architecture Guide](https://www.confluent.io/learn/event-driven-architecture/) |
+| **Enterprise Integration Patterns** | Messaging patterns و EIP            | [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/)            |
+| **Accounting Coach**                | Accounting principles and tutorials | [Accounting Coach](https://www.accountingcoach.com/accounting-basics/explanation)            |
+| **Investopedia**                    | Financial and accounting resources  | [Investopedia](https://www.investopedia.com/)                                                |
 
 ## Community & Support
 
