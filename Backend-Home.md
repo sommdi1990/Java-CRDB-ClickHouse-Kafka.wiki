@@ -15,6 +15,7 @@
 - [پروژه Infrastructure](Backend-Infrastructure)
 - [پروژه WorkFlow](Backend-WorkFlow)
 - [پروژه Report Manager](Backend-Report-Manager)
+    - [Document Generator Service (Puppeteer)](Backend-Document-Generator-Service)
 - [پروژه Accounting Service](Backend-Accounting-Service)
 
 ### Gateway Services

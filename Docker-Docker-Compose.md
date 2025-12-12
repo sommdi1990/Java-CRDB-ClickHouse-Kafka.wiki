@@ -24,6 +24,7 @@ Orchestration تمام services با Docker Compose.
 - **Security**: Keycloak
 - **Gateway**: Nginx
 - **Document Management**: Mayan EDMS (به عنوان بخشی از کانتینر یکپارچه)
+- **Document Generator**: Puppeteer-based service برای تولید PDF از HTML
 
 ## Configuration
 
@@ -128,6 +129,42 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
+  
+  # Document Generator Service (Puppeteer)
+  document-generator:
+    build:
+      context: ./backend/report-manager-service/document-generator
+      dockerfile: Dockerfile
+    container_name: document-generator
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - KAFKA_BROKERS=kafka:9092
+      - KAFKA_TOPIC=document-generation-requests
+      - KAFKA_GROUP_ID=document-generator-group
+      - TEMPLATE_DIR=/app/templates
+      - OUTPUT_DIR=/app/output
+      - LOG_LEVEL=info
+      - MAX_CONCURRENT_GENERATIONS=5
+      - PDF_TIMEOUT=30000
+      - API_KEY=${DOCUMENT_GENERATOR_API_KEY}
+    volumes:
+      - document-templates:/app/templates
+      - document-output:/app/output
+      - document-logs:/app/logs
+    depends_on:
+      - kafka
+    networks:
+      - app-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "healthcheck.js"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
 ```
 
 ## Networking
@@ -153,6 +190,9 @@ volumes:
   mayan-edms-db-data:
   mayan-edms-redis-data:
   mayan-edms-media:
+  document-templates:
+  document-output:
+  document-logs:
 ```
 
 ## Environment Variables
@@ -165,6 +205,7 @@ REDIS_PASSWORD=password
 KEYCLOAK_ADMIN_PASSWORD=admin
 MAYAN_EDMS_DB_PASSWORD=mayan_password
 MAYAN_EDMS_SECRET_KEY=your-secret-key-here
+DOCUMENT_GENERATOR_API_KEY=your-document-generator-api-key-here
 ```
 
 ## Commands
@@ -267,6 +308,71 @@ const response = await fetch('/api/documents/', {
   }
 });
 ```
+
+## Document Generator Service
+
+### Configuration
+
+Document Generator Service به صورت یک container جداگانه با Node.js و Puppeteer اجرا می‌شود و مسئول تبدیل HTML به PDF
+است.
+
+### Access
+
+- **REST API**: http://localhost:3001/api
+- **Health Check**: http://localhost:3001/health
+
+### Environment Variables
+
+```env
+DOCUMENT_GENERATOR_API_KEY=your-api-key-here
+```
+
+### Integration با Java Services
+
+Java services می‌توانند از طریق REST API به Document Generator متصل شوند:
+
+```java
+@Configuration
+public class DocumentGeneratorConfig {
+    @Value("${document-generator.base-url:http://document-generator:3001}")
+    private String baseUrl;
+    
+    @Value("${document-generator.api-key}")
+    private String apiKey;
+    
+    @Bean
+    public RestTemplate documentGeneratorRestTemplate() {
+        RestTemplate restTemplate = new RestTemplate();
+        restTemplate.getInterceptors().add((request, body, execution) -> {
+            request.getHeaders().add("X-API-Key", apiKey);
+            return execution.execute(request, body);
+        });
+        return restTemplate;
+    }
+}
+```
+
+### Integration با Frontend
+
+Frontend می‌تواند از طریق Backend Gateway به Document Generator دسترسی داشته باشد:
+
+```typescript
+// Through Backend Gateway (recommended)
+const response = await fetch('/api/documents/generate', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': `Bearer ${jwtToken}`
+  },
+  body: JSON.stringify({
+    templateId: 'invoice-template',
+    data: { ... },
+    options: { ... }
+  })
+});
+```
+
+برای جزئیات بیشتر، به [مستندات Document Generator Service](Backend-Document-Generator-Service) مراجعه کنید.
 
 ## لینک‌های مفید
 

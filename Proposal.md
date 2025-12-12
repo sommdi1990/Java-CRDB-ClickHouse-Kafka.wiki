@@ -105,6 +105,15 @@
     - گزارش‌های هوش تجاری (BI Reports)
     - گزارش‌های چاپی
     - **گزارشات حسابداری**: ترازنامه، سود و زیان، گردش حساب، دفتر کل، دفتر معین
+   - **Document Generator Service (Puppeteer)**: تولید مستندات چند صفحه‌ای از HTML با استفاده از Puppeteer (Headless
+     Chrome) و تبدیل به PDF
+       - تبدیل HTML/CSS/JavaScript به PDF با کیفیت بالا
+       - پشتیبانی از مستندات چند صفحه‌ای
+       - Template-based document generation
+       - Custom headers/footers و page numbering
+       - پشتیبانی از RTL و فونت‌های فارسی
+       - Batch processing و async processing با Kafka
+       - Dockerized به صورت microservice جداگانه
 
 4. **Gateway Services**
     - **UI Gateway**: APIهای مخصوص رابط کاربری
@@ -507,7 +516,42 @@ business-services/
 - Type-safe queries
 - Real-time subscriptions برای گزارش‌های زنده
 
-### 5.3. پیشنهادات تکمیلی
+### 5.3. Document Generator Service (Puppeteer)
+
+**هدف:**
+تولید مستندات چند صفحه‌ای با کیفیت بالا از HTML با استفاده از Puppeteer و تبدیل به PDF.
+
+**قابلیت‌ها:**
+
+- تبدیل HTML/CSS/JavaScript به PDF با کیفیت بالا
+- پشتیبانی از مستندات چند صفحه‌ای
+- Template-based document generation
+- Custom headers/footers و page numbering
+- Table of contents و watermarks
+- پشتیبانی از RTL و فونت‌های فارسی
+- Batch processing برای مستندات متعدد
+- Async processing با استفاده از Kafka
+- Dockerized به صورت microservice جداگانه
+
+**معماری:**
+
+- **Node.js + Express.js**: REST API server
+- **Puppeteer**: Headless Chrome برای HTML to PDF conversion
+- **Template Engine**: Handlebars یا EJS برای template rendering
+- **Kafka**: برای async processing
+- **Docker**: Containerization
+
+**استفاده:**
+
+- تولید مستندات پروژه
+- تولید گزارش‌های HTML-based
+- تبدیل صفحات وب به PDF
+- تولید فاکتورها و نامه‌های رسمی
+- تولید گزارش‌های چند صفحه‌ای
+
+برای جزئیات بیشتر، به [مستندات Document Generator Service](Backend-Document-Generator-Service) مراجعه کنید.
+
+### 5.4. پیشنهادات تکمیلی
 
 1. **Apache Superset**
     - برای گزارش‌های BI و dashboardهای تعاملی
@@ -1545,6 +1589,9 @@ Deployment چندین سرویس به صورت هماهنگ چالش است.
 - Infrastructure Service
 - WorkFlow Service
 - Report Manager Service
+    - JasperServer integration
+    - DynamicReports setup
+    - **Document Generator Service (Puppeteer)**
 - Gateway Services
 
 ### Phase 3: Business Services (6-8 هفته)
