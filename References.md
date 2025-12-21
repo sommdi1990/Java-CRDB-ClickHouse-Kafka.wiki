@@ -194,6 +194,22 @@
 
 ## Additional Tools
 
+## زیرساخت و مجازی‌سازی و مدیریت تیم و فایل
+
+| ابزار                       | توضیح                                                            | لینک Documentation                                                                                                                               | لینک‌های اضافی |
+|-----------------------------|------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|----------------|
+| **VMware ESXi 8.0**         | مجازی‌سازی سرورهای فیزیکی و مدیریت VMها                          | [VMware ESXi 8.0 Docs](https://docs.vmware.com/en/VMware-vSphere/8.0/com.vmware.esxi.install.doc/GUID-1EF43AEF-052A-4E73-B9C4-7B8B34B4F9B0.html) |                |
+| **Rocky Linux 9**           | سیستم عامل لینوکسی برای همه سرورها                               | [Rocky Linux Official](https://rockylinux.org/)                                                                                                  |                |
+| **Atlassian Bitbucket**     | مدیریت ریپازیتوری Git و کد منبع تیمی                             | [Atlassian Bitbucket](https://www.atlassian.com/software/bitbucket)                                                                              |                |
+| **Jira**                    | مدیریت پروژه و تسک و issue tracking                              | [Atlassian Jira](https://www.atlassian.com/software/jira)                                                                                        |                |
+| **Confluence**              | مدیریت دانش و مستندسازی سازمانی                                  | [Atlassian Confluence](https://www.atlassian.com/software/confluence)                                                                            |                |
+| **Jira Service Management** | ابزار help desk مبتنی بر Jira برای دریافت نیاز و تیکت از مشتریان | [Jira Service Management](https://www.atlassian.com/software/jira/service-management)                                                            |                |
+| **Nextcloud**               | فایل سرور سازمانی و اشتراک‌گذاری امن فایل                        | [Nextcloud](https://nextcloud.com/)                                                                                                              |                |
+| **OTRS**                    | نرم‌افزار (open source) help desk, ticketing                     | [OTRS Help Desk](https://otrs.com/)                                                                                                              |                |
+| **Zammad**                  | نرم‌افزار مدرن و open-source helpdesk                            | [Zammad Helpdesk](https://zammad.org/)                                                                                                           |                |
+| **Prometheus & Grafana**    | سیستم مانیتورینگ و متریک‌ها                                      | [Prometheus Docs](https://prometheus.io/) <br> [Grafana Docs](https://grafana.com/)                                                              |                |
+| **FreeIPA / LDAP**          | مدیریت هویت و کاربران مرکزی                                      | [FreeIPA Docs](https://freeipa.readthedocs.io/en/latest/) <br> [LDAP Guide](https://ldap.com/ldap-intro/)                                        |                |
+
 | ابزار                 | توضیح                                 | لینک Documentation                                                                 | لینک‌های اضافی                                                                                           |
 |-----------------------|---------------------------------------|------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------|
 | **Maven**             | Build automation tool                 | [Maven Docs](https://maven.apache.org/guides/)                                     | [Maven Getting Started](https://maven.apache.org/guides/getting-started/)                                |
