@@ -115,6 +115,10 @@
 - [Docker Security](Docker-Docker-Security)
 - [Multi-stage Builds](Docker-Multi-stage-Builds)
 
+### ☸️ Kubernetes و Orchestration
+
+- [راهنمای کامل Kubernetes - از صفر تا صد](Kubernetes)
+
 ### 🚀 CI/CD و DevOps
 
 - [CI/CD Pipeline](CI-CD-Pipeline)
@@ -123,6 +127,7 @@
 
 ### 🔄 Kafka و Messaging
 
+- [راهنمای کامل Redpanda - جایگزین مدرن برای Apache Kafka](Redpanda) ⭐ (توصیه شده)
 - [معماری Kafka](Kafka-Architecture)
 - [Topic Management](Kafka-Topic-Management)
 - [Event Streaming](Kafka-Event-Streaming)
@@ -188,7 +193,8 @@
 
 ### Infrastructure
 - **Docker** - Containerization
-- **Nginx** - Reverse Proxy
+- **Kubernetes** - Container Orchestration (برای production و stage)
+- **Nginx** - Reverse Proxy و Ingress Controller
 - **Grafana + Prometheus** - Monitoring
 
 ---

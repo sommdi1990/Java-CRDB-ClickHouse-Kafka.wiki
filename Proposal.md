@@ -50,7 +50,7 @@
 - **Messaging**: Apache Kafka
 - **Security**: Keycloak
 - **Monitoring**: Grafana + Prometheus + Spring Boot Admin
-- **Infrastructure**: Docker + Nginx
+- **Infrastructure**: Docker + Nginx + **Kubernetes** (برای production و stage environments)
 
 ---
 
@@ -427,7 +427,7 @@ Service Management یا Zammad پیشنهاد می‌شود. یک VM اختصا�
 - پیاده‌سازی **Redis Sentinel** برای failover
 - استفاده از **Redis Streams** برای event processing
 
-### 3.6. Messaging: Apache Kafka
+### 3.6. Messaging: Apache Kafka / Redpanda
 
 **توجیهات:**
 
@@ -439,8 +439,32 @@ Service Management یا Zammad پیشنهاد می‌شود. یک VM اختصا�
 **پیشنهادات:**
 
 - استفاده از **Kafka Streams** برای stream processing
-- پیاده‌سازی **Schema Registry** (Confluent Schema Registry)
+- پیاده‌سازی **Schema Registry** (Confluent Schema Registry یا Built-in Redpanda)
 - استفاده از **Kafka Connect** برای integration
+
+**جایگزین پیشنهادی: Redpanda**
+
+**Redpanda** یک جایگزین مدرن و open-source برای Apache Kafka است که مزایای زیر را دارد:
+
+- **Performance بالا**: تا 10x throughput بیشتر و تا 6x latency پایین‌تر از Kafka
+- **بدون ZooKeeper**: استفاده از Raft consensus protocol، کاهش پیچیدگی عملیاتی
+- **100% Kafka API Compatible**: استفاده مستقیم از تمام Kafka clients و tools بدون تغییر کد
+- **Built-in Schema Registry**: بدون نیاز به نصب جداگانه
+- **Redpanda Console**: UI رایگان برای مدیریت
+- **Resource Efficiency**: تا 50% CPU و 30% memory کمتر از Kafka
+- **Kubernetes Native**: استقرار آسان با Helm charts
+- **Community Edition رایگان**: مناسب برای production
+
+**توصیه برای پروژه:**
+
+با توجه به نیازمندی‌های پروژه (event-driven architecture، performance بالا، Kubernetes deployment، operational
+simplicity)، **Redpanda** گزینه مناسبی است. پیشنهاد می‌شود:
+
+1. **ارزیابی**: Testing Redpanda در محیط dev/stage
+2. **Migration**: Migration تدریجی از Kafka به Redpanda (در صورت استفاده از Kafka)
+3. **استفاده مستقیم**: استفاده مستقیم از Redpanda برای پروژه‌های جدید
+
+برای جزئیات کامل، به [راهنمای کامل Redpanda](Redpanda) مراجعه کنید.
 
 ### 3.7. Security: Keycloak
 
@@ -698,9 +722,12 @@ business-services/
 
 ### 8.5. Message Queue (جایگزین/مکمل Kafka)
 
+- **Redpanda**: جایگزین مدرن و open-source برای Kafka با performance بالا و operational simplicity (توصیه شده)
 - **RabbitMQ**: برای message queuing
 - **Apache Pulsar**: جایگزین مدرن Kafka
 - **NATS**: Lightweight messaging
+
+**نکته**: برای جزئیات کامل Redpanda و مقایسه با Kafka، به [راهنمای کامل Redpanda](Redpanda) مراجعه کنید.
 
 ### 8.6. Search Engine
 
@@ -1549,8 +1576,16 @@ Deployment چندین سرویس به صورت هماهنگ چالش است.
 **پیاده‌سازی:**
 
 - CI/CD با GitHub Actions
-- Kubernetes برای orchestration
+- **Kubernetes برای orchestration** (برای production و stage environments)
+    - استفاده از Helm برای package management
+    - Ingress Controller (Nginx Ingress) برای routing
+    - HPA (Horizontal Pod Autoscaler) برای auto-scaling
+    - RBAC و Network Policies برای security
+    - StatefulSet برای databases و stateful services
+    - ConfigMap و Secrets برای configuration management
+    - برای جزئیات کامل، به [راهنمای کامل Kubernetes](Kubernetes) مراجعه کنید
 - Blue-green deployment strategy
+- Canary deployment برای gradual rollout
 - Feature flags
 
 ### 15.12. مشکل: Cost Management
@@ -1647,7 +1682,9 @@ Deployment چندین سرویس به صورت هماهنگ چالش است.
 - تست‌های جامع
 - Performance tuning
 - Security audit
-- Production deployment
+- **Production deployment در Kubernetes**
+- **Setup Production Kubernetes environment**
+- **Migration از Docker Compose به Kubernetes** (در صورت نیاز)
 
 ---
 

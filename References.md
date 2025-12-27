@@ -58,11 +58,13 @@
 
 ## Messaging & Event Streaming
 
-| ابزار                         | توضیح                                | لینک Documentation                                                                            | لینک‌های اضافی                                                                                         |
-|-------------------------------|--------------------------------------|-----------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------|
-| **Apache Kafka**              | Distributed event streaming platform | [Kafka Docs](https://kafka.apache.org/documentation/)                                         | [Kafka Tutorial](https://kafka.apache.org/documentation/#gettingStarted)                               |
-| **Kafka Streams**             | Stream processing library            | [Kafka Streams Docs](https://kafka.apache.org/documentation/streams/)                         | [Kafka Streams Examples](https://github.com/confluentinc/kafka-streams-examples)                       |
-| **Confluent Schema Registry** | Schema management برای Kafka         | [Schema Registry Docs](https://docs.confluent.io/platform/current/schema-registry/index.html) | [Schema Registry Guide](https://docs.confluent.io/platform/current/schema-registry/develop/using.html) |
+| ابزار                         | توضیح                                  | لینک Documentation                                                                            | لینک‌های اضافی                                                                                                                                                                                              |
+|-------------------------------|----------------------------------------|-----------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Redpanda**                  | جایگزین مدرن Kafka با performance بالا | [Redpanda Docs](https://docs.redpanda.com/)                                                   | [Redpanda Getting Started](https://docs.redpanda.com/docs/get-started/), [راهنمای کامل Redpanda در پروژه](Redpanda), [Redpanda vs Kafka](https://redpanda.com/blog/kafka-vs-redpanda-performance-benchmark) |
+| **Apache Kafka**              | Distributed event streaming platform   | [Kafka Docs](https://kafka.apache.org/documentation/)                                         | [Kafka Tutorial](https://kafka.apache.org/documentation/#gettingStarted)                                                                                                                                    |
+| **Kafka Streams**             | Stream processing library              | [Kafka Streams Docs](https://kafka.apache.org/documentation/streams/)                         | [Kafka Streams Examples](https://github.com/confluentinc/kafka-streams-examples)                                                                                                                            |
+| **Confluent Schema Registry** | Schema management برای Kafka           | [Schema Registry Docs](https://docs.confluent.io/platform/current/schema-registry/index.html) | [Schema Registry Guide](https://docs.confluent.io/platform/current/schema-registry/develop/using.html)                                                                                                      |
+| **Redpanda Console**          | Web-based management UI برای Redpanda  | [Redpanda Console Docs](https://docs.redpanda.com/docs/console/)                              | [Redpanda Console GitHub](https://github.com/redpanda-data/console)                                                                                                                                         |
 
 ## Architecture Patterns & Principles
 
@@ -118,12 +120,12 @@
 
 ## Containerization & DevOps
 
-| ابزار              | توضیح                                  | لینک Documentation                                      | لینک‌های اضافی                                                             |
-|--------------------|----------------------------------------|---------------------------------------------------------|----------------------------------------------------------------------------|
-| **Docker**         | Containerization platform              | [Docker Docs](https://docs.docker.com/)                 | [Docker Tutorial](https://docs.docker.com/get-started/)                    |
-| **Docker Compose** | Tool for defining multi-container apps | [Docker Compose Docs](https://docs.docker.com/compose/) | [Docker Compose Tutorial](https://docs.docker.com/compose/gettingstarted/) |
-| **Kubernetes**     | Container orchestration                | [Kubernetes Docs](https://kubernetes.io/docs/home/)     | [Kubernetes Tutorial](https://kubernetes.io/docs/tutorials/)               |
-| **Nginx**          | Web server and reverse proxy           | [Nginx Docs](https://nginx.org/en/docs/)                | [Nginx Beginner's Guide](https://nginx.org/en/docs/beginners_guide.html)   |
+| ابزار              | توضیح                                  | لینک Documentation                                      | لینک‌های اضافی                                                                                               |
+|--------------------|----------------------------------------|---------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
+| **Docker**         | Containerization platform              | [Docker Docs](https://docs.docker.com/)                 | [Docker Tutorial](https://docs.docker.com/get-started/)                                                      |
+| **Docker Compose** | Tool for defining multi-container apps | [Docker Compose Docs](https://docs.docker.com/compose/) | [Docker Compose Tutorial](https://docs.docker.com/compose/gettingstarted/)                                   |
+| **Kubernetes**     | Container orchestration                | [Kubernetes Docs](https://kubernetes.io/docs/home/)     | [Kubernetes Tutorial](https://kubernetes.io/docs/tutorials/), [راهنمای کامل Kubernetes در پروژه](Kubernetes) |
+| **Nginx**          | Web server and reverse proxy           | [Nginx Docs](https://nginx.org/en/docs/)                | [Nginx Beginner's Guide](https://nginx.org/en/docs/beginners_guide.html)                                     |
 
 ## Monitoring & Observability
 
