@@ -54,14 +54,20 @@
 
 ---
 
-## 1-1. زیرساخت و بستر اجرای سامانه
+## 1-1. زیرساخت و بستر اجرای سامانه (مدیریت کامل از راه دور)
 
-پروژه دارای زیرساخت فیزیکی و مجازی حرفه‌ای است: دو سرور فیزیکی با ESXi 8.0، شبکه داخلی مشترک، تمامی VMها مبتنی بر Rocky
-Linux 9، حداقل سه محیط مجزا (dev، stage، prod) با امنیت کامل، interconnectivity بالا برای همه سامانه‌ها. یک VM برای
+پروژه دارای زیرساخت فیزیکی و مجازی حرفه‌ای با **مدیریت کامل از راه دور** است: دو سرور فیزیکی با **iDRAC/iLO** برای
+مدیریت از راه دور، **VMware ESXi 8.0** با **vSphere Client/Web Client** برای مدیریت VMها، شبکه داخلی مشترک با **VPN
+Gateway** برای دسترسی امن، تمامی VMها مبتنی بر **Rocky Linux 9** با **SSH Key-based Authentication** و **Ansible** برای
+Automation، حداقل سه محیط مجزا (dev، stage، prod) با امنیت کامل، interconnectivity بالا برای همه سامانه‌ها. یک VM برای
 ابزارهای توسعه/DevOps تیم (Git/Bitbucket، Jenkins، Nexus، ...)، یک VM ویژه مدیریت پروژه و مستندسازی (Jira، Confluence)،
 یک VM برای دیتابیس‌ها و همچنین فایل سرور اشتراکی و helpdesk برای اعضا و مشتریان به کمک راهکارهایی مانند Nextcloud و Jira
-Service Management یا Zammad پیشنهاد می‌شود. سرویس‌های هویتی مانند FreeIPA نیز توصیه می‌شود و مانیتورینگ
-Prometheus+Grafana و بکاپ‌گیری منظم دیده شده است. (توضیحات تفصیلی در فایل جداگانه "Infrastructure-Setup" آمده است.)
+Service Management یا Zammad پیشنهاد می‌شود. یک VM اختصاصی برای **VPN Gateway (OpenVPN/WireGuard)** که تمام ترافیک
+اینترنت را مدیریت می‌کند و با استفاده از **policy-based routing**، ترافیک مربوط به مقاصد مشخص (مانند Docker Hub، GitHub
+و...) را از طریق VPNهای ثبت‌شده مسیریابی می‌کند. **مانیتورینگ کامل** با Prometheus+Grafana برای نظارت بر سرورهای
+فیزیکی (iDRAC/iLO)، ESXi، VMها و سرویس‌ها. **Backup و Disaster Recovery** منظم با VM Snapshot و Database Backup. تمام
+عملیات مدیریتی (نصب OS، ری‌استارت، Configuration، و غیره) از راه دور انجام می‌شود. سرویس‌های هویتی مانند FreeIPA نیز
+توصیه می‌شود. (توضیحات تفصیلی در فایل جداگانه "Infrastructure-Setup" آمده است.)
 
 ---
 

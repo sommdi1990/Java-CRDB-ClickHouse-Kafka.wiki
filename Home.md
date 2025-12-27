@@ -133,6 +133,11 @@
 - [Load Balancing](Nginx-Load-Balancing)
 - [SSL/TLS](Nginx-SSL-TLS)
 
+### 🖥️ زیرساخت و Infrastructure
+
+- [زیرساخت پیشنهادی و عملیاتی](Infrastructure-Setup)
+- [VPN Gateway و Routing هوشمند](Infrastructure-VPN-Routing)
+
 ### 📝 مستندات بیزینسی
 
 - [نیازمندی‌های بیزینسی](Business-Business-Requirements)
