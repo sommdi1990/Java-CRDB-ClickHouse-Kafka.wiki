@@ -90,14 +90,30 @@ public void consumeEvent(DomainEvent event) {
 3. **Error Handling**: retry و dead letter queue
 4. **Monitoring**: monitoring events
 
+## Redpanda (جایگزین پیشنهادی)
+
+**نکته مهم**: برای این پروژه، **Redpanda** به عنوان جایگزین مدرن و بهینه‌تر برای Apache Kafka توصیه می‌شود. Redpanda
+100% compatible با Kafka API است و تمام کدهای Spring Kafka بدون تغییر کار می‌کنند.
+
+برای جزئیات کامل، به [راهنمای کامل Redpanda](Redpanda) و [مقایسه تفصیلی Redpanda و Kafka](Kafka-Redpanda-Comparison)
+مراجعه کنید.
+
 ## لینک‌های مفید
 
+### Apache Kafka
 - [Apache Kafka Documentation](https://kafka.apache.org/documentation/)
 - [Spring Kafka Documentation](https://docs.spring.io/spring-kafka/reference/html/)
 - [Event Sourcing Pattern](https://martinfowler.com/eaaDev/EventSourcing.html)
 - [CQRS Pattern](https://martinfowler.com/bliki/CQRS.html)
 - [Idempotency Pattern](https://restfulapi.net/idempotent-rest-apis/)
 - [Dead Letter Queue Pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html)
+
+### Redpanda (توصیه شده)
+
+- [راهنمای کامل Redpanda در پروژه](Redpanda)
+- [مقایسه تفصیلی Redpanda و Kafka](Kafka-Redpanda-Comparison)
+- [Redpanda Documentation](https://docs.redpanda.com/)
+- [Redpanda with Spring Boot](https://docs.redpanda.com/docs/develop/develop-with-spring/)
 
 ---
 

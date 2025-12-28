@@ -12,10 +12,11 @@
 
 ### نرم‌افزارهای مورد نیاز
 
-- **Java 17+** - [دانلود](https://adoptium.net/)
+- **Java 21+** - [دانلود](https://adoptium.net/) (برای Spring Boot 3.2.x)
 - **Node.js 18+** - [دانلود](https://nodejs.org/)
 - **Maven 3.9+** - [دانلود](https://maven.apache.org/)
-- **Docker & Docker Compose** - [دانلود](https://www.docker.com/)
+- **Docker & Docker Compose** - [دانلود](https://www.docker.com/) (برای محیط development)
+- **Kubernetes** (برای محیط production و stage)
 - **Git** - [دانلود](https://git-scm.com/)
 
 ### IDE پیشنهادی
@@ -65,7 +66,7 @@ cd frontend
 # نصب dependencies
 npm install
 
-# راه‌اندازی development server
+# راه‌اندازی development server (با Vite)
 npm run dev
 ```
 

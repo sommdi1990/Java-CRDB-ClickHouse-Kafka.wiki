@@ -40,7 +40,7 @@
 ### Production Dockerfile
 
 ```dockerfile
-FROM eclipse-temurin:17-jre-alpine
+FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 COPY target/*.jar app.jar
 EXPOSE 8080
@@ -61,6 +61,11 @@ services:
 
 ## Kubernetes Deployment
 
+### Deployment Strategy
+
+برای محیط‌های **production** و **stage**، از **Kubernetes** استفاده می‌شود. برای جزئیات کامل،
+به [راهنمای کامل Kubernetes](Kubernetes) مراجعه کنید.
+
 ### Deployment YAML
 
 ```yaml
@@ -68,6 +73,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: app-deployment
+  namespace: production
 spec:
   replicas: 3
   selector:
@@ -83,6 +89,61 @@ spec:
         image: myapp:latest
         ports:
         - containerPort: 8080
+        resources:
+          requests:
+            cpu: 500m
+            memory: 512Mi
+          limits:
+            cpu: 1000m
+            memory: 1Gi
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 8080
+          initialDelaySeconds: 60
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 5
+```
+
+### Helm Charts
+
+برای deployment در Kubernetes، از **Helm Charts** استفاده می‌شود:
+
+```bash
+# نصب با Helm
+helm install myapp ./helm-charts/myapp \
+  --namespace production \
+  --set image.tag=v1.0.0 \
+  --set replicas=3
+```
+
+### ArgoCD (GitOps)
+
+برای GitOps deployment، از **ArgoCD** استفاده می‌شود:
+
+```yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: myapp
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/your-org/helm-charts
+    path: myapp
+    targetRevision: main
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: production
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
 ```
 
 ## Health Checks
@@ -133,7 +194,10 @@ readinessProbe:
 ## لینک‌های مفید
 
 - [Kubernetes Documentation](https://kubernetes.io/docs/home/)
+- [راهنمای کامل Kubernetes در پروژه](Kubernetes)
 - [Kubernetes Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+- [Helm Documentation](https://helm.sh/docs/)
+- [ArgoCD Documentation](https://argo-cd.readthedocs.io/)
 - [Docker Documentation](https://docs.docker.com/)
 - [Blue-Green Deployment](https://martinfowler.com/bliki/BlueGreenDeployment.html)
 - [Canary Deployment](https://martinfowler.com/bliki/CanaryRelease.html)

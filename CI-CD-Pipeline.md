@@ -28,9 +28,10 @@ Pipeline شامل مراحل زیر است:
 
 #### مرحله 3: Build
 
-- **Backend**: Maven build
-- **Frontend**: Vite build
+- **Backend**: Maven build (Spring Boot 3.2.x)
+- **Frontend**: Vite build (React 18+, TypeScript)
 - **Docker Images**: Build و push به registry
+- **Kubernetes Manifests**: آماده‌سازی manifests برای deployment
 
 #### مرحله 4: Security
 
@@ -49,6 +50,9 @@ Pipeline شامل مراحل زیر است:
 #### مرحله 2: Production Deployment
 
 - Manual approval (برای production)
+- **Kubernetes Deployment**: استقرار در Kubernetes cluster
+- **Helm Charts**: استفاده از Helm برای deployment
+- **ArgoCD**: GitOps deployment (در صورت استفاده)
 - Blue-Green deployment
 - Health checks
 - Rollback capability
@@ -92,10 +96,12 @@ jobs:
 
 ## Tools پیشنهادی
 
-- **GitHub Actions** یا **GitLab CI/CD**
-- **Jenkins** (برای self-hosted)
-- **ArgoCD** (برای GitOps)
-- **Helm** (برای Kubernetes)
+- **GitHub Actions** یا **GitLab CI/CD**: CI/CD pipelines
+- **Jenkins** (برای self-hosted): CI/CD server
+- **ArgoCD** (برای GitOps): GitOps deployment برای Kubernetes
+- **Helm**: Package manager برای Kubernetes
+- **kubectl**: Kubernetes CLI
+- **Docker**: Containerization
 
 ## لینک‌های مفید
 
