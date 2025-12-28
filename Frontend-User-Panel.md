@@ -117,6 +117,16 @@ const { data, isLoading } = useGetDocumentsQuery({
 - **Tablet**: Layout مناسب tablet
 - **Desktop**: Full features
 
+## تکنولوژی‌ها
+
+- **React 18+**: UI framework
+- **TypeScript**: Type safety
+- **Vite**: Build tool و development server
+- **Redux Toolkit**: State management
+- **RTK Query**: Server state management
+- **React Query**: Caching و server state
+- **Material-UI**: UI components
+
 ## لینک‌های مفید
 
 - [Redux Toolkit Documentation](https://redux-toolkit.js.org/)
@@ -124,6 +134,7 @@ const { data, isLoading } = useGetDocumentsQuery({
 - [React Query Documentation](https://tanstack.com/query/latest)
 - [React Documentation](https://react.dev/)
 - [TypeScript Documentation](https://www.typescriptlang.org/docs/)
+- [Vite Documentation](https://vitejs.dev/)
 - [Role-Based Access Control](https://en.wikipedia.org/wiki/Role-based_access_control)
 
 ---

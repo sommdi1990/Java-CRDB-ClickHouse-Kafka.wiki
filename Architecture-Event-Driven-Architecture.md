@@ -518,11 +518,12 @@ public class EventMetrics {
 
 ### تکنولوژی‌های استفاده شده
 
-- **Apache Kafka**: Event broker
+- **Apache Kafka / Redpanda**: Event broker (توصیه: Redpanda برای performance بهتر و operational simplicity)
 - **Spring Kafka**: Integration framework
-- **Confluent Schema Registry**: Schema management
+- **Confluent Schema Registry / Redpanda Built-in**: Schema management
 - **Transactional Outbox Pattern**: Reliable publishing
-- **Kafka Streams**: Stream processing (در صورت نیاز)
+- **Kafka Streams / Redpanda Streams**: Stream processing (در صورت نیاز)
+- برای مقایسه Kafka و Redpanda، به [مقایسه تفصیلی Redpanda و Kafka](Kafka-Redpanda-Comparison) مراجعه کنید
 
 ### ساختار Events
 

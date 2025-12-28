@@ -10,7 +10,7 @@
 
 ## هدف
 
-Routing configuration در Nginx.
+Routing configuration در Nginx برای Docker Compose و Kubernetes Ingress.
 
 ## Configuration
 
@@ -72,6 +72,38 @@ server {
 }
 ```
 
+## Kubernetes Ingress
+
+برای Kubernetes، از Nginx Ingress Controller استفاده می‌شود:
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app-ingress
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  tls:
+    - hosts:
+        - api.example.com
+      secretName: tls-secret
+  rules:
+    - host: api.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: gateway-ui
+                port:
+                  number: 80
+```
+
+برای جزئیات بیشتر، به [راهنمای کامل Kubernetes](Kubernetes) مراجعه کنید.
+
 ## لینک‌های مفید
 
 - [Nginx Documentation](https://nginx.org/en/docs/)
@@ -79,6 +111,8 @@ server {
 - [Nginx Configuration Guide](https://nginx.org/en/docs/http/ngx_http_core_module.html)
 - [Nginx Load Balancing](https://nginx.org/en/docs/http/load_balancing.html)
 - [Nginx SSL/TLS](https://nginx.org/en/docs/http/configuring_https_servers.html)
+- [Nginx Ingress Controller](https://kubernetes.github.io/ingress-nginx/)
+- [Kubernetes Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/)
 
 ---
 

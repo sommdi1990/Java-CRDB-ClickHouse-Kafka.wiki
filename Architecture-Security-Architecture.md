@@ -16,9 +16,11 @@
 
 ### 1. Network Layer
 
-- **Firewall**: محافظت از network
-- **VPN**: برای دسترسی امن
-- **Network Segmentation**: جداسازی network segments
+- **Firewall**: محافظت از network (UFW/Firewalld روی VMها، ESXi Firewall)
+- **VPN Gateway**: دسترسی امن از راه دور (OpenVPN/WireGuard) - برای جزئیات،
+  به [VPN Gateway و Routing](Infrastructure-VPN-Routing) مراجعه کنید
+- **Network Segmentation**: جداسازی network segments (VLAN، Network Policies در Kubernetes)
+- **Kubernetes Network Policies**: کنترل ترافیک بین Pods
 
 ### 2. API Gateway Layer
 

@@ -120,12 +120,14 @@
 
 ## Containerization & DevOps
 
-| ابزار              | توضیح                                  | لینک Documentation                                      | لینک‌های اضافی                                                                                               |
-|--------------------|----------------------------------------|---------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
-| **Docker**         | Containerization platform              | [Docker Docs](https://docs.docker.com/)                 | [Docker Tutorial](https://docs.docker.com/get-started/)                                                      |
-| **Docker Compose** | Tool for defining multi-container apps | [Docker Compose Docs](https://docs.docker.com/compose/) | [Docker Compose Tutorial](https://docs.docker.com/compose/gettingstarted/)                                   |
-| **Kubernetes**     | Container orchestration                | [Kubernetes Docs](https://kubernetes.io/docs/home/)     | [Kubernetes Tutorial](https://kubernetes.io/docs/tutorials/), [راهنمای کامل Kubernetes در پروژه](Kubernetes) |
-| **Nginx**          | Web server and reverse proxy           | [Nginx Docs](https://nginx.org/en/docs/)                | [Nginx Beginner's Guide](https://nginx.org/en/docs/beginners_guide.html)                                     |
+| ابزار              | توضیح                                  | لینک Documentation                                            | لینک‌های اضافی                                                                                                                                                                                       |
+|--------------------|----------------------------------------|---------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Docker**         | Containerization platform              | [Docker Docs](https://docs.docker.com/)                       | [Docker Tutorial](https://docs.docker.com/get-started/)                                                                                                                                              |
+| **Docker Compose** | Tool for defining multi-container apps | [Docker Compose Docs](https://docs.docker.com/compose/)       | [Docker Compose Tutorial](https://docs.docker.com/compose/gettingstarted/)                                                                                                                           |
+| **Kubernetes**     | Container orchestration                | [Kubernetes Docs](https://kubernetes.io/docs/home/)           | [Kubernetes Tutorial](https://kubernetes.io/docs/tutorials/), [راهنمای کامل Kubernetes در پروژه](Kubernetes), [Kubernetes Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) |
+| **Helm**           | Package manager برای Kubernetes        | [Helm Docs](https://helm.sh/docs/)                            | [Helm Charts](https://helm.sh/docs/topics/charts/), [Helm Tutorial](https://helm.sh/docs/intro/quickstart/)                                                                                          |
+| **Nginx**          | Web server and reverse proxy           | [Nginx Docs](https://nginx.org/en/docs/)                      | [Nginx Beginner's Guide](https://nginx.org/en/docs/beginners_guide.html), [Nginx Ingress Controller](https://kubernetes.github.io/ingress-nginx/)                                                    |
+| **kubectl**        | Kubernetes command-line tool           | [kubectl Docs](https://kubernetes.io/docs/reference/kubectl/) | [kubectl Cheat Sheet](https://kubernetes.io/docs/reference/kubectl/cheatsheet/)                                                                                                                      |
 
 ## Monitoring & Observability
 

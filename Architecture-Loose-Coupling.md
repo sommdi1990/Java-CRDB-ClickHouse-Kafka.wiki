@@ -229,9 +229,9 @@ public class OrderEventProducer {
 
 **راه‌حل‌ها:**
 
-- **Consul**: Service registry
-- **Eureka**: Spring Cloud service discovery
-- **Kubernetes**: Built-in service discovery
+- **Kubernetes**: Built-in DNS-based service discovery (برای production و stage)
+- **Consul**: Service registry (اختیاری)
+- **Eureka**: Spring Cloud service discovery (برای Docker Compose)
 
 **مثال با Consul:**
 
@@ -422,11 +422,13 @@ Testing سرویس‌های loosely coupled پیچیده‌تر است.
 
 ### تکنولوژی‌های استفاده شده
 
-- **Apache Kafka**: Event broker
-- **Spring Cloud Gateway**: API Gateway
-- **Consul/Eureka**: Service discovery
-- **Confluent Schema Registry**: Schema management
+- **Apache Kafka / Redpanda**: Event broker (توصیه: Redpanda برای performance بهتر و operational simplicity)
+- **Spring Cloud Gateway**: API Gateway (برای Docker Compose)
+- **Kubernetes Service Discovery**: DNS-based service discovery (برای Kubernetes)
+- **Nginx Ingress Controller**: Load balancing و routing (برای Kubernetes)
+- **Confluent Schema Registry / Redpanda Built-in**: Schema management
 - **Transactional Outbox Pattern**: Reliable event publishing
+- برای مقایسه Kafka و Redpanda، به [مقایسه تفصیلی Redpanda و Kafka](Kafka-Redpanda-Comparison) مراجعه کنید
 
 ### ساختار پیاده‌سازی
 

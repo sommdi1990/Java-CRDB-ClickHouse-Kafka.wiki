@@ -61,8 +61,9 @@ main-page/
 
 ## تکنولوژی‌ها
 
-- **React**: UI framework
+- **React 18+**: UI framework
 - **TypeScript**: Type safety
+- **Vite**: Build tool و development server
 - **React Router**: Routing
 - **Material-UI**: UI components
 - **React Hook Form**: Form management

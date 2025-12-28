@@ -69,6 +69,28 @@ upstream backend {
 }
 ```
 
+## Kubernetes Load Balancing
+
+در Kubernetes، load balancing به صورت خودکار توسط Service انجام می‌شود:
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-service
+spec:
+  selector:
+    app: backend
+  ports:
+    - port: 80
+      targetPort: 8080
+  type: ClusterIP
+  sessionAffinity: ClientIP  # برای sticky sessions
+```
+
+Nginx Ingress Controller نیز load balancing را در لایه HTTP انجام می‌دهد. برای جزئیات بیشتر،
+به [راهنمای کامل Kubernetes](Kubernetes) مراجعه کنید.
+
 ## لینک‌های مفید
 
 - [Nginx Documentation](https://nginx.org/en/docs/)
@@ -77,6 +99,8 @@ upstream backend {
 - [Load Balancing Algorithms](https://www.nginx.com/resources/glossary/load-balancing/)
 - [Session Persistence](https://www.nginx.com/products/nginx/load-balancing/#session-persistence)
 - [Health Checks in Nginx](https://nginx.org/en/docs/http/ngx_http_upstream_hc_module.html)
+- [Kubernetes Service Load Balancing](https://kubernetes.io/docs/concepts/services-networking/service/#load-balancing)
+- [Nginx Ingress Controller](https://kubernetes.github.io/ingress-nginx/)
 
 ---
 

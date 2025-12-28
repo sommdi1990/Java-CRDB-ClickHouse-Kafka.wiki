@@ -193,9 +193,14 @@
 
 ### Infrastructure
 - **Docker** - Containerization
-- **Kubernetes** - Container Orchestration (برای production و stage)
-- **Nginx** - Reverse Proxy و Ingress Controller
-- **Grafana + Prometheus** - Monitoring
+- **Docker Compose** - Orchestration (برای development)
+- **Kubernetes** - Container Orchestration (برای production و stage environments)
+- **Nginx** - Reverse Proxy, Load Balancer و Ingress Controller
+- **Grafana + Prometheus** - Monitoring و Observability
+- **Spring Boot Admin** - Application Monitoring
+- **VPN Gateway** (OpenVPN/WireGuard) - دسترسی امن از راه دور
+- **VMware ESXi 8.0** - مجازی‌سازی و مدیریت VMها
+- **Rocky Linux 9** - سیستم عامل سرورها
 
 ---
 

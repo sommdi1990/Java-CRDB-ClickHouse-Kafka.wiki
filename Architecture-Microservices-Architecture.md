@@ -129,15 +129,19 @@
 
 ### Asynchronous Communication
 
-- Apache Kafka
+- Apache Kafka / Redpanda (توصیه: Redpanda برای performance بهتر)
 - Event-driven architecture
 - Pub/Sub pattern
+- Transactional Outbox Pattern برای reliable event publishing
+- برای مقایسه Kafka و Redpanda، به [مقایسه تفصیلی Redpanda و Kafka](Kafka-Redpanda-Comparison) مراجعه کنید
 
 ## Service Discovery
 
-- **Spring Cloud Gateway**: برای routing
-- **Consul**: برای service discovery
-- **Nginx**: برای load balancing
+- **Spring Cloud Gateway**: برای routing در Docker Compose
+- **Kubernetes Service Discovery**: DNS-based service discovery در Kubernetes
+- **Nginx**: برای load balancing در Docker Compose
+- **Nginx Ingress Controller**: برای load balancing و routing در Kubernetes
+- **Consul**: برای service discovery (اختیاری)
 
 ## Data Consistency
 
@@ -148,8 +152,14 @@
 ## Deployment
 
 - **Docker**: Containerization
-- **Kubernetes**: Orchestration (در صورت نیاز)
-- **Docker Compose**: برای development
+- **Docker Compose**: برای development و local testing
+- **Kubernetes**: Container Orchestration برای production و stage environments
+    - استفاده از Helm برای package management
+    - Ingress Controller (Nginx Ingress) برای routing
+    - HPA (Horizontal Pod Autoscaler) برای auto-scaling
+    - StatefulSet برای databases و stateful services
+    - ConfigMap و Secrets برای configuration management
+    - برای جزئیات کامل، به [راهنمای کامل Kubernetes](Kubernetes) مراجعه کنید
 
 ## Monitoring
 

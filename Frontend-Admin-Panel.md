@@ -125,9 +125,21 @@ const [updateRole] = useUpdateUserRoleMutation();
 - **Audit Logging**: ثبت تمام actions
 - **Two-Factor Auth**: برای admin accounts
 
+## تکنولوژی‌ها
+
+- **React 18+**: UI framework
+- **TypeScript**: Type safety
+- **Vite**: Build tool و development server
+- **Redux Toolkit**: State management
+- **RTK Query**: Server state management
+- **React Query**: Caching و server state
+- **Material-UI**: UI components
+
 ## لینک‌های مفید
 
 - [React Documentation](https://react.dev/)
+- [TypeScript Documentation](https://www.typescriptlang.org/docs/)
+- [Vite Documentation](https://vitejs.dev/)
 - [Redux Toolkit Documentation](https://redux-toolkit.js.org/)
 - [RTK Query Documentation](https://redux-toolkit.js.org/rtk-query/overview)
 - [React Query Documentation](https://tanstack.com/query/latest)

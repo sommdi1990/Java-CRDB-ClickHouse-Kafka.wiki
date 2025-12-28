@@ -59,9 +59,10 @@
 
 ### Queue Management
 
-- **Apache Kafka**: برای message queue
+- **Apache Kafka / Redpanda**: برای message queue (توصیه: Redpanda برای performance بهتر)
 - **RabbitMQ**: جایگزین Kafka
 - **Redis Queue**: برای lightweight queues
+- برای مقایسه Kafka و Redpanda، به [مقایسه تفصیلی Redpanda و Kafka](Kafka-Redpanda-Comparison) مراجعه کنید
 
 ## ساختار Service
 

@@ -39,12 +39,24 @@
 
 ### 5. Data & Messaging Layer
 
-- CockroachDB (دیتابیس اصلی)
-- ClickHouse (دیتابیس تحلیلی)
+- CockroachDB (دیتابیس اصلی - Distributed SQL)
+- ClickHouse (دیتابیس تحلیلی - Columnar)
 - Redis (کش و buffer)
-- Kafka (messaging)
+- Kafka/Redpanda (messaging و event streaming)
+- Flyway (Database Migration)
+
+### 6. Infrastructure Layer
+
+- Docker & Docker Compose (برای development)
+- Kubernetes (برای production و stage)
+- Nginx (Load Balancer و Ingress Controller)
+- VPN Gateway (OpenVPN/WireGuard)
+- VMware ESXi 8.0 (مجازی‌سازی)
+- Rocky Linux 9 (سیستم عامل)
 
 ## جریان داده
+
+### در محیط Development (Docker Compose)
 
 ```
 User Request
@@ -56,6 +68,24 @@ UI Gateway / External Gateway / Input Gateway
 Business Services / Infrastructure Services
     ↓
 CockroachDB / Redis / Kafka
+    ↓
+Response
+```
+
+### در محیط Production/Stage (Kubernetes)
+
+```
+User Request
+    ↓
+Nginx Ingress Controller (Load Balancer)
+    ↓
+Kubernetes Service (Load Balancing)
+    ↓
+UI Gateway / External Gateway / Input Gateway (Pods)
+    ↓
+Business Services / Infrastructure Services (Pods)
+    ↓
+CockroachDB / Redis / Kafka (StatefulSets)
     ↓
 Response
 ```

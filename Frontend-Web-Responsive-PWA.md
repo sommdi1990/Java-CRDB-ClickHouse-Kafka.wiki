@@ -63,6 +63,12 @@
 
 ## تکنولوژی‌ها
 
+### Core Technologies
+
+- **React 18+**: UI framework
+- **TypeScript**: Type safety
+- **Vite**: Build tool و development server
+
 ### Responsive CSS
 
 - **Tailwind CSS**: Utility-first CSS

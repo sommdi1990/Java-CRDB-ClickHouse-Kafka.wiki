@@ -111,6 +111,8 @@ pwa/
 ### React Native
 
 - **React Native**: Framework اصلی
+- **React 18+**: UI framework
+- **TypeScript**: Type safety
 - **React Navigation**: Navigation
 - **Redux Toolkit**: State management
 - **React Query**: Server state
@@ -118,6 +120,9 @@ pwa/
 
 ### PWA
 
+- **React 18+**: UI framework
+- **TypeScript**: Type safety
+- **Vite**: Build tool و development server
 - **Service Workers**: Offline support
 - **Web App Manifest**: App metadata
 - **IndexedDB**: Local storage
