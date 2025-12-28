@@ -50,28 +50,29 @@
 
 ## اسپرینت ۲ (Kafka/Redpanda، امنیت، قراردادها، Kubernetes Setup پایه) – ۱۰۸ ساعت
 
-| ردیف | فعالیت                                                                                                                    | تخمین (ساعت) | پیش‌نیاز / هم‌نیاز |
-|------|---------------------------------------------------------------------------------------------------------------------------|--------------|--------------------|
-| 2.1  | **ارزیابی و انتخاب**: مقایسه Kafka vs Redpanda، تصمیم‌گیری بر اساس نیازمندی‌ها (توصیه: Redpanda)                          | 2            | 1.x                |
-| 2.2  | استقرار Kafka/Redpanda تک/چند نود (Kafka: +Zookeeper/KRaft، Redpanda: بدون ZooKeeper)، پیکربندی ذخیره‌سازی                | 10           | 2.1                |
-| 2.3  | استقرار Schema Registry (Kafka: Confluent، Redpanda: Built-in) و تعریف قرارداد رویدادهای پایه (Domain/Integration events) | 6            | 2.2                |
-| 2.4  | اسکریپت‌های مدیریت Topic (ایجاد، Retention، Partition، ACL)                                                               | 6            | 2.2                |
-| 2.5  | امنیت و IAM پایه: Keycloak نصب/کانفیگ، OAuth2/OIDC برای Gatewayها                                                         | 10           | 1.6                |
-| 2.6  | امنیت Kafka/Redpanda: SASL/SSL، TLS، کاربران و ACL                                                                        | 6            | 2.2                |
-| 2.7  | مانیتورینگ Kafka/Redpanda: Prometheus metrics + داشبورد Grafana (Redpanda: Built-in metrics)                              | 6            | 2.2                |
-| 2.8  | Kafka/Redpanda Connect دمو (mock source/sink) و تست end-to-end                                                            | 8            | 2.2–2.4            |
-| 2.9  | خط مبنا کارایی Kafka/Redpanda (latency/throughput) و تنظیم Retention                                                      | 6            | 2.2                |
-| 2.10 | طرح DLQ و Chaos Drill کوتاه (broker down، consumer lag)                                                                   | 6            | 2.6                |
-| 2.11 | نصب Redpanda Console (در صورت استفاده از Redpanda) یا Kafka UI                                                            | 4            | 2.2                |
-| 2.12 | Keycloak realm/clients/roles automation (seed scripts)                                                                    | 8            | 2.5                |
-| 2.13 | Policy-as-code/WAF پایه برای Gateway (قواعد ساده)                                                                         | 6            | 2.5                |
-| 2.14 | **نصب و راه‌اندازی Kubernetes Cluster پایه (kubeadm یا Rancher)**                                                         | 12           | 0.x،1.x            |
-| 2.15 | **تنظیمات اولیه Kubernetes: CNI plugin، Ingress Controller، Metrics Server**                                              | 8            | 2.14               |
-| 2.16 | **راه‌اندازی VM مدیریت و مانیتورینگ Rocky 9 برای Kubernetes**                                                             | 6            | 2.14               |
-| 2.17 | مستندسازی و گزارش اسپرینت                                                                                                 | 4            | 2.1–2.16           |
+| ردیف | فعالیت                                                                                                                                     | تخمین (ساعت) | پیش‌نیاز / هم‌نیاز |
+|------|--------------------------------------------------------------------------------------------------------------------------------------------|--------------|--------------------|
+| 2.1  | **ارزیابی و انتخاب**: مطالعه [مقایسه تفصیلی Redpanda و Kafka](Kafka-Redpanda-Comparison)، تصمیم‌گیری بر اساس نیازمندی‌ها (توصیه: Redpanda) | 2            | 1.x                |
+| 2.2  | استقرار Kafka/Redpanda تک/چند نود (Kafka: +Zookeeper/KRaft، Redpanda: بدون ZooKeeper)، پیکربندی ذخیره‌سازی                                 | 10           | 2.1                |
+| 2.3  | استقرار Schema Registry (Kafka: Confluent، Redpanda: Built-in) و تعریف قرارداد رویدادهای پایه (Domain/Integration events)                  | 6            | 2.2                |
+| 2.4  | اسکریپت‌های مدیریت Topic (ایجاد، Retention، Partition، ACL)                                                                                | 6            | 2.2                |
+| 2.5  | امنیت و IAM پایه: Keycloak نصب/کانفیگ، OAuth2/OIDC برای Gatewayها                                                                          | 10           | 1.6                |
+| 2.6  | امنیت Kafka/Redpanda: SASL/SSL، TLS، کاربران و ACL                                                                                         | 6            | 2.2                |
+| 2.7  | مانیتورینگ Kafka/Redpanda: Prometheus metrics + داشبورد Grafana (Redpanda: Built-in metrics)                                               | 6            | 2.2                |
+| 2.8  | Kafka/Redpanda Connect دمو (mock source/sink) و تست end-to-end                                                                             | 8            | 2.2–2.4            |
+| 2.9  | خط مبنا کارایی Kafka/Redpanda (latency/throughput) و تنظیم Retention                                                                       | 6            | 2.2                |
+| 2.10 | طرح DLQ و Chaos Drill کوتاه (broker down، consumer lag)                                                                                    | 6            | 2.6                |
+| 2.11 | نصب Redpanda Console (در صورت استفاده از Redpanda) یا Kafka UI                                                                             | 4            | 2.2                |
+| 2.12 | Keycloak realm/clients/roles automation (seed scripts)                                                                                     | 8            | 2.5                |
+| 2.13 | Policy-as-code/WAF پایه برای Gateway (قواعد ساده)                                                                                          | 6            | 2.5                |
+| 2.14 | **نصب و راه‌اندازی Kubernetes Cluster پایه (kubeadm یا Rancher)**                                                                          | 12           | 0.x،1.x            |
+| 2.15 | **تنظیمات اولیه Kubernetes: CNI plugin، Ingress Controller، Metrics Server**                                                               | 8            | 2.14               |
+| 2.16 | **راه‌اندازی VM مدیریت و مانیتورینگ Rocky 9 برای Kubernetes**                                                                              | 6            | 2.14               |
+| 2.17 | مستندسازی و گزارش اسپرینت                                                                                                                  | 4            | 2.1–2.16           |
 
 **نکته**: با توجه به مزایای Redpanda (performance بالا، operational simplicity، بدون ZooKeeper)، **توصیه می‌شود از
-Redpanda استفاده شود**. برای جزئیات کامل، به [راهنمای کامل Redpanda](Redpanda) مراجعه کنید.
+Redpanda استفاده شود**. برای جزئیات کامل، به [راهنمای کامل Redpanda](Redpanda)
+و [مقایسه تفصیلی Redpanda و Kafka](Kafka-Redpanda-Comparison) مراجعه کنید.
 
 ## اسپرینت ۳ (پایگاه داده‌ها، Observability، الگوها، Kubernetes Deployment) – ۱۰۸ ساعت
 

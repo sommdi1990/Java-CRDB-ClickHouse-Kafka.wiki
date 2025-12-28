@@ -13,6 +13,7 @@
 1. [مقدمه و تئوری Redpanda](#1-مقدمه-و-تئوری-redpanda)
 2. [مقایسه Redpanda با Apache Kafka](#2-مقایسه-redpanda-با-apache-kafka)
 3. [لزوم استفاده در پروژه](#3-لزوم-استفاده-در-پروژه)
+4. [مقایسه تفصیلی برای پروژه](Kafka-Redpanda-Comparison)
 4. [ویژگی‌های نسخه رایگان (Community Edition)](#4-ویژگیهای-نسخه-رایگان-community-edition)
 5. [معماری و مفاهیم اصلی](#5-معماری-و-مفاهیم-اصلی)
 6. [نصب و راه‌اندازی](#6-نصب-و-راهاندازی)
@@ -1270,6 +1271,9 @@ Redpanda یک جایگزین مدرن و قدرتمند برای Apache Kafka ا
 2. Benchmark performance
 3. Migration تدریجی
 4. Monitoring و optimization
+
+**نکته**: برای مقایسه تفصیلی Redpanda و Kafka (نسخه رایگان) از نظر مزایا، معایب، و مناسب‌بودن برای این پروژه با معماری
+DDD در Java، به [مقایسه تفصیلی Redpanda و Kafka](Kafka-Redpanda-Comparison) مراجعه کنید.
 
 ---
 

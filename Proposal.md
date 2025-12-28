@@ -464,6 +464,11 @@ simplicity)، **Redpanda** گزینه مناسبی است. پیشنهاد می�
 2. **Migration**: Migration تدریجی از Kafka به Redpanda (در صورت استفاده از Kafka)
 3. **استفاده مستقیم**: استفاده مستقیم از Redpanda برای پروژه‌های جدید
 
+**مقایسه تفصیلی:**
+
+برای مقایسه کامل Redpanda و Kafka (نسخه رایگان) از نظر مزایا، معایب، و مناسب‌بودن برای این پروژه با معماری DDD در Java،
+به [مقایسه تفصیلی Redpanda و Kafka](Kafka-Redpanda-Comparison) مراجعه کنید.
+
 برای جزئیات کامل، به [راهنمای کامل Redpanda](Redpanda) مراجعه کنید.
 
 ### 3.7. Security: Keycloak
