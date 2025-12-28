@@ -28,7 +28,7 @@ Pipeline شامل مراحل زیر است:
 
 #### مرحله 3: Build
 
-- **Backend**: Maven build (Spring Boot 3.2.x)
+- **Backend**: Maven build (Spring Boot 4.0.1 با پشتیبانی از GraalVM Native)
 - **Frontend**: Vite build (React 18+, TypeScript)
 - **Docker Images**: Build و push به registry
 - **Kubernetes Manifests**: آماده‌سازی manifests برای deployment

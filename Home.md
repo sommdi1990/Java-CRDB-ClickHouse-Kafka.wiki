@@ -6,7 +6,7 @@
 
 با استفاده از معماری میکروسرویس و تکنولوژی‌های مدرن
 
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.x-brightgreen)](https://spring.io/projects/spring-boot)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0.1-brightgreen)](https://spring.io/projects/spring-boot)
 [![React](https://img.shields.io/badge/React-18+-blue)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue)](https://www.typescriptlang.org/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-blue)](https://www.docker.com/)
@@ -119,6 +119,10 @@
 
 - [راهنمای کامل Kubernetes - از صفر تا صد](Kubernetes)
 
+### 🚀 GraalVM Native
+
+- [راهنمای کامل GraalVM Native برای Spring Boot 4.0.1](GraalVM-Native) ⭐
+
 ### 🚀 CI/CD و DevOps
 
 - [CI/CD Pipeline](CI-CD-Pipeline)
@@ -169,7 +173,8 @@
 ## 🛠️ تکنولوژی‌های کلیدی
 
 ### Backend
-- **Java Spring Boot 3.2.x** - Framework اصلی
+
+- **Java Spring Boot 4.0.1** - Framework اصلی (با پشتیبانی از GraalVM Native)
 - **Spring Security** - امنیت
 - **Spring Cloud** - میکروسرویس
 - **Spring GraphQL** - GraphQL API

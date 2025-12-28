@@ -43,12 +43,12 @@
 
 ## معرفی
 
-این بخش شامل مستندات کامل تمام سرویس‌های backend است که با استفاده از **Spring Boot 3.2.x**، **Java 21** و معماری **DDD
-** پیاده‌سازی شده‌اند.
+این بخش شامل مستندات کامل تمام سرویس‌های backend است که با استفاده از **Spring Boot 4.0.1**، **Java 21**، **GraalVM
+Native** و معماری **DDD** پیاده‌سازی شده‌اند.
 
 ## تکنولوژی‌های اصلی
 
-- **Spring Boot 3.2.x**: Framework اصلی
+- **Spring Boot 4.0.1**: Framework اصلی (با پشتیبانی از GraalVM Native)
 - **Java 21**: زبان برنامه‌نویسی
 - **Domain-Driven Design (DDD)**: معماری business services
 - **Event-Driven Architecture**: ارتباط asynchronous بین سرویس‌ها

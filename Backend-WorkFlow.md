@@ -36,7 +36,7 @@
 
 ## تکنولوژی‌ها
 
-- Spring Boot 3.2.x
+- Spring Boot 4.0.1 (با پشتیبانی از GraalVM Native)
 - Camunda BPM (پیشنهادی)
 - Drools (برای Business Rules)
 - Spring State Machine (جایگزین سبک‌تر)

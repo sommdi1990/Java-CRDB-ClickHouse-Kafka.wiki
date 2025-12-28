@@ -152,7 +152,7 @@ Accounting Domain
 
 ## تکنولوژی‌ها
 
-- **Spring Boot 3.2.x**
+- **Spring Boot 4.0.1** (با پشتیبانی از GraalVM Native)
 - **Spring Data JPA**
 - **DDD Architecture**
 - **JasperReports**: برای گزارشات

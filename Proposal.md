@@ -348,7 +348,7 @@ Service Management یا Zammad پیشنهاد می‌شود. یک VM اختصا�
 
 ## 3. تکنولوژی‌های انتخابی و توجیهات
 
-### 3.1. Backend: Java Spring Boot
+### 3.1. Backend: Java Spring Boot 4.0.1
 
 **توجیهات:**
 
@@ -357,8 +357,37 @@ Service Management یا Zammad پیشنهاد می‌شود. یک VM اختصا�
 - جامعه بزرگ و مستندات کامل
 - سازگاری با DDD
 - پشتیبانی از Spring Security, Spring Data, Spring Cloud
+- **پشتیبانی کامل از GraalVM Native**: امکان کامپایل به native binary برای performance و resource efficiency بهتر
 
-**نسخه پیشنهادی:** Spring Boot 3.2.x (آخرین نسخه stable)
+**نسخه پیشنهادی:** Spring Boot 4.0.1 (آخرین نسخه stable با پشتیبانی کامل از GraalVM Native)
+
+**Java Version:** Java 21+ (ضروری برای Spring Boot 4.0.1)
+
+#### 3.1.1. GraalVM Native Image
+
+**توجیهات استفاده از GraalVM Native:**
+
+- **زمان راه‌اندازی سریع**: میکروسرویس‌ها در کسری از ثانیه راه‌اندازی می‌شوند (کمتر از 100ms)
+- **مصرف حافظه کمتر**: تا 50% کاهش در مصرف حافظه نسبت به JVM
+- **کارایی بهتر**: بهبود throughput و کاهش latency
+- **اندازه کوچک‌تر**: Docker images کوچک‌تر برای deployment سریع‌تر
+- **مقیاس‌پذیری بهتر**: امکان اجرای تعداد بیشتری instance در همان resources
+
+**استراتژی استفاده:**
+
+- استفاده از GraalVM Native برای سرویس‌های stateless و lightweight
+- Gateway Services (UI Gateway, External Gateway, Input Gateway)
+- Infrastructure Services (Serviceهای سبک)
+- Business Services (Serviceهای stateless)
+
+**چالش‌ها و راه‌حل‌ها:**
+
+- **Reflection Configuration**: استفاده از `@RegisterReflectionForBinding` و GraalVM Tracing Agent
+- **Third-party Libraries**: بررسی compatibility و استفاده از alternatives سازگار
+- **Build Time**: استفاده از CI/CD pipeline برای build native images
+- **Testing**: نگه داشتن tests برای JVM و ایجاد separate test suites برای native
+
+**مستندات:** برای جزئیات کامل، به [راهنمای کامل GraalVM Native](GraalVM-Native) مراجعه کنید.
 
 ### 3.2. Frontend: React + TypeScript + Vite
 
@@ -935,7 +964,7 @@ business-services/
 
 **تکنولوژی:**
 
-- Spring Boot 3.2.x
+- Spring Boot 4.0.1 (با پشتیبانی از GraalVM Native)
 - Spring Data JPA
 - DDD Architecture
 - Integration با Report Manager
@@ -1008,7 +1037,7 @@ business-services/
 
 **تکنولوژی:**
 
-- Spring Boot 3.2.x
+- Spring Boot 4.0.1 (با پشتیبانی از GraalVM Native)
 - Persian Calendar Libraries (مانند `time4j` یا `persian-calendar`)
 - Quartz Scheduler برای یادآوری‌ها
 - Integration با Messaging Service برای اطلاع‌رسانی

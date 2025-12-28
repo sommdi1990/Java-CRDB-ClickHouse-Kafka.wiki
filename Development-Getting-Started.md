@@ -12,7 +12,7 @@
 
 ### نرم‌افزارهای مورد نیاز
 
-- **Java 21+** - [دانلود](https://adoptium.net/) (برای Spring Boot 3.2.x)
+- **Java 21+** - [دانلود](https://adoptium.net/) (برای Spring Boot 4.0.1 و GraalVM Native)
 - **Node.js 18+** - [دانلود](https://nodejs.org/)
 - **Maven 3.9+** - [دانلود](https://maven.apache.org/)
 - **Docker & Docker Compose** - [دانلود](https://www.docker.com/) (برای محیط development)
