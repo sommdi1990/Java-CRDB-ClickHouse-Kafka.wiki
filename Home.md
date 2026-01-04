@@ -39,6 +39,12 @@
 ### مستندات اصلی
 
 - 📋 **[پروپوزال اولیه پروژه](Proposal)** - مستندات کامل پروپوزال، معماری، و توجیهات فنی و بیزینسی
+- ☸️ **[پروپوزال Kubernetes](Proposal-Kubernetes)** ⭐ - پروپوزال کامل برای راه‌اندازی Kubernetes روی دو سرور فیزیکی با
+  VMware ESXi 8
+- 🔧 **[راهنمای فنی پیاده‌سازی Kubernetes](Kubernetes-Implementation-Guide)** ⭐ - راهنمای قدم به قدم پیاده‌سازی
+  Kubernetes
+- 📅 **[گانت چارت Kubernetes](Gantt-Plan-Kubernetes)** ⭐ - برنامه‌ریزی زمانی برای پیاده‌سازی Kubernetes (4 اسپرینت
+  سه‌هفته‌ای)
 - 🔗 **[فهرست لینک‌های مفید و مستندات](References)** - فهرست کامل تمام لینک‌های مفید و مستندات رسمی تکنولوژی‌های استفاده
   شده
 
@@ -117,6 +123,8 @@
 
 ### ☸️ Kubernetes و Orchestration
 
+- [پروپوزال Kubernetes](Proposal-Kubernetes) ⭐ - پروپوزال کامل برای راه‌اندازی Kubernetes
+- [راهنمای فنی پیاده‌سازی Kubernetes](Kubernetes-Implementation-Guide) ⭐ - راهنمای قدم به قدم پیاده‌سازی
 - [راهنمای کامل Kubernetes - از صفر تا صد](Kubernetes)
 
 ### 🚀 GraalVM Native
