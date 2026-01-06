@@ -445,6 +445,14 @@ sudo kubeadm init \
   --apiserver-advertise-address=192.168.1.30 \
   --control-plane-endpoint=192.168.1.30:6443
 
+# or
+proxychains4 sudo kubeadm init \
+  --pod-network-cidr=10.244.0.0/16 \
+  --apiserver-advertise-address=192.168.10.151 \
+  --control-plane-endpoint=192.168.10.151:6443 \
+  --image-repository registry.aliyuncs.com/google_containers \
+  --kubernetes-version v1.35.0
+
 # خروجی شامل join command برای worker nodes است
 # این command را ذخیره کنید
 ```
