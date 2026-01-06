@@ -446,7 +446,13 @@ sudo kubeadm init \
   --control-plane-endpoint=192.168.1.30:6443
 
 # or
-proxychains4 sudo kubeadm init \
+# Pull همه images لازم
+proxychains sudo kubeadm config images pull \
+  --image-repository registry.aliyuncs.com/google_containers \
+  --kubernetes-version v1.35.0 \
+  --cri-socket unix:///var/run/containerd/containerd.sock
+
+proxychains sudo kubeadm init \
   --pod-network-cidr=10.244.0.0/16 \
   --apiserver-advertise-address=192.168.10.151 \
   --control-plane-endpoint=192.168.10.151:6443 \
