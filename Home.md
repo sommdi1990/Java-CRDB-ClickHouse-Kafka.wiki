@@ -43,6 +43,9 @@
   VMware ESXi 8
 - 🔧 **[راهنمای فنی پیاده‌سازی Kubernetes](Kubernetes-Implementation-Guide)** ⭐ - راهنمای قدم به قدم پیاده‌سازی
   Kubernetes
+- 🌐 **[راهنمای تنظیمات Proxy و Repository موقت](Kubernetes-Proxy-Setup)** ⭐ - راهنمای کامل برای استفاده از Proxy و
+  Registry محلی
+- ⚡ **[راهنمای سریع Proxy](QUICK-START-PROXY)** - راهنمای سریع برای تنظیمات Proxy و نصب Calico
 - 📅 **[گانت چارت Kubernetes](Gantt-Plan-Kubernetes)** ⭐ - برنامه‌ریزی زمانی برای پیاده‌سازی Kubernetes (4 اسپرینت
   سه‌هفته‌ای)
 - 🔗 **[فهرست لینک‌های مفید و مستندات](References)** - فهرست کامل تمام لینک‌های مفید و مستندات رسمی تکنولوژی‌های استفاده
