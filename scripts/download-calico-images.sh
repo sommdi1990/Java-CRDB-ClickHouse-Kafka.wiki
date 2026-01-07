@@ -8,6 +8,7 @@ set -e
 REGISTRY_IP="127.0.0.1"  # localhost
 REGISTRY_PORT="5000"
 REGISTRY="${REGISTRY_IP}:${REGISTRY_PORT}"
+# نکته: این اسکریپت روی سرور هلند اجرا می‌شود که اینترنت آزاد دارد
 
 echo "=========================================="
 echo "دانلود و Push Calico Images"
@@ -19,7 +20,7 @@ if ! command -v docker &> /dev/null; then
   exit 1
 fi
 
-# استفاده از proxychains برای pull
+# سرور هلند اینترنت آزاد دارد، نیازی به proxychains نیست
 
 # لیست Calico Images (نسخه 3.26.1)
 declare -A CALICO_IMAGES=(
@@ -44,9 +45,9 @@ for SOURCE_IMAGE in "${!CALICO_IMAGES[@]}"; do
   echo "[${CURRENT}/${TOTAL}] Processing: $SOURCE_IMAGE"
   echo "  Target: $TARGET_IMAGE"
   
-  # Pull image با proxychains
+  # Pull image مستقیماً (اینترنت آزاد)
   echo "  → Pulling..."
-  if proxychains docker pull "$SOURCE_IMAGE"; then
+  if docker pull "$SOURCE_IMAGE"; then
     echo "    ✓ Pulled successfully"
   else
     echo "    ✗ Failed to pull"

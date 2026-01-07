@@ -12,22 +12,13 @@ echo "=========================================="
 echo "تنظیمات Proxy و Registry روی سرور هلند"
 echo "=========================================="
 
-# 1. نصب proxychains
-echo "[1/8] نصب proxychains..."
-if command -v apt-get &> /dev/null; then
-  sudo apt-get update
-  sudo apt-get install -y proxychains4
-elif command -v dnf &> /dev/null; then
-  sudo dnf install -y proxychains-ng
+# 1. بررسی اینترنت (سرور هلند اینترنت آزاد دارد)
+echo "[1/8] بررسی اینترنت..."
+if curl -s https://www.google.com > /dev/null 2>&1; then
+  echo "✓ اینترنت آزاد و در دسترس است"
+else
+  echo "⚠ هشدار: اینترنت در دسترس نیست"
 fi
-
-# تنظیمات proxychains
-sudo cp /etc/proxychains.conf /etc/proxychains.conf.bak
-cat <<EOF | sudo tee -a /etc/proxychains.conf
-# SOCKS5 Proxy
-socks5 ${PROXY_SOCKS}
-EOF
-echo "✓ proxychains تنظیم شد"
 
 # 2. تنظیمات Docker Registry
 echo "[2/8] تنظیمات Docker Registry..."
@@ -54,8 +45,8 @@ sudo mkdir -p /opt/registry/data
 docker stop registry 2>/dev/null || true
 docker rm registry 2>/dev/null || true
 
-# Pull registry image با proxychains
-proxychains docker pull registry:2
+# Pull registry image مستقیماً (اینترنت آزاد)
+docker pull registry:2
 
 docker run -d \
   --name registry \
@@ -117,6 +108,7 @@ echo "✓ اسکریپت دانلود ایجاد شد"
 
 # 6. دانلود Calico Images
 echo "[6/8] دانلود Calico Images..."
+echo "⚠ توجه: این مرحله زمان‌بر است. Images از اینترنت آزاد دانلود می‌شوند..."
 
 CALICO_IMAGES=(
   "docker.io/calico/cni:v3.26.1"
@@ -133,7 +125,8 @@ for IMAGE in "${CALICO_IMAGES[@]}"; do
   IMAGE_TAG=$(echo $IMAGE | cut -d: -f2)
   REPO_NAME=$(echo $IMAGE | awk -F'/' '{print $(NF-1)}')
   
-  proxychains docker pull $IMAGE || echo "Warning: Failed to pull $IMAGE"
+  # Pull مستقیماً (اینترنت آزاد)
+  docker pull $IMAGE || echo "Warning: Failed to pull $IMAGE"
   
   if [[ $IMAGE == quay.io/* ]]; then
     NEW_TAG="127.0.0.1:${REGISTRY_PORT}/tigera/${REPO_NAME}-${IMAGE_NAME}:${IMAGE_TAG}"
@@ -151,10 +144,11 @@ echo "[7/8] دانلود Calico Manifests..."
 mkdir -p /opt/registry/manifests/calico
 cd /opt/registry/manifests/calico
 
-proxychains curl -o tigera-operator.yaml \
+# دانلود مستقیماً (اینترنت آزاد)
+curl -o tigera-operator.yaml \
   https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/tigera-operator.yaml
 
-proxychains curl -o custom-resources.yaml \
+curl -o custom-resources.yaml \
   https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/custom-resources.yaml
 
 # ویرایش manifests (استفاده از localhost:5000)

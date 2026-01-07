@@ -4,7 +4,29 @@
 
 ## فهرست اسکریپت‌ها
 
-### 1. `setup-ssh-tunnel.sh` ⭐ جدید
+### 1. `setup-proxy-iran.sh` ⭐ جدید
+
+**مکان اجرا:** همه Nodes (سرور ایران)  
+**توضیحات:** تنظیمات کامل Proxy روی سرور ایران
+
+**کارهایی که انجام می‌دهد:**
+
+- نصب proxychains و socat
+- تنظیمات proxychains برای اتصال به سرور هلند
+- راه‌اندازی socat برای تبدیل SOCKS5 به HTTP
+- تنظیمات proxy برای dnf/yum
+- تست اتصال
+
+**استفاده:**
+
+```bash
+chmod +x setup-proxy-iran.sh
+sudo ./setup-proxy-iran.sh
+```
+
+---
+
+### 2. `setup-ssh-tunnel.sh` ⭐ جدید
 
 **مکان اجرا:** همه Nodes (Master و Worker)  
 **توضیحات:** راه‌اندازی SSH Tunnel برای دسترسی به Registry از طریق SSH
@@ -26,7 +48,7 @@ chmod +x setup-ssh-tunnel.sh
 
 ---
 
-### 2. `setup-proxy-netherlands.sh`
+### 3. `setup-proxy-netherlands.sh`
 
 **مکان اجرا:** سرور هلند (141.11.25.11)  
 **توضیحات:** تنظیمات کامل Proxy و Docker Registry روی سرور هلند
@@ -49,7 +71,7 @@ chmod +x setup-proxy-netherlands.sh
 
 ---
 
-### 3. `download-calico-images.sh`
+### 4. `download-calico-images.sh`
 
 **مکان اجرا:** سرور هلند (141.11.25.11)  
 **توضیحات:** دانلود و Push کردن Calico Images به Registry محلی
@@ -69,7 +91,7 @@ chmod +x download-calico-images.sh
 
 ---
 
-### 4. `start-manifests-server.sh`
+### 5. `start-manifests-server.sh`
 
 **مکان اجرا:** سرور هلند (141.11.25.11)  
 **توضیحات:** راه‌اندازی HTTP Server برای دسترسی به Calico Manifests
@@ -88,7 +110,7 @@ chmod +x start-manifests-server.sh
 
 ---
 
-### 4. `setup-containerd-proxy.sh`
+### 6. `setup-containerd-proxy.sh`
 
 **مکان اجرا:** همه Nodes (Master و Worker)  
 **توضیحات:** تنظیمات Proxy و Registry Mirror برای containerd
@@ -109,7 +131,7 @@ sudo ./setup-containerd-proxy.sh
 
 ---
 
-### 5. `install-calico-offline.sh`
+### 7. `install-calico-offline.sh`
 
 **مکان اجرا:** Master Node  
 **توضیحات:** نصب Calico با استفاده از Registry و Manifests محلی

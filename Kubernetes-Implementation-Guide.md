@@ -10,6 +10,7 @@
 
 ## فهرست مطالب
 
+0. [تنظیمات Proxy و اینترنت (قبل از شروع)](#0-تنظیمات-proxy-و-اینترنت-قبل-از-شروع) ⭐
 1. [پیش‌نیازها و آماده‌سازی](#1-پیشنیازها-و-آمادهسازی)
 2. [نصب و راه‌اندازی VMware ESXi 8](#2-نصب-و-راهاندازی-vmware-esxi-8)
 3. [نصب Rocky Linux 10 روی VMها](#3-نصب-rocky-linux-10-روی-vmها)
@@ -26,6 +27,131 @@
 14. [راه‌اندازی Backup و Disaster Recovery](#14-راهاندازی-backup-و-disaster-recovery)
 15. [تنظیمات Port و Networking](#15-تنظیمات-port-و-networking)
 16. [بهینه‌سازی و Performance Tuning](#16-بهینهسازی-و-performance-tuning)
+
+---
+
+## ⚠ نکات مهم و راهنمای استفاده
+
+**قبل از شروع، حتماً بخش 0 (تنظیمات Proxy) را مطالعه کنید.**
+
+### مشخصات سرورها
+
+- **سرور هلند (141.11.25.11:111)**:
+    - اینترنت آزاد و استیبل
+    - دانلود مستقیم images (بدون proxychains)
+    - Docker Registry روی localhost:5000
+    - فقط پورت SSH (111) باز است
+
+- **سرور ایران (Nodes)**:
+    - اینترنت محدود و غیر استیبل
+    - استفاده از proxychains برای دسترسی به اینترنت
+    - استفاده از socat برای HTTP proxy
+    - SSH tunnel برای دسترسی به Registry سرور هلند
+
+### راهنمای خواندن دستورات
+
+در تمام دستورات، مشخص شده که:
+
+- **روی سرور هلند**: دستورات باید روی سرور هلند (141.11.25.11) اجرا شوند
+- **روی سرور ایران**: دستورات باید روی یکی از Nodes در سرور ایران اجرا شوند
+    - **Master Node (k8s-master)**: برای دستورات kubectl و مدیریت cluster
+    - **Worker Node (k8s-worker1, k8s-worker2)**: برای join کردن به cluster
+    - **Management Node (k8s-management)**: برای ابزارهای مدیریتی مثل Helm
+
+### استفاده از proxychains
+
+وقتی می‌بینید `proxychains` قبل از یک دستور، یعنی:
+
+- دستور روی **سرور ایران** اجرا می‌شود
+- نیاز به دسترسی به اینترنت دارد
+- از طریق proxy سرور هلند به اینترنت متصل می‌شود
+
+مثال:
+
+```bash
+# روی Master Node (سرور ایران)
+proxychains kubectl apply -f https://...
+```
+
+---
+
+## 0. تنظیمات Proxy و اینترنت (قبل از شروع)
+
+**⚠ مهم**: این بخش باید قبل از هر چیز دیگری انجام شود.
+
+### 0.1. معماری Proxy
+
+- **سرور هلند (141.11.25.11:111)**: اینترنت آزاد و استیبل
+- **سرور ایران (Nodes)**: اینترنت محدود و غیر استیبل
+- **Proxy**: از ایران به هلند (141.11.25.11:1080)
+
+برای جزئیات کامل به [راهنمای تنظیمات Proxy](Kubernetes-Proxy-Setup) مراجعه کنید.
+
+### 0.2. تنظیمات اولیه Proxy روی سرور ایران
+
+**روش 1: استفاده از اسکریپت (توصیه می‌شود)**
+
+```bash
+# روی همه Nodes (سرور ایران): k8s-master, k8s-worker1, k8s-worker2, k8s-management
+# کپی کردن اسکریپت
+scp scripts/setup-proxy-iran.sh user@k8s-master:~/
+
+# اجرای اسکریپت
+chmod +x setup-proxy-iran.sh
+sudo ./setup-proxy-iran.sh
+```
+
+**روش 2: تنظیمات دستی**
+
+```bash
+# روی همه Nodes (سرور ایران): k8s-master, k8s-worker1, k8s-worker2, k8s-management
+
+# نصب proxychains و socat
+sudo dnf install -y proxychains-ng socat
+
+# تنظیمات proxychains برای اتصال به سرور هلند
+sudo cp /etc/proxychains.conf /etc/proxychains.conf.bak
+cat <<EOF | sudo tee -a /etc/proxychains.conf
+# SOCKS5 Proxy برای دسترسی به اینترنت از طریق سرور هلند
+socks5 141.11.25.11 1080
+EOF
+
+# راه‌اندازی socat برای تبدیل SOCKS5 به HTTP
+# برای برنامه‌هایی که نیاز به HTTP proxy دارند (مثل dnf)
+nohup socat TCP-LISTEN:8123,fork SOCKS4A:141.11.25.11:141.11.25.11:1080,socksport=1080 > /tmp/socat.log 2>&1 &
+
+# تست اتصال
+proxychains curl -I https://www.google.com
+```
+
+### 0.3. تنظیمات Proxy برای dnf/yum
+
+```bash
+# روی همه Nodes (سرور ایران)
+# تنظیمات proxy برای dnf (استفاده از socat که HTTP proxy می‌دهد)
+sudo mkdir -p /etc/dnf
+cat <<EOF | sudo tee /etc/dnf/proxy.conf
+proxy=http://127.0.0.1:8123
+EOF
+
+# تست
+sudo dnf makecache
+```
+
+### 0.4. راه‌اندازی Registry روی سرور هلند
+
+```bash
+# روی سرور هلند (141.11.25.11:111)
+# این بخش باید قبل از نصب Kubernetes انجام شود
+
+# برای جزئیات کامل به راهنمای Proxy مراجعه کنید:
+# [راهنمای تنظیمات Proxy](Kubernetes-Proxy-Setup)
+
+# خلاصه:
+# 1. راه‌اندازی Docker Registry روی localhost:5000
+# 2. دانلود Kubernetes images و push به Registry
+# 3. راه‌اندازی SSH tunnel از سرور ایران به Registry
+```
 
 ---
 
@@ -401,9 +527,10 @@ sudo firewall-cmd --reload
 #### 4.2.1. نصب containerd
 
 ```bash
-# روی همه Nodes
-sudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
-sudo dnf install -y containerd.io
+# روی همه Nodes (سرور ایران)
+# استفاده از proxychains برای دسترسی به repository
+proxychains sudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+proxychains sudo dnf install -y containerd.io
 
 sudo mkdir -p /etc/containerd
 containerd config default | sudo tee /etc/containerd/config.toml
@@ -420,8 +547,9 @@ sudo systemctl enable containerd
 #### 4.3.1. اضافه کردن Kubernetes Repository
 
 ```bash
-# روی همه Nodes
-cat <<EOF | sudo tee /etc/yum.repos.d/kubernetes.repo
+# روی همه Nodes (سرور ایران)
+# استفاده از proxychains برای دسترسی به repository
+proxychains cat <<EOF | sudo tee /etc/yum.repos.d/kubernetes.repo
 [kubernetes]
 name=Kubernetes
 baseurl=https://pkgs.k8s.io/core:/stable:/v1.28/rpm/
@@ -430,7 +558,7 @@ gpgcheck=1
 gpgkey=https://pkgs.k8s.io/core:/stable:/v1.28/rpm/repodata/repomd.xml.key
 EOF
 
-sudo dnf install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
+proxychains sudo dnf install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
 sudo systemctl enable --now kubelet
 ```
 
@@ -438,15 +566,33 @@ sudo systemctl enable --now kubelet
 
 #### 4.4.1. Initialize Cluster
 
+**⚠ مهم**: قبل از initialize، باید images را از سرور هلند آماده کنید.
+
+**روش 1: استفاده از Registry محلی (توصیه می‌شود)**
+
 ```bash
-# روی Master Node (k8s-master)
+# مرحله 1: روی سرور هلند - دانلود images
+# (به بخش 0.4 مراجعه کنید)
+
+# مرحله 2: روی Master Node (سرور ایران) - راه‌اندازی SSH tunnel
+ssh -f -N -L 5000:127.0.0.1:5000 -p 111 user@141.11.25.11
+
+# مرحله 3: روی Master Node - Initialize با استفاده از Registry محلی
 sudo kubeadm init \
   --pod-network-cidr=10.244.0.0/16 \
   --apiserver-advertise-address=192.168.1.30 \
-  --control-plane-endpoint=192.168.1.30:6443
+  --control-plane-endpoint=192.168.1.30:6443 \
+  --image-repository=127.0.0.1:5000/k8s
 
-# or
-# Pull همه images لازم
+# خروجی شامل join command برای worker nodes است
+# این command را ذخیره کنید
+```
+
+**روش 2: استفاده از proxychains (اگر Registry آماده نیست)**
+
+```bash
+# روی Master Node (سرور ایران)
+# Pull همه images لازم با proxychains
 proxychains sudo kubeadm config images pull \
   --image-repository registry.aliyuncs.com/google_containers \
   --kubernetes-version v1.35.0 \
@@ -454,19 +600,16 @@ proxychains sudo kubeadm config images pull \
 
 proxychains sudo kubeadm init \
   --pod-network-cidr=10.244.0.0/16 \
-  --apiserver-advertise-address=192.168.10.151 \
-  --control-plane-endpoint=192.168.10.151:6443 \
+  --apiserver-advertise-address=192.168.1.30 \
+  --control-plane-endpoint=192.168.1.30:6443 \
   --image-repository registry.aliyuncs.com/google_containers \
   --kubernetes-version v1.35.0
-
-# خروجی شامل join command برای worker nodes است
-# این command را ذخیره کنید
 ```
 
 #### 4.4.2. تنظیم kubeconfig
 
 ```bash
-# روی Master Node
+# روی Master Node (سرور ایران)
 mkdir -p $HOME/.kube
 sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
@@ -475,7 +618,7 @@ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 #### 4.4.3. بررسی Status
 
 ```bash
-# روی Master Node
+# روی Master Node (سرور ایران)
 kubectl get nodes
 # باید Master Node را با status NotReady ببینید (تا CNI plugin نصب نشود)
 ```
@@ -485,7 +628,10 @@ kubectl get nodes
 #### 4.5.1. Join Worker Node 1
 
 ```bash
-# روی Worker Node 1 (k8s-worker1)
+# روی Worker Node 1 (سرور ایران - k8s-worker1)
+# راه‌اندازی SSH tunnel (اگر هنوز راه‌اندازی نشده)
+ssh -f -N -L 5000:127.0.0.1:5000 -p 111 user@141.11.25.11
+
 # از join command که از master node دریافت کردید استفاده کنید
 sudo kubeadm join 192.168.1.30:6443 --token <token> --discovery-token-ca-cert-hash sha256:<hash>
 ```
@@ -493,7 +639,10 @@ sudo kubeadm join 192.168.1.30:6443 --token <token> --discovery-token-ca-cert-ha
 #### 4.5.2. Join Worker Node 2
 
 ```bash
-# روی Worker Node 2 (k8s-worker2)
+# روی Worker Node 2 (سرور ایران - k8s-worker2)
+# راه‌اندازی SSH tunnel (اگر هنوز راه‌اندازی نشده)
+ssh -f -N -L 5000:127.0.0.1:5000 -p 111 user@141.11.25.11
+
 # از join command که از master node دریافت کردید استفاده کنید
 sudo kubeadm join 192.168.1.30:6443 --token <token> --discovery-token-ca-cert-hash sha256:<hash>
 ```
@@ -501,7 +650,7 @@ sudo kubeadm join 192.168.1.30:6443 --token <token> --discovery-token-ca-cert-ha
 #### 4.5.3. بررسی Nodes
 
 ```bash
-# روی Master Node
+# روی Master Node (سرور ایران)
 kubectl get nodes
 # باید همه nodes را ببینید (هنوز NotReady هستند تا CNI plugin نصب شود)
 ```
@@ -515,14 +664,15 @@ kubectl get nodes
 #### 5.1.1. نصب Flannel
 
 ```bash
-# روی Master Node
-kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
+# روی Master Node (سرور ایران)
+# استفاده از proxychains برای دانلود manifest
+proxychains kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
 ```
 
 #### 5.1.2. بررسی Status
 
 ```bash
-# روی Master Node
+# روی Master Node (سرور ایران)
 kubectl get pods -n kube-flannel
 # باید همه pods Running باشند
 
@@ -530,22 +680,43 @@ kubectl get nodes
 # باید همه nodes Ready باشند
 ```
 
-### 5.2. نصب Calico (با Network Policy)
+### 5.2. نصب Calico (با Network Policy) ⭐ توصیه می‌شود
 
-#### 5.2.1. نصب Calico
+**⚠ مهم**: برای نصب Calico با استفاده از Registry محلی، به [راهنمای تنظیمات Proxy](Kubernetes-Proxy-Setup) مراجعه کنید.
+
+#### 5.2.1. نصب Calico (روش 1: استفاده از Registry محلی - توصیه می‌شود)
 
 ```bash
-# روی Master Node
-kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/tigera-operator.yaml
-kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/custom-resources.yaml
+# مرحله 1: روی سرور هلند - دانلود images و راه‌اندازی Registry
+# (به راهنمای Proxy مراجعه کنید)
+
+# مرحله 2: روی Master Node (سرور ایران) - کپی manifests
+scp -P 111 user@141.11.25.11:/opt/registry/manifests/calico/*.yaml ~/calico-setup/
+
+# مرحله 3: روی Master Node - نصب Calico
+cd ~/calico-setup
+kubectl create -f tigera-operator.yaml
+kubectl create -f custom-resources.yaml
 ```
 
-#### 5.2.2. بررسی Status
+#### 5.2.2. نصب Calico (روش 2: استفاده از proxychains)
 
 ```bash
-# روی Master Node
+# روی Master Node (سرور ایران)
+# استفاده از proxychains برای دانلود manifests
+proxychains kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/tigera-operator.yaml
+proxychains kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/custom-resources.yaml
+```
+
+#### 5.2.3. بررسی Status
+
+```bash
+# روی Master Node (سرور ایران)
 kubectl get pods -n calico-system
 # باید همه pods Running باشند
+
+kubectl get pods -n tigera-operator-system
+# باید operator running باشد
 
 kubectl get nodes
 # باید همه nodes Ready باشند
@@ -597,8 +768,9 @@ kubectl get svc -n ingress-nginx
 #### 7.1.1. نصب Helm روی Management Node
 
 ```bash
-# روی Management Node (k8s-management)
-curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+# روی Management Node (سرور ایران - k8s-management)
+# استفاده از proxychains برای دانلود
+proxychains curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
 
 helm version
 ```
@@ -606,10 +778,11 @@ helm version
 #### 7.1.2. اضافه کردن Helm Repositories
 
 ```bash
-# روی Management Node
-helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
-helm repo add grafana https://grafana.github.io/helm-charts
-helm repo update
+# روی Management Node (سرور ایران)
+# استفاده از proxychains برای دسترسی به repositories
+proxychains helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+proxychains helm repo add grafana https://grafana.github.io/helm-charts
+proxychains helm repo update
 ```
 
 ### 7.2. نصب Prometheus Operator
@@ -617,7 +790,9 @@ helm repo update
 #### 7.2.1. نصب Prometheus Stack
 
 ```bash
-# روی Management Node
+# روی Management Node (سرور ایران)
+# Helm از proxychains استفاده نمی‌کند، باید images از Registry محلی باشند
+# یا از --set برای استفاده از Registry محلی استفاده کنید
 helm install prometheus prometheus-community/kube-prometheus-stack \
   --namespace monitoring \
   --create-namespace \
@@ -626,7 +801,8 @@ helm install prometheus prometheus-community/kube-prometheus-stack \
   --set prometheus.service.type=NodePort \
   --set prometheus.service.nodePort=30090 \
   --set grafana.service.type=NodePort \
-  --set grafana.service.nodePort=30091
+  --set grafana.service.nodePort=30091 \
+  --set global.imageRegistry=127.0.0.1:5000
 ```
 
 #### 7.2.2. بررسی Status
@@ -655,14 +831,15 @@ kubectl port-forward -n monitoring svc/prometheus-grafana 3000:80
 #### 7.3.1. نصب Metrics Server
 
 ```bash
-# روی Master Node
-kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+# روی Master Node (سرور ایران)
+# استفاده از proxychains برای دانلود manifest
+proxychains kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
 ```
 
 #### 7.3.2. بررسی Status
 
 ```bash
-# روی Master Node
+# روی Master Node (سرور ایران)
 kubectl get pods -n kube-system | grep metrics-server
 kubectl top nodes
 ```
@@ -676,7 +853,7 @@ kubectl top nodes
 #### 8.1.1. ایجاد Namespaces برای Environments
 
 ```bash
-# روی Master Node
+# روی Master Node (سرور ایران)
 kubectl create namespace dev
 kubectl create namespace stage
 kubectl create namespace production
@@ -688,7 +865,7 @@ kubectl create namespace infrastructure
 #### 8.2.1. ایجاد ConfigMap
 
 ```bash
-# روی Master Node
+# روی Master Node (سرور ایران)
 cat <<EOF | kubectl apply -f -
 apiVersion: v1
 kind: ConfigMap

@@ -28,7 +28,9 @@
 
 - **IP**: 141.11.25.11
 - **SSH Port**: 111 (تنها پورت باز)
-- **Proxy SOCKS5**: 127.0.0.1:1080 (روی سرور هلند)
+- **Proxy SOCKS5**: 141.11.25.11:1080 (سرویس‌دهنده proxy برای سرور ایران)
+- **اینترنت**: آزاد و استیبل
+- **نقش**: واسطه بین سرور ایران و اینترنت آزاد
 - **نکته مهم**: فقط پورت SSH (111) باز است. Registry از طریق SSH port forwarding در دسترس خواهد بود.
 
 ### 1.2. نرم‌افزارهای مورد نیاز روی سرور هلند
@@ -37,23 +39,25 @@
 - Docker Registry (روی localhost)
 - curl, wget
 - git
-- proxychains (برای استفاده از SOCKS5 proxy)
+- **نکته**: سرور هلند اینترنت آزاد دارد، نیازی به proxychains نیست
 
 ### 1.3. نرم‌افزارهای مورد نیاز روی سرور ایران (Nodes)
 
 - SSH client
 - kubectl (روی Master Node)
 - containerd (روی همه Nodes)
+- **proxychains** (برای اتصال به proxy سرور هلند)
+- **نکته**: proxychains روی سرور ایران به 141.11.25.11:1080 وصل می‌شود
 
 ---
 
-## 2. تنظیمات Proxy روی سرور هلند
+## 2. تنظیمات روی سرور هلند
 
 ### 2.1. بررسی وضعیت SOCKS5 Proxy
 
 ```bash
 # روی سرور هلند (141.11.25.11)
-# بررسی وضعیت SOCKS5 proxy
+# بررسی وضعیت SOCKS5 proxy (که به سرور ایران سرویس می‌دهد)
 ps aux | grep -E "socks|1080" | grep -v grep
 netstat -tlnp | grep 1080
 
@@ -61,36 +65,17 @@ netstat -tlnp | grep 1080
 curl --socks5 127.0.0.1:1080 https://www.google.com
 ```
 
-### 2.2. تنظیمات Docker برای استفاده از SOCKS5 Proxy
+**نکته**: سرور هلند اینترنت آزاد دارد، نیازی به proxychains برای Docker نیست.
 
-**مهم**: Docker به طور مستقیم از SOCKS5 پشتیبانی نمی‌کند. باید از proxychains استفاده کنیم.
-
-```bash
-# روی سرور هلند
-# نصب proxychains (اگر نصب نیست)
-# برای Ubuntu/Debian:
-sudo apt-get update
-sudo apt-get install -y proxychains4
-
-# برای Rocky Linux/RHEL:
-sudo dnf install -y proxychains-ng
-
-# تنظیمات proxychains
-sudo cp /etc/proxychains.conf /etc/proxychains.conf.bak
-
-# اضافه کردن SOCKS5 proxy به proxychains
-cat <<EOF | sudo tee -a /etc/proxychains.conf
-# SOCKS5 Proxy
-socks5 127.0.0.1 1080
-EOF
-```
-
-### 2.3. تنظیمات Docker Registry (روی localhost)
+### 2.2. تنظیمات Docker Registry (روی localhost)
 
 ```bash
 # روی سرور هلند
 # Registry را روی localhost راه‌اندازی می‌کنیم (نه روی IP عمومی)
 sudo mkdir -p /opt/registry/data
+
+# Pull کردن registry image (اینترنت آزاد دارد، نیازی به proxy نیست)
+docker pull registry:2
 
 # راه‌اندازی Registry روی localhost:5000
 docker run -d \
@@ -230,23 +215,33 @@ sudo crictl pull 127.0.0.1:5000/alpine:latest
 
 ### 5.1. تنظیمات Proxy برای kubectl با استفاده از proxychains
 
-**مهم**: kubectl نیاز به دسترسی به اینترنت برای دانلود manifests دارد. از proxychains استفاده می‌کنیم.
+**مهم**:
+
+- سرور ایران proxychains نصب دارد و به 141.11.25.11:1080 وصل می‌شود
+- از طریق این proxy به اینترنت دسترسی دارد
+- kubectl نیاز به دسترسی به اینترنت برای دانلود manifests دارد
 
 ```bash
-# روی Master Node و Management Node
-# نصب proxychains (اگر نصب نیست)
+# روی Master Node و Management Node (سرور ایران)
+# بررسی نصب proxychains
+proxychains --version
+
+# اگر نصب نیست:
 sudo apt-get update && sudo apt-get install -y proxychains4  # Ubuntu/Debian
 # یا
 sudo dnf install -y proxychains-ng  # Rocky Linux/RHEL
 
-# تنظیمات proxychains
+# تنظیمات proxychains برای اتصال به سرور هلند
 sudo cp /etc/proxychains.conf /etc/proxychains.conf.bak
 
-# اضافه کردن SOCKS5 proxy به proxychains
+# اضافه کردن SOCKS5 proxy به proxychains (سرور هلند)
 cat <<EOF | sudo tee -a /etc/proxychains.conf
 # SOCKS5 Proxy برای دسترسی به اینترنت از طریق سرور هلند
 socks5 141.11.25.11 1080
 EOF
+
+# تست اتصال
+proxychains curl -I https://www.google.com
 
 # استفاده از proxychains با kubectl
 # برای دانلود manifests:
@@ -349,15 +344,15 @@ docker pull 141.11.25.11:5000/alpine:latest
 
 ```bash
 # روی سرور هلند
-# دانلود Calico manifests با استفاده از proxychains
+# دانلود Calico manifests (اینترنت آزاد دارد، نیازی به proxy نیست)
 mkdir -p /tmp/calico-setup
 cd /tmp/calico-setup
 
-# دانلود manifests با استفاده از proxychains
-proxychains curl -o tigera-operator.yaml \
+# دانلود manifests مستقیماً (اینترنت آزاد)
+curl -o tigera-operator.yaml \
   https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/tigera-operator.yaml
 
-proxychains curl -o custom-resources.yaml \
+curl -o custom-resources.yaml \
   https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/custom-resources.yaml
 
 # استخراج لیست images از manifests
@@ -397,9 +392,9 @@ for IMAGE in "${IMAGES[@]}"; do
   IMAGE_TAG=$(echo $IMAGE | cut -d: -f2)
   REPO_NAME=$(echo $IMAGE | awk -F'/' '{print $(NF-1)}')
   
-  # Pull image با استفاده از proxychains
+  # Pull image مستقیماً (اینترنت آزاد دارد)
   echo "  Pulling $IMAGE..."
-  proxychains docker pull $IMAGE
+  docker pull $IMAGE
   
   # Tag for local registry
   if [[ $IMAGE == quay.io/* ]]; then
@@ -431,13 +426,13 @@ chmod +x /opt/registry/download-calico-images.sh
 
 ```bash
 # روی سرور هلند
-# دانلود Calico images با استفاده از proxychains
-proxychains docker pull docker.io/calico/cni:v3.26.1
-proxychains docker pull docker.io/calico/node:v3.26.1
-proxychains docker pull docker.io/calico/kube-controllers:v3.26.1
-proxychains docker pull docker.io/calico/pod2daemon-flexvol:v3.26.1
-proxychains docker pull quay.io/tigera/operator:v1.32.0
-proxychains docker pull docker.io/calico/typha:v3.26.1
+# دانلود Calico images مستقیماً (اینترنت آزاد دارد)
+docker pull docker.io/calico/cni:v3.26.1
+docker pull docker.io/calico/node:v3.26.1
+docker pull docker.io/calico/kube-controllers:v3.26.1
+docker pull docker.io/calico/pod2daemon-flexvol:v3.26.1
+docker pull quay.io/tigera/operator:v1.32.0
+docker pull docker.io/calico/typha:v3.26.1
 
 # Tag و Push (استفاده از localhost:5000)
 docker tag docker.io/calico/cni:v3.26.1 127.0.0.1:5000/calico/cni:v3.26.1
@@ -462,11 +457,11 @@ docker push 127.0.0.1:5000/calico/typha:v3.26.1
 # روی سرور هلند
 cd /tmp/calico-setup
 
-# دانلود manifests با استفاده از proxychains
-proxychains curl -o tigera-operator.yaml \
+# دانلود manifests مستقیماً (اینترنت آزاد)
+curl -o tigera-operator.yaml \
   https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/tigera-operator.yaml
 
-proxychains curl -o custom-resources.yaml \
+curl -o custom-resources.yaml \
   https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/custom-resources.yaml
 
 # ویرایش manifests برای استفاده از registry محلی (localhost:5000)
