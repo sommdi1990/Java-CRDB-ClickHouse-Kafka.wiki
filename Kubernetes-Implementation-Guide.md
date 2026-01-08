@@ -89,19 +89,9 @@ proxychains kubectl apply -f https://...
 
 ### 0.2. تنظیمات اولیه Proxy روی سرور ایران
 
-**روش 1: استفاده از اسکریپت (توصیه می‌شود)**
+برای تنظیمات کامل proxy، به [راهنمای Proxy](Kubernetes-Proxy-Setup) مراجعه کنید.
 
-```bash
-# روی همه Nodes (سرور ایران): k8s-master, k8s-worker1, k8s-worker2, k8s-management
-# کپی کردن اسکریپت
-scp scripts/setup-proxy-iran.sh user@k8s-master:~/
-
-# اجرای اسکریپت
-chmod +x setup-proxy-iran.sh
-sudo ./setup-proxy-iran.sh
-```
-
-**روش 2: تنظیمات دستی**
+**تنظیمات دستی:**
 
 ```bash
 # روی همه Nodes (سرور ایران): k8s-master, k8s-worker1, k8s-worker2, k8s-management

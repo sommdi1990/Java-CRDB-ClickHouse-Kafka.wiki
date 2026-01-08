@@ -157,10 +157,47 @@ sudo systemctl status registry-tunnel.service
 
 ```bash
 # روی هر Node (Master و Worker)
-# کپی کردن اسکریپت setup-ssh-tunnel.sh
-# اجرای اسکریپت
-chmod +x setup-ssh-tunnel.sh
-./setup-ssh-tunnel.sh
+# تکرار مراحل بخش 3.1 برای هر Node
+
+# گام 1: نصب autossh (اگر نصب نیست)
+sudo apt-get install -y autossh  # Ubuntu/Debian
+# یا
+sudo dnf install -y autossh      # Rocky Linux/RHEL
+
+# گام 2: ایجاد SSH key (اگر ندارید)
+ssh-keygen -t rsa -b 4096 -f ~/.ssh/netherlands_key -N ""
+
+# گام 3: کپی کردن public key به سرور هلند
+ssh-copy-id -i ~/.ssh/netherlands_key.pub -p 111 user@141.11.25.11
+
+# گام 4: ایجاد systemd service برای autossh
+sudo mkdir -p /etc/systemd/system
+
+cat <<EOF | sudo tee /etc/systemd/system/registry-tunnel.service
+[Unit]
+Description=SSH Tunnel to Netherlands Registry
+After=network.target
+
+[Service]
+Type=simple
+User=$(whoami)
+ExecStart=/usr/bin/autossh -M 0 -f -N -o "ServerAliveInterval 60" -o "ServerAliveCountMax 3" -L 5000:127.0.0.1:5000 -p 111 user@141.11.25.11
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+# گام 5: فعال‌سازی و راه‌اندازی
+sudo systemctl daemon-reload
+sudo systemctl enable registry-tunnel.service
+sudo systemctl start registry-tunnel.service
+sudo systemctl status registry-tunnel.service
+
+# گام 6: بررسی وضعیت
+netstat -tlnp | grep 5000
+curl http://127.0.0.1:5000/v2/
 ```
 
 ---
@@ -361,14 +398,10 @@ grep -r "image:" tigera-operator.yaml custom-resources.yaml | grep -v "#" | awk 
 cat calico-images.txt
 ```
 
-### 7.2. اسکریپت برای دانلود و Push کردن Images
+### 7.2. دانلود و Push کردن Images
 
 ```bash
 # روی سرور هلند
-# ایجاد اسکریپت
-cat <<'EOF' > /opt/registry/download-calico-images.sh
-#!/bin/bash
-
 # تنظیمات
 REGISTRY="127.0.0.1:5000"  # localhost چون از SSH tunnel استفاده می‌کنیم
 
@@ -414,12 +447,6 @@ for IMAGE in "${IMAGES[@]}"; do
 done
 
 echo "All images downloaded and pushed successfully!"
-EOF
-
-chmod +x /opt/registry/download-calico-images.sh
-
-# اجرای اسکریپت
-/opt/registry/download-calico-images.sh
 ```
 
 ### 7.3. دانلود دستی Images (اگر اسکریپت کار نکرد)
@@ -559,44 +586,36 @@ kubectl logs -n calico-system -l k8s-app=calico-node
 
 ## 9. راه‌حل دائمی برای آینده
 
-### 8.1. اسکریپت خودکار برای دانلود Images جدید
+### 8.1. دانلود Images جدید به صورت دستی
 
 ```bash
 # روی سرور هلند
-cat <<'EOF' > /opt/registry/download-image.sh
-#!/bin/bash
+# برای دانلود و push یک image جدید:
 
-# Usage: ./download-image.sh <source-image> [target-name]
-# Example: ./download-image.sh docker.io/nginx:latest nginx:latest
+# تنظیمات
+REGISTRY="127.0.0.1:5000"
+SOURCE_IMAGE="docker.io/nginx:latest"  # مثال
+TARGET_NAME="nginx:latest"  # یا هر نام دیگری
 
-REGISTRY="141.11.25.11:5000"
-PROXY="http://127.0.0.1:8123"
-
-SOURCE_IMAGE=$1
-TARGET_NAME=${2:-$(echo $SOURCE_IMAGE | sed 's|.*/||')}
-
-if [ -z "$SOURCE_IMAGE" ]; then
-  echo "Usage: $0 <source-image> [target-name]"
-  exit 1
-fi
-
-export HTTP_PROXY=$PROXY
-export HTTPS_PROXY=$PROXY
-
+# Pull image
 echo "Pulling $SOURCE_IMAGE..."
 docker pull $SOURCE_IMAGE
 
+# Tag برای registry محلی
 TARGET_IMAGE="${REGISTRY}/${TARGET_NAME}"
 echo "Tagging as $TARGET_IMAGE..."
 docker tag $SOURCE_IMAGE $TARGET_IMAGE
 
+# Push به registry
 echo "Pushing $TARGET_IMAGE..."
 docker push $TARGET_IMAGE
 
 echo "✓ Image available at: $TARGET_IMAGE"
-EOF
 
-chmod +x /opt/registry/download-image.sh
+# مثال کامل:
+# docker pull docker.io/nginx:latest
+# docker tag docker.io/nginx:latest 127.0.0.1:5000/nginx:latest
+# docker push 127.0.0.1:5000/nginx:latest
 ```
 
 ### 8.2. راه‌اندازی Harbor (راه‌حل Enterprise)
@@ -650,35 +669,25 @@ EOF
 sudo systemctl restart containerd
 ```
 
-### 8.4. اسکریپت برای Pull و Push خودکار Images
+### 8.4. Pull و Push خودکار Images (با استفاده از Loop)
 
 ```bash
 # روی سرور هلند
-cat <<'EOF' > /opt/registry/sync-images.sh
-#!/bin/bash
+# لیست images مورد نیاز
+REGISTRY="127.0.0.1:5000"
 
-# اسکریپت برای sync کردن images از registry های مختلف به registry محلی
+# ایجاد لیست images
+IMAGE_LIST=(
+  "docker.io/nginx:latest"
+  "docker.io/redis:7-alpine"
+  "docker.io/postgres:15-alpine"
+  "docker.io/mysql:8.0"
+  "quay.io/prometheus/prometheus:latest"
+  "docker.io/grafana/grafana:latest"
+)
 
-REGISTRY="141.11.25.11:5000"
-PROXY="http://127.0.0.1:8123"
-IMAGE_LIST_FILE="/opt/registry/image-list.txt"
-
-export HTTP_PROXY=$PROXY
-export HTTPS_PROXY=$PROXY
-
-if [ ! -f "$IMAGE_LIST_FILE" ]; then
-  echo "Creating default image list..."
-  cat > $IMAGE_LIST_FILE <<EOL
-docker.io/nginx:latest
-docker.io/redis:7-alpine
-docker.io/postgres:15-alpine
-docker.io/mysql:8.0
-quay.io/prometheus/prometheus:latest
-grafana/grafana:latest
-EOL
-fi
-
-while IFS= read -r IMAGE; do
+# پردازش هر image
+for IMAGE in "${IMAGE_LIST[@]}"; do
   if [ -z "$IMAGE" ] || [[ "$IMAGE" =~ ^# ]]; then
     continue
   fi
@@ -706,22 +715,32 @@ while IFS= read -r IMAGE; do
   }
   
   echo "✓ Synced: $IMAGE -> $TARGET_IMAGE"
-done < $IMAGE_LIST_FILE
+done
 
 echo "Sync completed!"
-EOF
-
-chmod +x /opt/registry/sync-images.sh
 ```
 
 ### 8.5. Cron Job برای Sync منظم
 
 ```bash
 # روی سرور هلند
+# برای استفاده از cron job، باید دستورات را در یک فایل قرار دهید
+# یا مستقیماً در crontab قرار دهید
+
+# روش 1: استفاده از فایل script (توصیه می‌شود)
+# ابتدا دستورات بخش 8.4 را در یک فایل قرار دهید:
+# nano /opt/registry/sync-images.sh
+# سپس chmod +x /opt/registry/sync-images.sh
+
 # اضافه کردن به crontab
-crontab -l > /tmp/crontab.bak
+crontab -l > /tmp/crontab.bak 2>/dev/null || true
 echo "0 2 * * * /opt/registry/sync-images.sh >> /var/log/registry-sync.log 2>&1" >> /tmp/crontab.bak
 crontab /tmp/crontab.bak
+
+# یا روش 2: مستقیماً در crontab (بدون فایل script)
+# crontab -e
+# سپس اضافه کنید:
+# 0 2 * * * cd /opt/registry && [دستورات بخش 8.4] >> /var/log/registry-sync.log 2>&1
 ```
 
 ---
@@ -771,6 +790,192 @@ kubectl get secrets -n calico-system
 # روی سرور هلند
 docker push 141.11.25.11:5000/calico/cni:v3.26.1
 ```
+
+### 9.3.0. مشکل: Failed to pull image "registry.k8s.io/pause:3.10.1" - 403 Forbidden
+
+**علت**: containerd نمی‌تواند pause image را از registry.k8s.io pull کند. این image برای sandbox pods ضروری است.
+
+**راه‌حل**:
+
+```bash
+# گام 1: دانلود pause image روی سرور هلند و push به registry محلی
+# روی سرور هلند (141.11.25.11)
+docker pull registry.k8s.io/pause:3.10.1
+# یا از docker.io
+docker pull docker.io/registry.k8s.io/pause:3.10.1
+# یا از gcr.io
+docker pull gcr.io/google-containers/pause:3.10
+
+# Tag برای registry محلی
+docker tag registry.k8s.io/pause:3.10.1 127.0.0.1:5000/pause:3.10.1
+# یا
+docker tag docker.io/registry.k8s.io/pause:3.10.1 127.0.0.1:5000/pause:3.10.1
+# یا
+docker tag gcr.io/google-containers/pause:3.10 127.0.0.1:5000/pause:3.10
+
+# Push به registry محلی
+docker push 127.0.0.1:5000/pause:3.10.1
+
+# گام 2: تنظیمات containerd برای استفاده از registry محلی برای pause image
+# روی همه Nodes (Master و Worker)
+sudo mkdir -p /etc/containerd
+
+# Backup config فعلی
+sudo cp /etc/containerd/config.toml /etc/containerd/config.toml.bak
+
+# اگر config وجود ندارد، ایجاد کنید
+if [ ! -f /etc/containerd/config.toml ]; then
+    containerd config default | sudo tee /etc/containerd/config.toml
+fi
+
+# ویرایش config.toml برای تنظیم pause image و registry
+sudo tee -a /etc/containerd/config.toml > /dev/null <<EOF
+
+[plugins."io.containerd.grpc.v1.cri".registry]
+  config_path = "/etc/containerd/certs.d"
+
+[plugins."io.containerd.grpc.v1.cri".registry.mirrors]
+  [plugins."io.containerd.grpc.v1.cri".registry.mirrors."127.0.0.1:5000"]
+    endpoint = ["http://127.0.0.1:5000"]
+  [plugins."io.containerd.grpc.v1.cri".registry.mirrors."registry.k8s.io"]
+    endpoint = ["http://127.0.0.1:5000", "https://registry.k8s.io"]
+  [plugins."io.containerd.grpc.v1.cri".registry.mirrors."docker.io"]
+    endpoint = ["http://127.0.0.1:5000", "https://registry-1.docker.io"]
+  [plugins."io.containerd.grpc.v1.cri".registry.mirrors."gcr.io"]
+    endpoint = ["http://127.0.0.1:5000", "https://gcr.io"]
+
+[plugins."io.containerd.grpc.v1.cri".registry.configs]
+  [plugins."io.containerd.grpc.v1.cri".registry.configs."127.0.0.1:5000".tls]
+    insecure_skip_verify = true
+
+[plugins."io.containerd.grpc.v1.cri"]
+  sandbox_image = "127.0.0.1:5000/pause:3.10.1"
+EOF
+
+# یا اگر می‌خواهید فقط sandbox_image را تغییر دهید:
+sudo sed -i 's|sandbox_image = .*|sandbox_image = "127.0.0.1:5000/pause:3.10.1"|' /etc/containerd/config.toml
+
+# Restart containerd
+sudo systemctl daemon-reload
+sudo systemctl restart containerd
+sudo systemctl status containerd
+
+# گام 3: بررسی تنظیمات
+sudo containerd config dump | grep -A 5 "sandbox_image"
+sudo containerd config dump | grep -A 20 "registry"
+
+# گام 4: تست pull pause image
+sudo crictl pull 127.0.0.1:5000/pause:3.10.1
+
+# گام 5: حذف pods مشکل‌دار و اجازه دهید دوباره ایجاد شوند
+# روی Master Node
+kubectl delete pod -n tigera-operator-system --all
+kubectl delete pod -n kube-system --all
+
+# بررسی مجدد
+kubectl get pods --all-namespaces
+```
+
+**نکته مهم**: اگر pause image با tag متفاوت در registry موجود است، از همان tag استفاده کنید.
+
+### 9.3.1. مشکل: هیچ Pod در calico-system یا tigera-operator-system وجود ندارد
+
+**علت**: معمولاً tigera-operator pod اجرا نشده یا نمی‌تواند images را pull کند.
+
+**راه‌حل گام به گام**:
+
+```bash
+# گام 1: بررسی وضعیت tigera-operator
+kubectl get pods --all-namespaces | grep tigera
+kubectl get pods -n tigera-operator-system
+
+# گام 2: بررسی events برای خطاها
+kubectl get events --all-namespaces --sort-by='.lastTimestamp' | tail -50
+kubectl get events -n tigera-operator-system --sort-by='.lastTimestamp'
+
+# گام 3: بررسی deployments و replicasets
+kubectl get deployments -n tigera-operator-system
+kubectl get replicasets -n tigera-operator-system
+kubectl get daemonsets -n tigera-operator-system
+
+# گام 4: بررسی describe برای operator deployment
+kubectl describe deployment tigera-operator -n tigera-operator-system
+
+# گام 5: بررسی SSH tunnel به registry
+# روی Master Node
+netstat -tlnp | grep 5000
+curl http://127.0.0.1:5000/v2/
+
+# اگر SSH tunnel کار نمی‌کند:
+# بررسی وضعیت autossh service
+sudo systemctl status registry-tunnel.service
+
+# یا ایجاد دستی SSH tunnel
+ssh -f -N -L 5000:127.0.0.1:5000 -p 111 user@141.11.25.11
+
+# گام 6: بررسی تنظیمات containerd برای registry
+sudo containerd config dump | grep -A 30 registry
+
+# گام 7: تست pull image از registry محلی
+sudo crictl pull 127.0.0.1:5000/tigera/operator:v1.32.0
+
+# گام 8: بررسی logs containerd برای خطاهای pull
+sudo journalctl -u containerd -n 100 | grep -i "pull\|error\|registry"
+
+# گام 9: بررسی اینکه images در registry هلند موجود هستند
+# روی سرور هلند
+docker images | grep tigera
+docker images | grep calico
+curl http://127.0.0.1:5000/v2/_catalog
+
+# گام 10: اگر operator pod وجود دارد اما CrashLoopBackOff است
+kubectl get pods -n tigera-operator-system
+kubectl logs -n tigera-operator-system -l name=tigera-operator --tail=100
+kubectl describe pod -n tigera-operator-system -l name=tigera-operator
+
+# گام 11: حذف و نصب مجدد operator (اگر لازم باشد)
+kubectl delete -f tigera-operator.yaml
+# بررسی و اصلاح manifests
+kubectl create -f tigera-operator.yaml
+
+# گام 12: بررسی custom-resources
+kubectl get installation -n default
+kubectl get apiserver -n default
+kubectl describe installation default
+kubectl describe apiserver default
+```
+
+**مشکلات رایج و راه‌حل**:
+
+1. **SSH Tunnel کار نمی‌کند**:
+   ```bash
+   # بررسی و راه‌اندازی مجدد
+   sudo systemctl restart registry-tunnel.service
+   sudo systemctl status registry-tunnel.service
+   ```
+
+2. **Images در registry موجود نیستند**:
+   ```bash
+   # روی سرور هلند - دوباره push کنید
+   # تکرار مراحل بخش 7.2 برای دانلود و push images
+   ```
+
+3. **containerd نمی‌تواند به registry دسترسی پیدا کند**:
+   ```bash
+   # بررسی config.toml
+   sudo cat /etc/containerd/config.toml | grep -A 10 "127.0.0.1:5000"
+   
+   # اگر تنظیمات ناقص است، دوباره تنظیم کنید (بخش 4.1)
+   sudo systemctl restart containerd
+   ```
+
+4. **Operator pod در حالت ImagePullBackOff**:
+   ```bash
+   # بررسی image در manifest
+   kubectl get deployment tigera-operator -n tigera-operator-system -o yaml | grep image
+   
+   # اگر image به registry محلی اشاره نمی‌کند، manifest را اصلاح کنید
+   ```
 
 ### 9.4. مشکل: دسترسی به Registry از Nodes
 
