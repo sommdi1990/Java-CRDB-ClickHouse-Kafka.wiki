@@ -45,6 +45,8 @@
   Kubernetes
 - 🐳 **[راه‌اندازی Registry و Nexus](Infrastructure-Registry-Nexus-Setup)** ⭐ - راهنمای کامل راه‌اندازی Docker Registry و
   Nexus Repository Manager
+- 📦 **[لیست کامل Images و Helm Charts](Complete-Images-Manifests-Helm-Charts-List)** ⭐ - لیست کامل تمام images،
+  manifests و Helm charts مورد نیاز
 - 🌐 **[راهنمای تنظیمات Proxy و Repository موقت](Kubernetes-Proxy-Setup)** ⭐ - راهنمای کامل برای استفاده از Proxy و
   Registry محلی
 - ⚡ **[راهنمای سریع Proxy](QUICK-START-PROXY)** - راهنمای سریع برای تنظیمات Proxy و نصب Calico
@@ -160,6 +162,7 @@
 - [زیرساخت پیشنهادی و عملیاتی](Infrastructure-Setup)
 - [VPN Gateway و Routing هوشمند](Infrastructure-VPN-Routing)
 - [راه‌اندازی Registry و Nexus](Infrastructure-Registry-Nexus-Setup) ⭐
+- [لیست کامل Images و Helm Charts](Complete-Images-Manifests-Helm-Charts-List) ⭐
 
 ### 📝 مستندات بیزینسی
 

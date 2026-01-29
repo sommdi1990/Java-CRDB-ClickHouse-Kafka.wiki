@@ -531,8 +531,11 @@ EOF
 sudo systemctl restart containerd
 ```
 
-**مستندات کامل:** برای جزئیات کامل راه‌اندازی، به [مستندات Registry و Nexus](Infrastructure-Registry-Nexus-Setup) مراجعه
-کنید.
+**مستندات کامل:**
+
+- برای جزئیات کامل راه‌اندازی، به [مستندات Registry و Nexus](Infrastructure-Registry-Nexus-Setup) مراجعه کنید.
+- برای لیست کامل تمام images و charts مورد نیاز،
+  به [لیست کامل Images و Helm Charts](Complete-Images-Manifests-Helm-Charts-List) مراجعه کنید.
 
 ---
 

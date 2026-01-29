@@ -58,16 +58,33 @@
 
 پروژه دارای زیرساخت فیزیکی و مجازی حرفه‌ای با **مدیریت کامل از راه دور** است: دو سرور فیزیکی با **iDRAC/iLO** برای
 مدیریت از راه دور، **VMware ESXi 8.0** با **vSphere Client/Web Client** برای مدیریت VMها، شبکه داخلی مشترک با **VPN
-Gateway** برای دسترسی امن، تمامی VMها مبتنی بر **Rocky Linux 9** با **SSH Key-based Authentication** و **Ansible** برای
-Automation، حداقل سه محیط مجزا (dev، stage، prod) با امنیت کامل، interconnectivity بالا برای همه سامانه‌ها. یک VM برای
-ابزارهای توسعه/DevOps تیم (Git/Bitbucket، Jenkins، Nexus، ...)، یک VM ویژه مدیریت پروژه و مستندسازی (Jira، Confluence)،
+Gateway** برای دسترسی امن، تمامی VMها مبتنی بر **Rocky Linux 10** (برای Kubernetes) و **Rocky Linux 9** (برای سایر
+محیط‌ها) با **SSH Key-based Authentication** و **Ansible** برای
+Automation، حداقل سه محیط مجزا (dev، stage، prod) با امنیت کامل، interconnectivity بالا برای همه سامانه‌ها.
+
+**زیرساخت Registry و Nexus:**
+
+- یک VM اختصاصی برای **Docker Registry** و **Nexus Repository Manager** (192.168.10.160)
+- **Docker Registry** با دامنه `rr.alefba2.ir` و UI با دامنه `reg.alefba2.ir`
+- **Nexus Repository Manager** با دامنه `mn.alefba2.ir` برای k8s-manifests، helm-charts و Development repositories
+- تمام images، manifests و charts باید ابتدا در registry/nexus push شوند
+- استفاده از **CDN ابرآروان** برای مدیریت دامنه‌ها
+- **HTTPS** با **certbot** و **Nginx** برای reverse proxy
+
+یک VM برای ابزارهای توسعه/DevOps تیم (Git/Bitbucket، Jenkins، ...)، یک VM ویژه مدیریت پروژه و مستندسازی (Jira،
+Confluence)،
 یک VM برای دیتابیس‌ها و همچنین فایل سرور اشتراکی و helpdesk برای اعضا و مشتریان به کمک راهکارهایی مانند Nextcloud و Jira
 Service Management یا Zammad پیشنهاد می‌شود. یک VM اختصاصی برای **VPN Gateway (OpenVPN/WireGuard)** که تمام ترافیک
 اینترنت را مدیریت می‌کند و با استفاده از **policy-based routing**، ترافیک مربوط به مقاصد مشخص (مانند Docker Hub، GitHub
 و...) را از طریق VPNهای ثبت‌شده مسیریابی می‌کند. **مانیتورینگ کامل** با Prometheus+Grafana برای نظارت بر سرورهای
 فیزیکی (iDRAC/iLO)، ESXi، VMها و سرویس‌ها. **Backup و Disaster Recovery** منظم با VM Snapshot و Database Backup. تمام
 عملیات مدیریتی (نصب OS، ری‌استارت، Configuration، و غیره) از راه دور انجام می‌شود. سرویس‌های هویتی مانند FreeIPA نیز
-توصیه می‌شود. (توضیحات تفصیلی در فایل جداگانه "Infrastructure-Setup" آمده است.)
+توصیه می‌شود.
+
+**مستندات زیرساخت:**
+
+- (توضیحات تفصیلی در فایل جداگانه "Infrastructure-Setup" آمده است.)
+- (راه‌اندازی Registry و Nexus در فایل "Infrastructure-Registry-Nexus-Setup" آمده است.)
 
 ---
 

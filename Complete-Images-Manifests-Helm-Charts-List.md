@@ -1,0 +1,1305 @@
+# لیست کامل Images، Manifests و Helm Charts - راه‌اندازی از صفر تا صد
+
+## Rocky Linux 10 – Revision 3
+
+> **Owner:** Soroush  
+> **Scope:** لیست کامل تمام منابع مورد نیاز برای راه‌اندازی کامل سیستم
+
+---
+
+## 📋 فهرست مطالب
+
+1. [Phase 0: Registry و Nexus Infrastructure](#phase-0-registry-و-nexus-infrastructure)
+2. [Phase 1: Kubernetes Core Images](#phase-1-kubernetes-core-images)
+3. [Phase 2: CNI و Networking](#phase-2-cni-و-networking)
+4. [Phase 3: Core Add-ons](#phase-3-core-add-ons)
+5. [Phase 4: Monitoring Stack](#phase-4-monitoring-stack)
+6. [Phase 5: Databases](#phase-5-databases)
+7. [Phase 6: Messaging](#phase-6-messaging)
+8. [Phase 7: Security](#phase-7-security)
+9. [Phase 8: Infrastructure Tools](#phase-8-infrastructure-tools)
+10. [Phase 9: Application Services](#phase-9-application-services)
+11. [Phase 10: Backup و Disaster Recovery](#phase-10-backup-و-disaster-recovery)
+
+---
+
+## Phase 0: Registry و Nexus Infrastructure
+
+### 0.1. Docker Registry Images
+
+| Image                      | Version | Source     | Download Link                              | Push Command                                                |
+|----------------------------|---------|------------|--------------------------------------------|-------------------------------------------------------------|
+| `registry:2`               | `2.9.2` | Docker Hub | `docker.io/library/registry:2.9.2`         | `nerdctl push rr.alefba2.ir/library/registry:2.9.2`         |
+| `joxit/docker-registry-ui` | `2.6.0` | Docker Hub | `docker.io/joxit/docker-registry-ui:2.6.0` | `nerdctl push rr.alefba2.ir/joxit/docker-registry-ui:2.6.0` |
+
+**دستورات:**
+
+```bash
+# روی سرور registry (192.168.10.160)
+# Pull images
+nerdctl pull docker.io/library/registry:2.9.2
+nerdctl pull docker.io/joxit/docker-registry-ui:2.6.0
+
+# Tag برای registry محلی
+nerdctl tag docker.io/library/registry:2.9.2 rr.alefba2.ir/library/registry:2.9.2
+nerdctl tag docker.io/joxit/docker-registry-ui:2.6.0 rr.alefba2.ir/joxit/docker-registry-ui:2.6.0
+
+# Login به registry
+nerdctl login rr.alefba2.ir -u admin -p '<pass>'
+
+# Push به registry
+nerdctl push rr.alefba2.ir/library/registry:2.9.2
+nerdctl push rr.alefba2.ir/joxit/docker-registry-ui:2.6.0
+```
+
+### 0.2. Nexus Repository Manager
+
+| Component                | Version     | Download Link                                                       | Installation   |
+|--------------------------|-------------|---------------------------------------------------------------------|----------------|
+| Nexus Repository Manager | `3.68.0-02` | `https://download.sonatype.com/nexus/3/nexus-3.68.0-02-unix.tar.gz` | Manual install |
+
+**نکته:** Nexus به صورت binary نصب می‌شود، نه Docker image.
+
+---
+
+## Phase 1: Kubernetes Core Images
+
+### 1.1. Kubernetes Control Plane Images
+
+| Image                     | Version    | Source          | Download Link                                     | Push Command                                                     |
+|---------------------------|------------|-----------------|---------------------------------------------------|------------------------------------------------------------------|
+| `kube-apiserver`          | `v1.30.0`  | registry.k8s.io | `registry.k8s.io/kube-apiserver:v1.30.0`          | `nerdctl push rr.alefba2.ir/k8s/kube-apiserver:v1.30.0`          |
+| `kube-controller-manager` | `v1.30.0`  | registry.k8s.io | `registry.k8s.io/kube-controller-manager:v1.30.0` | `nerdctl push rr.alefba2.ir/k8s/kube-controller-manager:v1.30.0` |
+| `kube-scheduler`          | `v1.30.0`  | registry.k8s.io | `registry.k8s.io/kube-scheduler:v1.30.0`          | `nerdctl push rr.alefba2.ir/k8s/kube-scheduler:v1.30.0`          |
+| `kube-proxy`              | `v1.30.0`  | registry.k8s.io | `registry.k8s.io/kube-proxy:v1.30.0`              | `nerdctl push rr.alefba2.ir/k8s/kube-proxy:v1.30.0`              |
+| `etcd`                    | `3.5.12-0` | registry.k8s.io | `registry.k8s.io/etcd:3.5.12-0`                   | `nerdctl push rr.alefba2.ir/k8s/etcd:3.5.12-0`                   |
+| `coredns`                 | `v1.11.1`  | registry.k8s.io | `registry.k8s.io/coredns/coredns:v1.11.1`         | `nerdctl push rr.alefba2.ir/k8s/coredns:v1.11.1`                 |
+| `pause`                   | `3.10`     | registry.k8s.io | `registry.k8s.io/pause:3.10`                      | `nerdctl push rr.alefba2.ir/k8s/pause:3.10`                      |
+
+**دستورات:**
+
+```bash
+# روی سرور registry (192.168.10.160)
+# Pull همه images
+nerdctl pull registry.k8s.io/kube-apiserver:v1.30.0
+nerdctl pull registry.k8s.io/kube-controller-manager:v1.30.0
+nerdctl pull registry.k8s.io/kube-scheduler:v1.30.0
+nerdctl pull registry.k8s.io/kube-proxy:v1.30.0
+nerdctl pull registry.k8s.io/etcd:3.5.12-0
+nerdctl pull registry.k8s.io/coredns/coredns:v1.11.1
+nerdctl pull registry.k8s.io/pause:3.10
+
+# Tag برای registry محلی
+nerdctl tag registry.k8s.io/kube-apiserver:v1.30.0 rr.alefba2.ir/k8s/kube-apiserver:v1.30.0
+nerdctl tag registry.k8s.io/kube-controller-manager:v1.30.0 rr.alefba2.ir/k8s/kube-controller-manager:v1.30.0
+nerdctl tag registry.k8s.io/kube-scheduler:v1.30.0 rr.alefba2.ir/k8s/kube-scheduler:v1.30.0
+nerdctl tag registry.k8s.io/kube-proxy:v1.30.0 rr.alefba2.ir/k8s/kube-proxy:v1.30.0
+nerdctl tag registry.k8s.io/etcd:3.5.12-0 rr.alefba2.ir/k8s/etcd:3.5.12-0
+nerdctl tag registry.k8s.io/coredns/coredns:v1.11.1 rr.alefba2.ir/k8s/coredns:v1.11.1
+nerdctl tag registry.k8s.io/pause:3.10 rr.alefba2.ir/k8s/pause:3.10
+
+# Push به registry
+nerdctl login rr.alefba2.ir -u admin -p '<pass>'
+nerdctl push rr.alefba2.ir/k8s/kube-apiserver:v1.30.0
+nerdctl push rr.alefba2.ir/k8s/kube-controller-manager:v1.30.0
+nerdctl push rr.alefba2.ir/k8s/kube-scheduler:v1.30.0
+nerdctl push rr.alefba2.ir/k8s/kube-proxy:v1.30.0
+nerdctl push rr.alefba2.ir/k8s/etcd:3.5.12-0
+nerdctl push rr.alefba2.ir/k8s/coredns:v1.11.1
+nerdctl push rr.alefba2.ir/k8s/pause:3.10
+```
+
+**استفاده در kubeadm:**
+
+```bash
+# روی Master Node
+sudo kubeadm init \
+  --pod-network-cidr=192.168.0.0/16 \
+  --image-repository=rr.alefba2.ir/k8s \
+  --kubernetes-version=v1.30.0
+```
+
+---
+
+## Phase 2: CNI و Networking
+
+### 2.1. Calico CNI Images
+
+| Image                       | Version   | Source    | Download Link                                 | Push Command                                                   |
+|-----------------------------|-----------|-----------|-----------------------------------------------|----------------------------------------------------------------|
+| `calico/node`               | `v3.27.0` | docker.io | `docker.io/calico/node:v3.27.0`               | `nerdctl push rr.alefba2.ir/calico/node:v3.27.0`               |
+| `calico/cni`                | `v3.27.0` | docker.io | `docker.io/calico/cni:v3.27.0`                | `nerdctl push rr.alefba2.ir/calico/cni:v3.27.0`                |
+| `calico/kube-controllers`   | `v3.27.0` | docker.io | `docker.io/calico/kube-controllers:v3.27.0`   | `nerdctl push rr.alefba2.ir/calico/kube-controllers:v3.27.0`   |
+| `calico/pod2daemon-flexvol` | `v3.27.0` | docker.io | `docker.io/calico/pod2daemon-flexvol:v3.27.0` | `nerdctl push rr.alefba2.ir/calico/pod2daemon-flexvol:v3.27.0` |
+| `calico/csi`                | `v3.27.0` | docker.io | `docker.io/calico/csi:v3.27.0`                | `nerdctl push rr.alefba2.ir/calico/csi:v3.27.0`                |
+| `tigera/operator`           | `v1.33.0` | docker.io | `docker.io/tigera/operator:v1.33.0`           | `nerdctl push rr.alefba2.ir/tigera/operator:v1.33.0`           |
+
+**دستورات:**
+
+```bash
+# روی سرور registry (192.168.10.160)
+nerdctl pull docker.io/calico/node:v3.27.0
+nerdctl pull docker.io/calico/cni:v3.27.0
+nerdctl pull docker.io/calico/kube-controllers:v3.27.0
+nerdctl pull docker.io/calico/pod2daemon-flexvol:v3.27.0
+nerdctl pull docker.io/calico/csi:v3.27.0
+nerdctl pull docker.io/tigera/operator:v1.33.0
+
+# Tag
+nerdctl tag docker.io/calico/node:v3.27.0 rr.alefba2.ir/calico/node:v3.27.0
+nerdctl tag docker.io/calico/cni:v3.27.0 rr.alefba2.ir/calico/cni:v3.27.0
+nerdctl tag docker.io/calico/kube-controllers:v3.27.0 rr.alefba2.ir/calico/kube-controllers:v3.27.0
+nerdctl tag docker.io/calico/pod2daemon-flexvol:v3.27.0 rr.alefba2.ir/calico/pod2daemon-flexvol:v3.27.0
+nerdctl tag docker.io/calico/csi:v3.27.0 rr.alefba2.ir/calico/csi:v3.27.0
+nerdctl tag docker.io/tigera/operator:v1.33.0 rr.alefba2.ir/tigera/operator:v1.33.0
+
+# Push
+nerdctl login rr.alefba2.ir -u admin -p '<pass>'
+nerdctl push rr.alefba2.ir/calico/node:v3.27.0
+nerdctl push rr.alefba2.ir/calico/cni:v3.27.0
+nerdctl push rr.alefba2.ir/calico/kube-controllers:v3.27.0
+nerdctl push rr.alefba2.ir/calico/pod2daemon-flexvol:v3.27.0
+nerdctl push rr.alefba2.ir/calico/csi:v3.27.0
+nerdctl push rr.alefba2.ir/tigera/operator:v1.33.0
+```
+
+**Helm Chart:**
+
+| Chart             | Repository                             | Version   | Download/Push               |
+|-------------------|----------------------------------------|-----------|-----------------------------|
+| `tigera-operator` | `https://docs.tigera.io/calico/charts` | `v1.33.0` | Push to Nexus `helm-charts` |
+
+**دستورات Helm:**
+
+```bash
+# روی Management Node
+# اضافه کردن repo
+helm repo add projectcalico https://docs.tigera.io/calico/charts
+helm repo update
+
+# Package chart
+helm pull projectcalico/tigera-operator --version v1.33.0
+helm package tigera-operator-v1.33.0.tgz
+
+# Push به Nexus
+helm repo index . --url https://mn.alefba2.ir/repository/helm-charts/
+curl -u k8s-reader:Token -T ./tigera-operator-*.tgz https://mn.alefba2.ir/repository/helm-charts/
+curl -u k8s-reader:Token -T ./index.yaml https://mn.alefba2.ir/repository/helm-charts/
+
+# استفاده
+helm repo add my-nexus https://mn.alefba2.ir/repository/helm-charts/ --username k8s-reader --password <Token>
+helm install calico my-nexus/tigera-operator
+```
+
+---
+
+## Phase 3: Core Add-ons
+
+### 3.1. Metrics Server
+
+| Image            | Version  | Source          | Download Link                                          | Push Command                                           |
+|------------------|----------|-----------------|--------------------------------------------------------|--------------------------------------------------------|
+| `metrics-server` | `v0.7.0` | registry.k8s.io | `registry.k8s.io/metrics-server/metrics-server:v0.7.0` | `nerdctl push rr.alefba2.ir/k8s/metrics-server:v0.7.0` |
+
+**Manifest:**
+
+| Manifest              | Source | Download Link                                                                                | Push to Nexus           |
+|-----------------------|--------|----------------------------------------------------------------------------------------------|-------------------------|
+| `metrics-server.yaml` | GitHub | `https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.7.0/components.yaml` | Push to `k8s-manifests` |
+
+**دستورات:**
+
+```bash
+# روی سرور registry (192.168.10.160)
+nerdctl pull registry.k8s.io/metrics-server/metrics-server:v0.7.0
+nerdctl tag registry.k8s.io/metrics-server/metrics-server:v0.7.0 rr.alefba2.ir/k8s/metrics-server:v0.7.0
+nerdctl push rr.alefba2.ir/k8s/metrics-server:v0.7.0
+
+# دانلود و push manifest
+curl -L https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.7.0/components.yaml -o metrics-server.yaml
+# ویرایش image reference در manifest
+sed -i 's|registry.k8s.io/metrics-server/metrics-server:v0.7.0|rr.alefba2.ir/k8s/metrics-server:v0.7.0|g' metrics-server.yaml
+# Push به Nexus
+curl -u admin:PASS --upload-file metrics-server.yaml https://mn.alefba2.ir/repository/k8s-manifests/core/metrics-server.yaml
+```
+
+### 3.2. Ingress NGINX
+
+| Image                                | Version               | Source          | Download Link                                                            | Push Command                                                                        |
+|--------------------------------------|-----------------------|-----------------|--------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| `ingress-nginx/controller`           | `v1.10.1`             | registry.k8s.io | `registry.k8s.io/ingress-nginx/controller:v1.10.1`                       | `nerdctl push rr.alefba2.ir/ingress-nginx/controller:v1.10.1`                       |
+| `ingress-nginx/kube-webhook-certgen` | `v20240417-8b53cabe0` | registry.k8s.io | `registry.k8s.io/ingress-nginx/kube-webhook-certgen:v20240417-8b53cabe0` | `nerdctl push rr.alefba2.ir/ingress-nginx/kube-webhook-certgen:v20240417-8b53cabe0` |
+
+**Helm Chart:**
+
+| Chart           | Repository                                   | Version  | Download/Push               |
+|-----------------|----------------------------------------------|----------|-----------------------------|
+| `ingress-nginx` | `https://kubernetes.github.io/ingress-nginx` | `4.10.0` | Push to Nexus `helm-charts` |
+
+**دستورات:**
+
+```bash
+# روی سرور registry (192.168.10.160)
+nerdctl pull registry.k8s.io/ingress-nginx/controller:v1.10.1
+nerdctl pull registry.k8s.io/ingress-nginx/kube-webhook-certgen:v20240417-8b53cabe0
+
+nerdctl tag registry.k8s.io/ingress-nginx/controller:v1.10.1 rr.alefba2.ir/ingress-nginx/controller:v1.10.1
+nerdctl tag registry.k8s.io/ingress-nginx/kube-webhook-certgen:v20240417-8b53cabe0 rr.alefba2.ir/ingress-nginx/kube-webhook-certgen:v20240417-8b53cabe0
+
+nerdctl push rr.alefba2.ir/ingress-nginx/controller:v1.10.1
+nerdctl push rr.alefba2.ir/ingress-nginx/kube-webhook-certgen:v20240417-8b53cabe0
+
+# Helm Chart
+helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
+helm pull ingress-nginx/ingress-nginx --version 4.10.0
+helm package ingress-nginx-4.10.0.tgz
+helm repo index . --url https://mn.alefba2.ir/repository/helm-charts/
+curl -u k8s-reader:Token -T ./ingress-nginx-*.tgz https://mn.alefba2.ir/repository/helm-charts/
+curl -u k8s-reader:Token -T ./index.yaml https://mn.alefba2.ir/repository/helm-charts/
+```
+
+### 3.3. cert-manager
+
+| Image                                  | Version   | Source  | Download Link                                      | Push Command                                                          |
+|----------------------------------------|-----------|---------|----------------------------------------------------|-----------------------------------------------------------------------|
+| `cert-manager/cert-manager-controller` | `v1.14.4` | quay.io | `quay.io/jetstack/cert-manager-controller:v1.14.4` | `nerdctl push rr.alefba2.ir/jetstack/cert-manager-controller:v1.14.4` |
+| `cert-manager/cert-manager-webhook`    | `v1.14.4` | quay.io | `quay.io/jetstack/cert-manager-webhook:v1.14.4`    | `nerdctl push rr.alefba2.ir/jetstack/cert-manager-webhook:v1.14.4`    |
+| `cert-manager/cert-manager-cainjector` | `v1.14.4` | quay.io | `quay.io/jetstack/cert-manager-cainjector:v1.14.4` | `nerdctl push rr.alefba2.ir/jetstack/cert-manager-cainjector:v1.14.4` |
+| `cert-manager/cert-manager-ctl`        | `v1.14.4` | quay.io | `quay.io/jetstack/cert-manager-ctl:v1.14.4`        | `nerdctl push rr.alefba2.ir/jetstack/cert-manager-ctl:v1.14.4`        |
+
+**Helm Chart:**
+
+| Chart          | Repository                   | Version   | Download/Push               |
+|----------------|------------------------------|-----------|-----------------------------|
+| `cert-manager` | `https://charts.jetstack.io` | `v1.14.4` | Push to Nexus `helm-charts` |
+
+**دستورات:**
+
+```bash
+# روی سرور registry (192.168.10.160)
+nerdctl pull quay.io/jetstack/cert-manager-controller:v1.14.4
+nerdctl pull quay.io/jetstack/cert-manager-webhook:v1.14.4
+nerdctl pull quay.io/jetstack/cert-manager-cainjector:v1.14.4
+nerdctl pull quay.io/jetstack/cert-manager-ctl:v1.14.4
+
+nerdctl tag quay.io/jetstack/cert-manager-controller:v1.14.4 rr.alefba2.ir/jetstack/cert-manager-controller:v1.14.4
+nerdctl tag quay.io/jetstack/cert-manager-webhook:v1.14.4 rr.alefba2.ir/jetstack/cert-manager-webhook:v1.14.4
+nerdctl tag quay.io/jetstack/cert-manager-cainjector:v1.14.4 rr.alefba2.ir/jetstack/cert-manager-cainjector:v1.14.4
+nerdctl tag quay.io/jetstack/cert-manager-ctl:v1.14.4 rr.alefba2.ir/jetstack/cert-manager-ctl:v1.14.4
+
+nerdctl push rr.alefba2.ir/jetstack/cert-manager-controller:v1.14.4
+nerdctl push rr.alefba2.ir/jetstack/cert-manager-webhook:v1.14.4
+nerdctl push rr.alefba2.ir/jetstack/cert-manager-cainjector:v1.14.4
+nerdctl push rr.alefba2.ir/jetstack/cert-manager-ctl:v1.14.4
+
+# Helm Chart
+helm repo add jetstack https://charts.jetstack.io
+helm pull jetstack/cert-manager --version v1.14.4
+helm package cert-manager-v1.14.4.tgz
+helm repo index . --url https://mn.alefba2.ir/repository/helm-charts/
+curl -u k8s-reader:Token -T ./cert-manager-*.tgz https://mn.alefba2.ir/repository/helm-charts/
+curl -u k8s-reader:Token -T ./index.yaml https://mn.alefba2.ir/repository/helm-charts/
+```
+
+---
+
+## Phase 4: Monitoring Stack
+
+### 4.1. Prometheus Stack
+
+| Image                                            | Version   | Source          | Download Link                                                    | Push Command                                                                        |
+|--------------------------------------------------|-----------|-----------------|------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| `prometheus/prometheus`                          | `v2.51.0` | quay.io         | `quay.io/prometheus/prometheus:v2.51.0`                          | `nerdctl push rr.alefba2.ir/prometheus/prometheus:v2.51.0`                          |
+| `prometheus/alertmanager`                        | `v0.27.0` | quay.io         | `quay.io/prometheus/alertmanager:v0.27.0`                        | `nerdctl push rr.alefba2.ir/prometheus/alertmanager:v0.27.0`                        |
+| `prometheus/node-exporter`                       | `v1.7.0`  | quay.io         | `quay.io/prometheus/node-exporter:v1.7.0`                        | `nerdctl push rr.alefba2.ir/prometheus/node-exporter:v1.7.0`                        |
+| `prometheus/pushgateway`                         | `v1.7.0`  | quay.io         | `quay.io/prometheus/pushgateway:v1.7.0`                          | `nerdctl push rr.alefba2.ir/prometheus/pushgateway:v1.7.0`                          |
+| `grafana/grafana`                                | `10.4.2`  | docker.io       | `docker.io/grafana/grafana:10.4.2`                               | `nerdctl push rr.alefba2.ir/grafana/grafana:10.4.2`                                 |
+| `kube-state-metrics/kube-state-metrics`          | `v2.10.1` | registry.k8s.io | `registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.10.1`  | `nerdctl push rr.alefba2.ir/k8s/kube-state-metrics:v2.10.1`                         |
+| `prometheus-operator/prometheus-operator`        | `v0.73.2` | quay.io         | `quay.io/prometheus-operator/prometheus-operator:v0.73.2`        | `nerdctl push rr.alefba2.ir/prometheus-operator/prometheus-operator:v0.73.2`        |
+| `prometheus-operator/prometheus-config-reloader` | `v0.73.2` | quay.io         | `quay.io/prometheus-operator/prometheus-config-reloader:v0.73.2` | `nerdctl push rr.alefba2.ir/prometheus-operator/prometheus-config-reloader:v0.73.2` |
+
+**Helm Chart:**
+
+| Chart                   | Repository                                           | Version  | Download/Push               |
+|-------------------------|------------------------------------------------------|----------|-----------------------------|
+| `kube-prometheus-stack` | `https://prometheus-community.github.io/helm-charts` | `59.0.0` | Push to Nexus `helm-charts` |
+
+**دستورات:**
+
+```bash
+# روی سرور registry (192.168.10.160)
+nerdctl pull quay.io/prometheus/prometheus:v2.51.0
+nerdctl pull quay.io/prometheus/alertmanager:v0.27.0
+nerdctl pull quay.io/prometheus/node-exporter:v1.7.0
+nerdctl pull quay.io/prometheus/pushgateway:v1.7.0
+nerdctl pull docker.io/grafana/grafana:10.4.2
+nerdctl pull registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.10.1
+nerdctl pull quay.io/prometheus-operator/prometheus-operator:v0.73.2
+nerdctl pull quay.io/prometheus-operator/prometheus-config-reloader:v0.73.2
+
+# Tag و Push (مثال برای یکی)
+nerdctl tag quay.io/prometheus/prometheus:v2.51.0 rr.alefba2.ir/prometheus/prometheus:v2.51.0
+nerdctl push rr.alefba2.ir/prometheus/prometheus:v2.51.0
+# تکرار برای بقیه...
+
+# Helm Chart
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm pull prometheus-community/kube-prometheus-stack --version 59.0.0
+helm package kube-prometheus-stack-59.0.0.tgz
+helm repo index . --url https://mn.alefba2.ir/repository/helm-charts/
+curl -u k8s-reader:Token -T ./kube-prometheus-stack-*.tgz https://mn.alefba2.ir/repository/helm-charts/
+curl -u k8s-reader:Token -T ./index.yaml https://mn.alefba2.ir/repository/helm-charts/
+```
+
+### 4.2. Loki Stack
+
+| Image              | Version | Source    | Download Link                      | Push Command                                        |
+|--------------------|---------|-----------|------------------------------------|-----------------------------------------------------|
+| `grafana/loki`     | `2.9.3` | docker.io | `docker.io/grafana/loki:2.9.3`     | `nerdctl push rr.alefba2.ir/grafana/loki:2.9.3`     |
+| `grafana/promtail` | `2.9.3` | docker.io | `docker.io/grafana/promtail:2.9.3` | `nerdctl push rr.alefba2.ir/grafana/promtail:2.9.3` |
+
+**Helm Chart:**
+
+| Chart        | Repository                              | Version  | Download/Push               |
+|--------------|-----------------------------------------|----------|-----------------------------|
+| `loki-stack` | `https://grafana.github.io/helm-charts` | `2.10.2` | Push to Nexus `helm-charts` |
+
+### 4.3. Tempo (Distributed Tracing)
+
+| Image           | Version | Source    | Download Link                   | Push Command                                     |
+|-----------------|---------|-----------|---------------------------------|--------------------------------------------------|
+| `grafana/tempo` | `2.3.1` | docker.io | `docker.io/grafana/tempo:2.3.1` | `nerdctl push rr.alefba2.ir/grafana/tempo:2.3.1` |
+
+**Helm Chart:**
+
+| Chart   | Repository                              | Version | Download/Push               |
+|---------|-----------------------------------------|---------|-----------------------------|
+| `tempo` | `https://grafana.github.io/helm-charts` | `1.6.0` | Push to Nexus `helm-charts` |
+
+---
+
+## Phase 5: Databases
+
+### 5.1. CockroachDB
+
+| Image                   | Version   | Source    | Download Link                             | Push Command                                               |
+|-------------------------|-----------|-----------|-------------------------------------------|------------------------------------------------------------|
+| `cockroachdb/cockroach` | `v24.1.0` | docker.io | `docker.io/cockroachdb/cockroach:v24.1.0` | `nerdctl push rr.alefba2.ir/cockroachdb/cockroach:v24.1.0` |
+
+**Manifest:**
+
+| Manifest                       | Source | Download Link          | Push to Nexus           |
+|--------------------------------|--------|------------------------|-------------------------|
+| `cockroachdb-statefulset.yaml` | Custom | Create custom manifest | Push to `k8s-manifests` |
+
+**دستورات:**
+
+```bash
+# روی سرور registry (192.168.10.160)
+nerdctl pull docker.io/cockroachdb/cockroach:v24.1.0
+nerdctl tag docker.io/cockroachdb/cockroach:v24.1.0 rr.alefba2.ir/cockroachdb/cockroach:v24.1.0
+nerdctl push rr.alefba2.ir/cockroachdb/cockroach:v24.1.0
+
+# ایجاد و push manifest
+# (استفاده از manifest از Phase 10 در Kubernetes-Implementation-Guide)
+curl -u admin:PASS --upload-file cockroachdb-statefulset.yaml https://mn.alefba2.ir/repository/k8s-manifests/databases/cockroachdb.yaml
+```
+
+### 5.2. ClickHouse
+
+| Image                            | Version  | Source    | Download Link                                   | Push Command                                                     |
+|----------------------------------|----------|-----------|-------------------------------------------------|------------------------------------------------------------------|
+| `clickhouse/clickhouse-server`   | `24.1`   | docker.io | `docker.io/clickhouse/clickhouse-server:24.1`   | `nerdctl push rr.alefba2.ir/clickhouse/clickhouse-server:24.1`   |
+| `clickhouse/clickhouse-operator` | `0.25.0` | docker.io | `docker.io/altinity/clickhouse-operator:0.25.0` | `nerdctl push rr.alefba2.ir/altinity/clickhouse-operator:0.25.0` |
+
+**Helm Chart:**
+
+| Chart                 | Repository                                        | Version  | Download/Push               |
+|-----------------------|---------------------------------------------------|----------|-----------------------------|
+| `clickhouse-operator` | `https://github.com/Altinity/clickhouse-operator` | `0.25.0` | Push to Nexus `helm-charts` |
+
+### 5.3. Redis
+
+| Image   | Version      | Source    | Download Link                        | Push Command                                          |
+|---------|--------------|-----------|--------------------------------------|-------------------------------------------------------|
+| `redis` | `7.2-alpine` | docker.io | `docker.io/library/redis:7.2-alpine` | `nerdctl push rr.alefba2.ir/library/redis:7.2-alpine` |
+| `redis` | `7.2`        | docker.io | `docker.io/library/redis:7.2`        | `nerdctl push rr.alefba2.ir/library/redis:7.2`        |
+
+**Helm Chart:**
+
+| Chart   | Repository                           | Version  | Download/Push               |
+|---------|--------------------------------------|----------|-----------------------------|
+| `redis` | `https://charts.bitnami.com/bitnami` | `19.1.0` | Push to Nexus `helm-charts` |
+
+---
+
+## Phase 6: Messaging
+
+### 6.1. Redpanda (توصیه می‌شود)
+
+| Image                   | Version   | Source    | Download Link                             | Push Command                                               |
+|-------------------------|-----------|-----------|-------------------------------------------|------------------------------------------------------------|
+| `redpandadata/redpanda` | `v24.1.1` | docker.io | `docker.io/redpandadata/redpanda:v24.1.1` | `nerdctl push rr.alefba2.ir/redpandadata/redpanda:v24.1.1` |
+| `redpandadata/console`  | `v2.5.0`  | docker.io | `docker.io/redpandadata/console:v2.5.0`   | `nerdctl push rr.alefba2.ir/redpandadata/console:v2.5.0`   |
+
+**Helm Chart:**
+
+| Chart      | Repository                    | Version | Download/Push               |
+|------------|-------------------------------|---------|-----------------------------|
+| `redpanda` | `https://charts.redpanda.com` | `4.0.0` | Push to Nexus `helm-charts` |
+
+### 6.2. Apache Kafka (جایگزین)
+
+| Image                       | Version              | Source    | Download Link                               | Push Command                                                  |
+|-----------------------------|----------------------|-----------|---------------------------------------------|---------------------------------------------------------------|
+| `confluentinc/cp-kafka`     | `7.6.0`              | docker.io | `docker.io/confluentinc/cp-kafka:7.6.0`     | `nerdctl push rr.alefba2.ir/confluentinc/cp-kafka:7.6.0`      |
+| `confluentinc/cp-zookeeper` | `7.6.0`              | docker.io | `docker.io/confluentinc/cp-zookeeper:7.6.0` | `nerdctl push rr.alefba2.ir/confluentinc/cp-zookeeper:7.6.0`  |
+| `strimzi/kafka`             | `0.40.0-kafka-3.6.0` | quay.io   | `quay.io/strimzi/kafka:0.40.0-kafka-3.6.0`  | `nerdctl push rr.alefba2.ir/strimzi/kafka:0.40.0-kafka-3.6.0` |
+| `strimzi/operator`          | `0.40.0`             | quay.io   | `quay.io/strimzi/kafka-operator:0.40.0`     | `nerdctl push rr.alefba2.ir/strimzi/kafka-operator:0.40.0`    |
+
+**Helm Chart:**
+
+| Chart   | Repository                   | Version  | Download/Push               |
+|---------|------------------------------|----------|-----------------------------|
+| `kafka` | `https://strimzi.io/charts/` | `0.40.0` | Push to Nexus `helm-charts` |
+
+---
+
+## Phase 7: Security
+
+### 7.1. Keycloak
+
+| Image                       | Version  | Source  | Download Link                      | Push Command                                          |
+|-----------------------------|----------|---------|------------------------------------|-------------------------------------------------------|
+| `quay.io/keycloak/keycloak` | `25.0.4` | quay.io | `quay.io/keycloak/keycloak:25.0.4` | `nerdctl push rr.alefba2.ir/keycloak/keycloak:25.0.4` |
+
+**Helm Chart:**
+
+| Chart      | Repository                                  | Version  | Download/Push               |
+|------------|---------------------------------------------|----------|-----------------------------|
+| `keycloak` | `https://codecentric.github.io/helm-charts` | `25.0.4` | Push to Nexus `helm-charts` |
+
+### 7.2. Trivy Operator
+
+| Image                    | Version  | Source    | Download Link                             | Push Command                                               |
+|--------------------------|----------|-----------|-------------------------------------------|------------------------------------------------------------|
+| `aquasec/trivy-operator` | `0.21.0` | docker.io | `docker.io/aquasec/trivy-operator:0.21.0` | `nerdctl push rr.alefba2.ir/aquasec/trivy-operator:0.21.0` |
+
+**Helm Chart:**
+
+| Chart            | Repository                                   | Version  | Download/Push               |
+|------------------|----------------------------------------------|----------|-----------------------------|
+| `trivy-operator` | `https://aquasecurity.github.io/helm-charts` | `0.21.0` | Push to Nexus `helm-charts` |
+
+### 7.3. Falco
+
+| Image                         | Version  | Source    | Download Link                                 | Push Command                                                   |
+|-------------------------------|----------|-----------|-----------------------------------------------|----------------------------------------------------------------|
+| `falcosecurity/falco`         | `0.40.0` | docker.io | `docker.io/falcosecurity/falco:0.40.0`        | `nerdctl push rr.alefba2.ir/falcosecurity/falco:0.40.0`        |
+| `falcosecurity/falcosidekick` | `2.6.0`  | docker.io | `docker.io/falcosecurity/falcosidekick:2.6.0` | `nerdctl push rr.alefba2.ir/falcosecurity/falcosidekick:2.6.0` |
+
+**Helm Chart:**
+
+| Chart   | Repository                               | Version | Download/Push               |
+|---------|------------------------------------------|---------|-----------------------------|
+| `falco` | `https://falcosecurity.github.io/charts` | `4.0.0` | Push to Nexus `helm-charts` |
+
+---
+
+## Phase 8: Infrastructure Tools
+
+### 8.1. Jira Data Center
+
+| Image                     | Version  | Source    | Download Link                              | Push Command                                                |
+|---------------------------|----------|-----------|--------------------------------------------|-------------------------------------------------------------|
+| `atlassian/jira-software` | `9.12.0` | docker.io | `docker.io/atlassian/jira-software:9.12.0` | `nerdctl push rr.alefba2.ir/atlassian/jira-software:9.12.0` |
+
+**Helm Chart:**
+
+| Chart  | Repository                                            | Version | Download/Push               |
+|--------|-------------------------------------------------------|---------|-----------------------------|
+| `jira` | `https://atlassian.github.io/data-center-helm-charts` | `2.0.0` | Push to Nexus `helm-charts` |
+
+### 8.2. Confluence Data Center
+
+| Image                  | Version | Source    | Download Link                          | Push Command                                            |
+|------------------------|---------|-----------|----------------------------------------|---------------------------------------------------------|
+| `atlassian/confluence` | `8.7.2` | docker.io | `docker.io/atlassian/confluence:8.7.2` | `nerdctl push rr.alefba2.ir/atlassian/confluence:8.7.2` |
+
+**Helm Chart:**
+
+| Chart        | Repository                                            | Version | Download/Push               |
+|--------------|-------------------------------------------------------|---------|-----------------------------|
+| `confluence` | `https://atlassian.github.io/data-center-helm-charts` | `2.0.0` | Push to Nexus `helm-charts` |
+
+### 8.3. GitLab
+
+| Image                  | Version       | Source    | Download Link                            | Push Command                                              |
+|------------------------|---------------|-----------|------------------------------------------|-----------------------------------------------------------|
+| `gitlab/gitlab-ce`     | `17.0.0-ce.0` | docker.io | `docker.io/gitlab/gitlab-ce:17.0.0-ce.0` | `nerdctl push rr.alefba2.ir/gitlab/gitlab-ce:17.0.0-ce.0` |
+| `gitlab/gitlab-runner` | `v17.0.0`     | docker.io | `docker.io/gitlab/gitlab-runner:v17.0.0` | `nerdctl push rr.alefba2.ir/gitlab/gitlab-runner:v17.0.0` |
+
+**Helm Chart:**
+
+| Chart    | Repository                 | Version | Download/Push               |
+|----------|----------------------------|---------|-----------------------------|
+| `gitlab` | `https://charts.gitlab.io` | `7.7.0` | Push to Nexus `helm-charts` |
+
+### 8.4. Jenkins
+
+| Image             | Version       | Source    | Download Link                           | Push Command                                             |
+|-------------------|---------------|-----------|-----------------------------------------|----------------------------------------------------------|
+| `jenkins/jenkins` | `2.452-jdk17` | docker.io | `docker.io/jenkins/jenkins:2.452-jdk17` | `nerdctl push rr.alefba2.ir/jenkins/jenkins:2.452-jdk17` |
+
+**Helm Chart:**
+
+| Chart     | Repository                  | Version | Download/Push               |
+|-----------|-----------------------------|---------|-----------------------------|
+| `jenkins` | `https://charts.jenkins.io` | `5.3.0` | Push to Nexus `helm-charts` |
+
+### 8.5. Nextcloud
+
+| Image       | Version         | Source    | Download Link                               | Push Command                                                 |
+|-------------|-----------------|-----------|---------------------------------------------|--------------------------------------------------------------|
+| `nextcloud` | `28.0.4-apache` | docker.io | `docker.io/library/nextcloud:28.0.4-apache` | `nerdctl push rr.alefba2.ir/library/nextcloud:28.0.4-apache` |
+
+**Helm Chart:**
+
+| Chart       | Repository                          | Version | Download/Push               |
+|-------------|-------------------------------------|---------|-----------------------------|
+| `nextcloud` | `https://nextcloud.github.io/helm/` | `2.1.0` | Push to Nexus `helm-charts` |
+
+### 8.6. Mayan EDMS
+
+| Image                 | Version | Source    | Download Link                         | Push Command                                           |
+|-----------------------|---------|-----------|---------------------------------------|--------------------------------------------------------|
+| `mayanedms/mayanedms` | `5.2.0` | docker.io | `docker.io/mayanedms/mayanedms:5.2.0` | `nerdctl push rr.alefba2.ir/mayanedms/mayanedms:5.2.0` |
+
+---
+
+## Phase 9: Application Services
+
+### 9.1. Java Spring Boot Base Images
+
+| Image             | Version         | Source    | Download Link                                     | Push Command                                                       |
+|-------------------|-----------------|-----------|---------------------------------------------------|--------------------------------------------------------------------|
+| `eclipse-temurin` | `21-jdk-alpine` | docker.io | `docker.io/library/eclipse-temurin:21-jdk-alpine` | `nerdctl push rr.alefba2.ir/library/eclipse-temurin:21-jdk-alpine` |
+| `eclipse-temurin` | `21-jre-alpine` | docker.io | `docker.io/library/eclipse-temurin:21-jre-alpine` | `nerdctl push rr.alefba2.ir/library/eclipse-temurin:21-jre-alpine` |
+| `distroless/java` | `21`            | gcr.io    | `gcr.io/distroless/java21:nonroot`                | `nerdctl push rr.alefba2.ir/distroless/java21:nonroot`             |
+
+### 9.2. Node.js Base Images (برای Puppeteer Service)
+
+| Image  | Version     | Source    | Download Link                      | Push Command                                        |
+|--------|-------------|-----------|------------------------------------|-----------------------------------------------------|
+| `node` | `20-alpine` | docker.io | `docker.io/library/node:20-alpine` | `nerdctl push rr.alefba2.ir/library/node:20-alpine` |
+| `node` | `20-slim`   | docker.io | `docker.io/library/node:20-slim`   | `nerdctl push rr.alefba2.ir/library/node:20-slim`   |
+
+### 9.3. Nginx (برای Frontend)
+
+| Image   | Version       | Source    | Download Link                         | Push Command                                           |
+|---------|---------------|-----------|---------------------------------------|--------------------------------------------------------|
+| `nginx` | `1.27-alpine` | docker.io | `docker.io/library/nginx:1.27-alpine` | `nerdctl push rr.alefba2.ir/library/nginx:1.27-alpine` |
+
+---
+
+## Phase 10: CI/CD Tools
+
+### 10.1. ArgoCD
+
+| Image                            | Version      | Source    | Download Link                                   | Push Command                                                       |
+|----------------------------------|--------------|-----------|-------------------------------------------------|--------------------------------------------------------------------|
+| `argoproj/argocd`                | `v2.10.4`    | quay.io   | `quay.io/argoproj/argocd:v2.10.4`               | `nerdctl push rr.alefba2.ir/argoproj/argocd:v2.10.4`               |
+| `argoproj/argocd-repo-server`    | `v2.10.4`    | quay.io   | `quay.io/argoproj/argocd-repo-server:v2.10.4`   | `nerdctl push rr.alefba2.ir/argoproj/argocd-repo-server:v2.10.4`   |
+| `argoproj/argocd-applicationset` | `v0.9.0`     | quay.io   | `quay.io/argoproj/argocd-applicationset:v0.9.0` | `nerdctl push rr.alefba2.ir/argoproj/argocd-applicationset:v0.9.0` |
+| `argoproj/argocd-image-updater`  | `v0.12.3`    | quay.io   | `quay.io/argoproj/argocd-image-updater:v0.12.3` | `nerdctl push rr.alefba2.ir/argoproj/argocd-image-updater:v0.12.3` |
+| `redis`                          | `7.2-alpine` | docker.io | `docker.io/library/redis:7.2-alpine`            | (قبلاً push شده)                                                   |
+
+**Helm Chart:**
+
+| Chart     | Repository                             | Version | Download/Push               |
+|-----------|----------------------------------------|---------|-----------------------------|
+| `argo-cd` | `https://argoproj.github.io/argo-helm` | `7.6.0` | Push to Nexus `helm-charts` |
+
+### 10.2. Spring Boot Admin
+
+| Image                           | Version  | Source    | Download Link                                    | Push Command                                                      |
+|---------------------------------|----------|-----------|--------------------------------------------------|-------------------------------------------------------------------|
+| `codecentric/spring-boot-admin` | `2.11.0` | docker.io | `docker.io/codecentric/spring-boot-admin:2.11.0` | `nerdctl push rr.alefba2.ir/codecentric/spring-boot-admin:2.11.0` |
+
+---
+
+## Phase 11: Backup و Disaster Recovery
+
+### 11.1. Velero
+
+| Image                          | Version   | Source    | Download Link                                   | Push Command                                                     |
+|--------------------------------|-----------|-----------|-------------------------------------------------|------------------------------------------------------------------|
+| `velero/velero`                | `v1.13.0` | docker.io | `docker.io/velero/velero:v1.13.0`               | `nerdctl push rr.alefba2.ir/velero/velero:v1.13.0`               |
+| `velero/velero-plugin-for-aws` | `v1.9.0`  | docker.io | `docker.io/velero/velero-plugin-for-aws:v1.9.0` | `nerdctl push rr.alefba2.ir/velero/velero-plugin-for-aws:v1.9.0` |
+| `velero/velero-plugin-for-gcp` | `v1.9.0`  | docker.io | `docker.io/velero/velero-plugin-for-gcp:v1.9.0` | `nerdctl push rr.alefba2.ir/velero/velero-plugin-for-gcp:v1.9.0` |
+
+**Helm Chart:**
+
+| Chart    | Repository                                   | Version | Download/Push               |
+|----------|----------------------------------------------|---------|-----------------------------|
+| `velero` | `https://vmware-tanzu.github.io/helm-charts` | `6.0.0` | Push to Nexus `helm-charts` |
+
+### 11.2. PostgreSQL (برای Mayan EDMS و برخی سرویس‌ها)
+
+| Image      | Version     | Source    | Download Link                          | Push Command                                            |
+|------------|-------------|-----------|----------------------------------------|---------------------------------------------------------|
+| `postgres` | `16-alpine` | docker.io | `docker.io/library/postgres:16-alpine` | `nerdctl push rr.alefba2.ir/library/postgres:16-alpine` |
+| `postgres` | `15-alpine` | docker.io | `docker.io/library/postgres:15-alpine` | `nerdctl push rr.alefba2.ir/library/postgres:15-alpine` |
+
+---
+
+## ترتیب استفاده (Installation Order)
+
+### مرحله 0: آماده‌سازی Registry و Nexus
+
+1. **نصب و راه‌اندازی Registry** (روی سرور `registry` - 192.168.10.160)
+2. **نصب و راه‌اندازی Nexus** (روی سرور `registry` - 192.168.10.160)
+3. **Push تمام images و charts به Registry و Nexus**
+
+### مرحله 1: Kubernetes Core
+
+1. Pull و Push **Kubernetes Core Images** (Phase 1)
+2. Initialize **Kubernetes Cluster** با استفاده از registry محلی
+3. Join **Worker Nodes**
+
+### مرحله 2: Networking
+
+1. Pull و Push **Calico Images** (Phase 2)
+2. نصب **Calico CNI** با استفاده از Helm chart از Nexus
+
+### مرحله 3: Core Add-ons
+
+1. Pull و Push **Metrics Server** (Phase 3.1)
+2. Pull و Push **Ingress NGINX** (Phase 3.2)
+3. Pull و Push **cert-manager** (Phase 3.3)
+4. نصب با استفاده از Helm charts از Nexus
+
+### مرحله 4: Monitoring
+
+1. Pull و Push **Prometheus Stack Images** (Phase 4.1)
+2. Pull و Push **Loki Stack Images** (Phase 4.2)
+3. Pull و Push **Tempo Images** (Phase 4.3)
+4. نصب با استفاده از Helm charts از Nexus
+
+### مرحله 5: Databases
+
+1. Pull و Push **CockroachDB** (Phase 5.1)
+2. Pull و Push **ClickHouse** (Phase 5.2)
+3. Pull و Push **Redis** (Phase 5.3)
+4. Deploy با استفاده از manifests/charts از Nexus
+
+### مرحله 6: Messaging
+
+1. Pull و Push **Redpanda** (Phase 6.1) - توصیه می‌شود
+2. یا Pull و Push **Kafka** (Phase 6.2)
+3. Deploy با استفاده از Helm charts از Nexus
+
+### مرحله 7: Security
+
+1. Pull و Push **Keycloak** (Phase 7.1)
+2. Pull و Push **Trivy Operator** (Phase 7.2)
+3. Pull و Push **Falco** (Phase 7.3)
+4. Deploy با استفاده از Helm charts از Nexus
+
+### مرحله 8: Infrastructure Tools
+
+1. Pull و Push **Jira** (Phase 8.1)
+2. Pull و Push **Confluence** (Phase 8.2)
+3. Pull و Push **GitLab** (Phase 8.3)
+4. Pull و Push **Jenkins** (Phase 8.4)
+5. Pull و Push **Nextcloud** (Phase 8.5)
+6. Pull و Push **Mayan EDMS** (Phase 8.6)
+7. Deploy با استفاده از Helm charts از Nexus
+
+### مرحله 9: Application Services
+
+1. Pull و Push **Base Images** (Java, Node.js, Nginx) (Phase 9)
+2. Build و Push **Application Images** (Backend Services, Frontend)
+3. Deploy با استفاده از manifests/charts
+
+### مرحله 10: CI/CD
+
+1. Pull و Push **ArgoCD Images** (Phase 10.1)
+2. Pull و Push **Spring Boot Admin** (Phase 10.2)
+3. Deploy با استفاده از Helm charts از Nexus
+
+### مرحله 11: Backup
+
+1. Pull و Push **Velero** (Phase 11)
+2. نصب و پیکربندی **Velero** برای backup
+
+---
+
+## اسکریپت خودکار برای Pull و Push
+
+### اسکریپت کامل Pull و Push
+
+```bash
+#!/bin/bash
+# روی سرور registry (192.168.10.160)
+# اسکریپت برای pull و push تمام images
+
+REGISTRY="rr.alefba2.ir"
+REGISTRY_USER="admin"
+REGISTRY_PASS="<pass>"
+
+# Login
+nerdctl login $REGISTRY -u $REGISTRY_USER -p "$REGISTRY_PASS"
+
+# Function برای pull, tag و push
+pull_tag_push() {
+    local source_image=$1
+    local target_image=$2
+    
+    echo "Pulling $source_image..."
+    nerdctl pull $source_image
+    
+    echo "Tagging as $target_image..."
+    nerdctl tag $source_image $target_image
+    
+    echo "Pushing $target_image..."
+    nerdctl push $target_image
+    
+    echo "✓ Done: $target_image"
+}
+
+# Phase 0: Registry
+pull_tag_push "docker.io/library/registry:2.9.2" "$REGISTRY/library/registry:2.9.2"
+pull_tag_push "docker.io/joxit/docker-registry-ui:2.6.0" "$REGISTRY/joxit/docker-registry-ui:2.6.0"
+
+# Phase 1: Kubernetes Core
+pull_tag_push "registry.k8s.io/kube-apiserver:v1.30.0" "$REGISTRY/k8s/kube-apiserver:v1.30.0"
+pull_tag_push "registry.k8s.io/kube-controller-manager:v1.30.0" "$REGISTRY/k8s/kube-controller-manager:v1.30.0"
+pull_tag_push "registry.k8s.io/kube-scheduler:v1.30.0" "$REGISTRY/k8s/kube-scheduler:v1.30.0"
+pull_tag_push "registry.k8s.io/kube-proxy:v1.30.0" "$REGISTRY/k8s/kube-proxy:v1.30.0"
+pull_tag_push "registry.k8s.io/etcd:3.5.12-0" "$REGISTRY/k8s/etcd:3.5.12-0"
+pull_tag_push "registry.k8s.io/coredns/coredns:v1.11.1" "$REGISTRY/k8s/coredns:v1.11.1"
+pull_tag_push "registry.k8s.io/pause:3.10" "$REGISTRY/k8s/pause:3.10"
+
+# Phase 2: Calico
+pull_tag_push "docker.io/calico/node:v3.27.0" "$REGISTRY/calico/node:v3.27.0"
+pull_tag_push "docker.io/calico/cni:v3.27.0" "$REGISTRY/calico/cni:v3.27.0"
+pull_tag_push "docker.io/calico/kube-controllers:v3.27.0" "$REGISTRY/calico/kube-controllers:v3.27.0"
+pull_tag_push "docker.io/calico/pod2daemon-flexvol:v3.27.0" "$REGISTRY/calico/pod2daemon-flexvol:v3.27.0"
+pull_tag_push "docker.io/calico/csi:v3.27.0" "$REGISTRY/calico/csi:v3.27.0"
+pull_tag_push "docker.io/tigera/operator:v1.33.0" "$REGISTRY/tigera/operator:v1.33.0"
+
+# Phase 3: Core Add-ons
+pull_tag_push "registry.k8s.io/metrics-server/metrics-server:v0.7.0" "$REGISTRY/k8s/metrics-server:v0.7.0"
+pull_tag_push "registry.k8s.io/ingress-nginx/controller:v1.10.1" "$REGISTRY/ingress-nginx/controller:v1.10.1"
+pull_tag_push "registry.k8s.io/ingress-nginx/kube-webhook-certgen:v20240417-8b53cabe0" "$REGISTRY/ingress-nginx/kube-webhook-certgen:v20240417-8b53cabe0"
+pull_tag_push "quay.io/jetstack/cert-manager-controller:v1.14.4" "$REGISTRY/jetstack/cert-manager-controller:v1.14.4"
+pull_tag_push "quay.io/jetstack/cert-manager-webhook:v1.14.4" "$REGISTRY/jetstack/cert-manager-webhook:v1.14.4"
+pull_tag_push "quay.io/jetstack/cert-manager-cainjector:v1.14.4" "$REGISTRY/jetstack/cert-manager-cainjector:v1.14.4"
+pull_tag_push "quay.io/jetstack/cert-manager-ctl:v1.14.4" "$REGISTRY/jetstack/cert-manager-ctl:v1.14.4"
+
+# Phase 4: Monitoring
+pull_tag_push "quay.io/prometheus/prometheus:v2.51.0" "$REGISTRY/prometheus/prometheus:v2.51.0"
+pull_tag_push "quay.io/prometheus/alertmanager:v0.27.0" "$REGISTRY/prometheus/alertmanager:v0.27.0"
+pull_tag_push "quay.io/prometheus/node-exporter:v1.7.0" "$REGISTRY/prometheus/node-exporter:v1.7.0"
+pull_tag_push "quay.io/prometheus/pushgateway:v1.7.0" "$REGISTRY/prometheus/pushgateway:v1.7.0"
+pull_tag_push "docker.io/grafana/grafana:10.4.2" "$REGISTRY/grafana/grafana:10.4.2"
+pull_tag_push "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.10.1" "$REGISTRY/k8s/kube-state-metrics:v2.10.1"
+pull_tag_push "quay.io/prometheus-operator/prometheus-operator:v0.73.2" "$REGISTRY/prometheus-operator/prometheus-operator:v0.73.2"
+pull_tag_push "quay.io/prometheus-operator/prometheus-config-reloader:v0.73.2" "$REGISTRY/prometheus-operator/prometheus-config-reloader:v0.73.2"
+pull_tag_push "docker.io/grafana/loki:2.9.3" "$REGISTRY/grafana/loki:2.9.3"
+pull_tag_push "docker.io/grafana/promtail:2.9.3" "$REGISTRY/grafana/promtail:2.9.3"
+pull_tag_push "docker.io/grafana/tempo:2.3.1" "$REGISTRY/grafana/tempo:2.3.1"
+
+# Phase 5: Databases
+pull_tag_push "docker.io/cockroachdb/cockroach:v24.1.0" "$REGISTRY/cockroachdb/cockroach:v24.1.0"
+pull_tag_push "docker.io/clickhouse/clickhouse-server:24.1" "$REGISTRY/clickhouse/clickhouse-server:24.1"
+pull_tag_push "docker.io/altinity/clickhouse-operator:0.25.0" "$REGISTRY/altinity/clickhouse-operator:0.25.0"
+pull_tag_push "docker.io/library/redis:7.2-alpine" "$REGISTRY/library/redis:7.2-alpine"
+pull_tag_push "docker.io/library/postgres:16-alpine" "$REGISTRY/library/postgres:16-alpine"
+
+# Phase 6: Messaging
+pull_tag_push "docker.io/redpandadata/redpanda:v24.1.1" "$REGISTRY/redpandadata/redpanda:v24.1.1"
+pull_tag_push "docker.io/redpandadata/console:v2.5.0" "$REGISTRY/redpandadata/console:v2.5.0"
+
+# Phase 7: Security
+pull_tag_push "quay.io/keycloak/keycloak:25.0.4" "$REGISTRY/keycloak/keycloak:25.0.4"
+pull_tag_push "docker.io/aquasec/trivy-operator:0.21.0" "$REGISTRY/aquasec/trivy-operator:0.21.0"
+pull_tag_push "docker.io/falcosecurity/falco:0.40.0" "$REGISTRY/falcosecurity/falco:0.40.0"
+pull_tag_push "docker.io/falcosecurity/falcosidekick:2.6.0" "$REGISTRY/falcosecurity/falcosidekick:2.6.0"
+
+# Phase 8: Infrastructure Tools
+pull_tag_push "docker.io/atlassian/jira-software:9.12.0" "$REGISTRY/atlassian/jira-software:9.12.0"
+pull_tag_push "docker.io/atlassian/confluence:8.7.2" "$REGISTRY/atlassian/confluence:8.7.2"
+pull_tag_push "docker.io/gitlab/gitlab-ce:17.0.0-ce.0" "$REGISTRY/gitlab/gitlab-ce:17.0.0-ce.0"
+pull_tag_push "docker.io/gitlab/gitlab-runner:v17.0.0" "$REGISTRY/gitlab/gitlab-runner:v17.0.0"
+pull_tag_push "docker.io/jenkins/jenkins:2.452-jdk17" "$REGISTRY/jenkins/jenkins:2.452-jdk17"
+pull_tag_push "docker.io/library/nextcloud:28.0.4-apache" "$REGISTRY/library/nextcloud:28.0.4-apache"
+pull_tag_push "docker.io/mayanedms/mayanedms:5.2.0" "$REGISTRY/mayanedms/mayanedms:5.2.0"
+
+# Phase 9: Base Images
+pull_tag_push "docker.io/library/eclipse-temurin:21-jdk-alpine" "$REGISTRY/library/eclipse-temurin:21-jdk-alpine"
+pull_tag_push "docker.io/library/eclipse-temurin:21-jre-alpine" "$REGISTRY/library/eclipse-temurin:21-jre-alpine"
+pull_tag_push "docker.io/library/node:20-alpine" "$REGISTRY/library/node:20-alpine"
+pull_tag_push "docker.io/library/nginx:1.27-alpine" "$REGISTRY/library/nginx:1.27-alpine"
+
+# Phase 10: CI/CD
+pull_tag_push "quay.io/argoproj/argocd:v2.10.4" "$REGISTRY/argoproj/argocd:v2.10.4"
+pull_tag_push "quay.io/argoproj/argocd-repo-server:v2.10.4" "$REGISTRY/argoproj/argocd-repo-server:v2.10.4"
+pull_tag_push "quay.io/argoproj/argocd-applicationset:v0.9.0" "$REGISTRY/argoproj/argocd-applicationset:v0.9.0"
+pull_tag_push "quay.io/argoproj/argocd-image-updater:v0.12.3" "$REGISTRY/argoproj/argocd-image-updater:v0.12.3"
+pull_tag_push "docker.io/codecentric/spring-boot-admin:2.11.0" "$REGISTRY/codecentric/spring-boot-admin:2.11.0"
+
+# Phase 11: Backup
+pull_tag_push "docker.io/velero/velero:v1.13.0" "$REGISTRY/velero/velero:v1.13.0"
+pull_tag_push "docker.io/velero/velero-plugin-for-aws:v1.9.0" "$REGISTRY/velero/velero-plugin-for-aws:v1.9.0"
+
+echo "✓ All images pushed successfully!"
+```
+
+---
+
+## اسکریپت خودکار برای Helm Charts
+
+```bash
+#!/bin/bash
+# روی Management Node
+# اسکریپت برای pull و push Helm charts
+
+NEXUS_URL="https://mn.alefba2.ir/repository/helm-charts"
+NEXUS_USER="k8s-reader"
+NEXUS_PASS="<Token>"
+
+# Function برای pull, package و push chart
+pull_package_push() {
+    local repo_name=$1
+    local repo_url=$2
+    local chart_name=$3
+    local chart_version=$4
+    
+    echo "Adding repo $repo_name..."
+    helm repo add $repo_name $repo_url
+    helm repo update
+    
+    echo "Pulling $chart_name:$chart_version..."
+    helm pull $repo_name/$chart_name --version $chart_version
+    
+    echo "Packaging chart..."
+    helm package $chart_name-$chart_version.tgz
+    
+    echo "Updating index..."
+    helm repo index . --url $NEXUS_URL
+    
+    echo "Pushing chart..."
+    curl -u $NEXUS_USER:$NEXUS_PASS -T ./$chart_name-$chart_version.tgz $NEXUS_URL/
+    curl -u $NEXUS_USER:$NEXUS_PASS -T ./index.yaml $NEXUS_URL/
+    
+    echo "✓ Done: $chart_name:$chart_version"
+}
+
+# Phase 2: Calico
+pull_package_push "projectcalico" "https://docs.tigera.io/calico/charts" "tigera-operator" "v1.33.0"
+
+# Phase 3: Core Add-ons
+pull_package_push "ingress-nginx" "https://kubernetes.github.io/ingress-nginx" "ingress-nginx" "4.10.0"
+pull_package_push "jetstack" "https://charts.jetstack.io" "cert-manager" "v1.14.4"
+
+# Phase 4: Monitoring
+pull_package_push "prometheus-community" "https://prometheus-community.github.io/helm-charts" "kube-prometheus-stack" "59.0.0"
+pull_package_push "grafana" "https://grafana.github.io/helm-charts" "loki-stack" "2.10.2"
+pull_package_push "grafana" "https://grafana.github.io/helm-charts" "tempo" "1.6.0"
+
+# Phase 5: Databases
+pull_package_push "bitnami" "https://charts.bitnami.com/bitnami" "redis" "19.1.0"
+
+# Phase 6: Messaging
+pull_package_push "redpanda" "https://charts.redpanda.com" "redpanda" "4.0.0"
+
+# Phase 7: Security
+pull_package_push "codecentric" "https://codecentric.github.io/helm-charts" "keycloak" "25.0.4"
+pull_package_push "aquasecurity" "https://aquasecurity.github.io/helm-charts" "trivy-operator" "0.21.0"
+pull_package_push "falcosecurity" "https://falcosecurity.github.io/charts" "falco" "4.0.0"
+
+# Phase 8: Infrastructure Tools
+pull_package_push "atlassian-data-center" "https://atlassian.github.io/data-center-helm-charts" "jira" "2.0.0"
+pull_package_push "atlassian-data-center" "https://atlassian.github.io/data-center-helm-charts" "confluence" "2.0.0"
+pull_package_push "gitlab" "https://charts.gitlab.io" "gitlab" "7.7.0"
+pull_package_push "jenkins" "https://charts.jenkins.io" "jenkins" "5.3.0"
+pull_package_push "nextcloud" "https://nextcloud.github.io/helm/" "nextcloud" "2.1.0"
+
+# Phase 10: CI/CD
+pull_package_push "argo" "https://argoproj.github.io/argo-helm" "argo-cd" "7.6.0"
+
+# Phase 11: Backup
+pull_package_push "vmware-tanzu" "https://vmware-tanzu.github.io/helm-charts" "velero" "6.0.0"
+
+echo "✓ All Helm charts pushed successfully!"
+```
+
+---
+
+## خلاصه کامل Images (Quick Reference)
+
+### تعداد کل Images تقریبی: ~80-100 image
+
+| Category             | تعداد Images | مثال‌ها                                             |
+|----------------------|--------------|-----------------------------------------------------|
+| Kubernetes Core      | 7            | kube-apiserver, etcd, coredns                       |
+| CNI (Calico)         | 6            | calico/node, calico/cni                             |
+| Core Add-ons         | 8            | metrics-server, ingress-nginx, cert-manager         |
+| Monitoring           | 10           | prometheus, grafana, loki, tempo                    |
+| Databases            | 5            | cockroachdb, clickhouse, redis, postgres            |
+| Messaging            | 2-4          | redpanda, kafka (optional)                          |
+| Security             | 4            | keycloak, trivy, falco                              |
+| Infrastructure Tools | 7            | jira, confluence, gitlab, jenkins, nextcloud, mayan |
+| CI/CD                | 5            | argocd, spring-boot-admin                           |
+| Base Images          | 4            | eclipse-temurin, node, nginx                        |
+| Backup               | 3            | velero                                              |
+| Registry             | 2            | registry, registry-ui                               |
+
+---
+
+## خلاصه کامل Helm Charts (Quick Reference)
+
+### تعداد کل Charts تقریبی: ~20-25 chart
+
+| Category             | تعداد Charts | مثال‌ها                                               |
+|----------------------|--------------|-------------------------------------------------------|
+| CNI                  | 1            | tigera-operator (Calico)                              |
+| Core Add-ons         | 2            | ingress-nginx, cert-manager                           |
+| Monitoring           | 3            | kube-prometheus-stack, loki-stack, tempo              |
+| Databases            | 1            | redis (CockroachDB و ClickHouse معمولاً با manifests) |
+| Messaging            | 1            | redpanda                                              |
+| Security             | 3            | keycloak, trivy-operator, falco                       |
+| Infrastructure Tools | 5            | jira, confluence, gitlab, jenkins, nextcloud          |
+| CI/CD                | 1            | argo-cd                                               |
+| Backup               | 1            | velero                                                |
+
+---
+
+## نکات مهم
+
+1. **همه images باید ابتدا pull و push شوند قبل از استفاده**
+2. **همه manifests باید در Nexus push شوند**
+3. **همه Helm charts باید در Nexus push شوند**
+4. **استفاده از ورژن‌های stable و LTS**
+5. **بررسی compatibility بین ورژن‌ها**
+6. **Backup منظم registry و nexus**
+7. **تخمین حجم کل:** تقریباً 50-100 GB برای تمام images
+8. **زمان دانلود:** بسته به سرعت اینترنت، 4-8 ساعت برای تمام images
+9. **فضای مورد نیاز برای Registry:** حداقل 200 GB (با در نظر گیری رشد آینده)
+10. **فضای مورد نیاز برای Nexus:** حداقل 100 GB (برای charts و manifests)
+
+---
+
+## جدول کامل Images (Complete Images Table)
+
+### Phase 0: Registry Infrastructure
+
+| # | Image Name                 | Version | Source Registry | Target Registry                                | Size (approx) |
+|---|----------------------------|---------|-----------------|------------------------------------------------|---------------|
+| 1 | `registry:2`               | `2.9.2` | docker.io       | `rr.alefba2.ir/library/registry:2.9.2`         | ~25 MB        |
+| 2 | `joxit/docker-registry-ui` | `2.6.0` | docker.io       | `rr.alefba2.ir/joxit/docker-registry-ui:2.6.0` | ~15 MB        |
+
+### Phase 1: Kubernetes Core
+
+| # | Image Name                | Version    | Source Registry | Target Registry                                     | Size (approx) |
+|---|---------------------------|------------|-----------------|-----------------------------------------------------|---------------|
+| 3 | `kube-apiserver`          | `v1.30.0`  | registry.k8s.io | `rr.alefba2.ir/k8s/kube-apiserver:v1.30.0`          | ~150 MB       |
+| 4 | `kube-controller-manager` | `v1.30.0`  | registry.k8s.io | `rr.alefba2.ir/k8s/kube-controller-manager:v1.30.0` | ~130 MB       |
+| 5 | `kube-scheduler`          | `v1.30.0`  | registry.k8s.io | `rr.alefba2.ir/k8s/kube-scheduler:v1.30.0`          | ~120 MB       |
+| 6 | `kube-proxy`              | `v1.30.0`  | registry.k8s.io | `rr.alefba2.ir/k8s/kube-proxy:v1.30.0`              | ~120 MB       |
+| 7 | `etcd`                    | `3.5.12-0` | registry.k8s.io | `rr.alefba2.ir/k8s/etcd:3.5.12-0`                   | ~200 MB       |
+| 8 | `coredns`                 | `v1.11.1`  | registry.k8s.io | `rr.alefba2.ir/k8s/coredns:v1.11.1`                 | ~50 MB        |
+| 9 | `pause`                   | `3.10`     | registry.k8s.io | `rr.alefba2.ir/k8s/pause:3.10`                      | ~1 MB         |
+
+### Phase 2: CNI (Calico)
+
+| #  | Image Name                  | Version   | Source Registry | Target Registry                                   | Size (approx) |
+|----|-----------------------------|-----------|-----------------|---------------------------------------------------|---------------|
+| 10 | `calico/node`               | `v3.27.0` | docker.io       | `rr.alefba2.ir/calico/node:v3.27.0`               | ~200 MB       |
+| 11 | `calico/cni`                | `v3.27.0` | docker.io       | `rr.alefba2.ir/calico/cni:v3.27.0`                | ~150 MB       |
+| 12 | `calico/kube-controllers`   | `v3.27.0` | docker.io       | `rr.alefba2.ir/calico/kube-controllers:v3.27.0`   | ~100 MB       |
+| 13 | `calico/pod2daemon-flexvol` | `v3.27.0` | docker.io       | `rr.alefba2.ir/calico/pod2daemon-flexvol:v3.27.0` | ~20 MB        |
+| 14 | `calico/csi`                | `v3.27.0` | docker.io       | `rr.alefba2.ir/calico/csi:v3.27.0`                | ~50 MB        |
+| 15 | `tigera/operator`           | `v1.33.0` | docker.io       | `rr.alefba2.ir/tigera/operator:v1.33.0`           | ~100 MB       |
+
+### Phase 3: Core Add-ons
+
+| #  | Image Name                           | Version               | Source Registry | Target Registry                                                        | Size (approx) |
+|----|--------------------------------------|-----------------------|-----------------|------------------------------------------------------------------------|---------------|
+| 16 | `metrics-server`                     | `v0.7.0`              | registry.k8s.io | `rr.alefba2.ir/k8s/metrics-server:v0.7.0`                              | ~60 MB        |
+| 17 | `ingress-nginx/controller`           | `v1.10.1`             | registry.k8s.io | `rr.alefba2.ir/ingress-nginx/controller:v1.10.1`                       | ~200 MB       |
+| 18 | `ingress-nginx/kube-webhook-certgen` | `v20240417-8b53cabe0` | registry.k8s.io | `rr.alefba2.ir/ingress-nginx/kube-webhook-certgen:v20240417-8b53cabe0` | ~50 MB        |
+| 19 | `cert-manager-controller`            | `v1.14.4`             | quay.io         | `rr.alefba2.ir/jetstack/cert-manager-controller:v1.14.4`               | ~150 MB       |
+| 20 | `cert-manager-webhook`               | `v1.14.4`             | quay.io         | `rr.alefba2.ir/jetstack/cert-manager-webhook:v1.14.4`                  | ~100 MB       |
+| 21 | `cert-manager-cainjector`            | `v1.14.4`             | quay.io         | `rr.alefba2.ir/jetstack/cert-manager-cainjector:v1.14.4`               | ~100 MB       |
+| 22 | `cert-manager-ctl`                   | `v1.14.4`             | quay.io         | `rr.alefba2.ir/jetstack/cert-manager-ctl:v1.14.4`                      | ~50 MB        |
+
+### Phase 4: Monitoring Stack
+
+| #  | Image Name                   | Version   | Source Registry | Target Registry                                                        | Size (approx) |
+|----|------------------------------|-----------|-----------------|------------------------------------------------------------------------|---------------|
+| 23 | `prometheus`                 | `v2.51.0` | quay.io         | `rr.alefba2.ir/prometheus/prometheus:v2.51.0`                          | ~250 MB       |
+| 24 | `alertmanager`               | `v0.27.0` | quay.io         | `rr.alefba2.ir/prometheus/alertmanager:v0.27.0`                        | ~80 MB        |
+| 25 | `node-exporter`              | `v1.7.0`  | quay.io         | `rr.alefba2.ir/prometheus/node-exporter:v1.7.0`                        | ~30 MB        |
+| 26 | `pushgateway`                | `v1.7.0`  | quay.io         | `rr.alefba2.ir/prometheus/pushgateway:v1.7.0`                          | ~30 MB        |
+| 27 | `grafana`                    | `10.4.2`  | docker.io       | `rr.alefba2.ir/grafana/grafana:10.4.2`                                 | ~200 MB       |
+| 28 | `kube-state-metrics`         | `v2.10.1` | registry.k8s.io | `rr.alefba2.ir/k8s/kube-state-metrics:v2.10.1`                         | ~50 MB        |
+| 29 | `prometheus-operator`        | `v0.73.2` | quay.io         | `rr.alefba2.ir/prometheus-operator/prometheus-operator:v0.73.2`        | ~100 MB       |
+| 30 | `prometheus-config-reloader` | `v0.73.2` | quay.io         | `rr.alefba2.ir/prometheus-operator/prometheus-config-reloader:v0.73.2` | ~30 MB        |
+| 31 | `loki`                       | `2.9.3`   | docker.io       | `rr.alefba2.ir/grafana/loki:2.9.3`                                     | ~150 MB       |
+| 32 | `promtail`                   | `2.9.3`   | docker.io       | `rr.alefba2.ir/grafana/promtail:2.9.3`                                 | ~80 MB        |
+| 33 | `tempo`                      | `2.3.1`   | docker.io       | `rr.alefba2.ir/grafana/tempo:2.3.1`                                    | ~100 MB       |
+
+### Phase 5: Databases
+
+| #  | Image Name                     | Version      | Source Registry | Target Registry                                     | Size (approx) |
+|----|--------------------------------|--------------|-----------------|-----------------------------------------------------|---------------|
+| 34 | `cockroachdb/cockroach`        | `v24.1.0`    | docker.io       | `rr.alefba2.ir/cockroachdb/cockroach:v24.1.0`       | ~250 MB       |
+| 35 | `clickhouse/clickhouse-server` | `24.1`       | docker.io       | `rr.alefba2.ir/clickhouse/clickhouse-server:24.1`   | ~600 MB       |
+| 36 | `clickhouse-operator`          | `0.25.0`     | docker.io       | `rr.alefba2.ir/altinity/clickhouse-operator:0.25.0` | ~100 MB       |
+| 37 | `redis`                        | `7.2-alpine` | docker.io       | `rr.alefba2.ir/library/redis:7.2-alpine`            | ~30 MB        |
+| 38 | `postgres`                     | `16-alpine`  | docker.io       | `rr.alefba2.ir/library/postgres:16-alpine`          | ~250 MB       |
+
+### Phase 6: Messaging
+
+| #  | Image Name              | Version   | Source Registry | Target Registry                               | Size (approx) |
+|----|-------------------------|-----------|-----------------|-----------------------------------------------|---------------|
+| 39 | `redpandadata/redpanda` | `v24.1.1` | docker.io       | `rr.alefba2.ir/redpandadata/redpanda:v24.1.1` | ~300 MB       |
+| 40 | `redpandadata/console`  | `v2.5.0`  | docker.io       | `rr.alefba2.ir/redpandadata/console:v2.5.0`   | ~200 MB       |
+
+### Phase 7: Security
+
+| #  | Image Name          | Version  | Source Registry | Target Registry                                   | Size (approx) |
+|----|---------------------|----------|-----------------|---------------------------------------------------|---------------|
+| 41 | `keycloak/keycloak` | `25.0.4` | quay.io         | `rr.alefba2.ir/keycloak/keycloak:25.0.4`          | ~600 MB       |
+| 42 | `trivy-operator`    | `0.21.0` | docker.io       | `rr.alefba2.ir/aquasec/trivy-operator:0.21.0`     | ~100 MB       |
+| 43 | `falco`             | `0.40.0` | docker.io       | `rr.alefba2.ir/falcosecurity/falco:0.40.0`        | ~150 MB       |
+| 44 | `falcosidekick`     | `2.6.0`  | docker.io       | `rr.alefba2.ir/falcosecurity/falcosidekick:2.6.0` | ~50 MB        |
+
+### Phase 8: Infrastructure Tools
+
+| #  | Image Name                | Version         | Source Registry | Target Registry                                 | Size (approx) |
+|----|---------------------------|-----------------|-----------------|-------------------------------------------------|---------------|
+| 45 | `atlassian/jira-software` | `9.12.0`        | docker.io       | `rr.alefba2.ir/atlassian/jira-software:9.12.0`  | ~1.5 GB       |
+| 46 | `atlassian/confluence`    | `8.7.2`         | docker.io       | `rr.alefba2.ir/atlassian/confluence:8.7.2`      | ~1.2 GB       |
+| 47 | `gitlab/gitlab-ce`        | `17.0.0-ce.0`   | docker.io       | `rr.alefba2.ir/gitlab/gitlab-ce:17.0.0-ce.0`    | ~2 GB         |
+| 48 | `gitlab/gitlab-runner`    | `v17.0.0`       | docker.io       | `rr.alefba2.ir/gitlab/gitlab-runner:v17.0.0`    | ~200 MB       |
+| 49 | `jenkins/jenkins`         | `2.452-jdk17`   | docker.io       | `rr.alefba2.ir/jenkins/jenkins:2.452-jdk17`     | ~500 MB       |
+| 50 | `nextcloud`               | `28.0.4-apache` | docker.io       | `rr.alefba2.ir/library/nextcloud:28.0.4-apache` | ~300 MB       |
+| 51 | `mayanedms/mayanedms`     | `5.2.0`         | docker.io       | `rr.alefba2.ir/mayanedms/mayanedms:5.2.0`       | ~500 MB       |
+
+### Phase 9: Base Images
+
+| #  | Image Name        | Version         | Source Registry | Target Registry                                       | Size (approx) |
+|----|-------------------|-----------------|-----------------|-------------------------------------------------------|---------------|
+| 52 | `eclipse-temurin` | `21-jdk-alpine` | docker.io       | `rr.alefba2.ir/library/eclipse-temurin:21-jdk-alpine` | ~400 MB       |
+| 53 | `eclipse-temurin` | `21-jre-alpine` | docker.io       | `rr.alefba2.ir/library/eclipse-temurin:21-jre-alpine` | ~200 MB       |
+| 54 | `node`            | `20-alpine`     | docker.io       | `rr.alefba2.ir/library/node:20-alpine`                | ~150 MB       |
+| 55 | `nginx`           | `1.27-alpine`   | docker.io       | `rr.alefba2.ir/library/nginx:1.27-alpine`             | ~50 MB        |
+
+### Phase 10: CI/CD
+
+| #  | Image Name                       | Version   | Source Registry | Target Registry                                       | Size (approx) |
+|----|----------------------------------|-----------|-----------------|-------------------------------------------------------|---------------|
+| 56 | `argoproj/argocd`                | `v2.10.4` | quay.io         | `rr.alefba2.ir/argoproj/argocd:v2.10.4`               | ~200 MB       |
+| 57 | `argoproj/argocd-repo-server`    | `v2.10.4` | quay.io         | `rr.alefba2.ir/argoproj/argocd-repo-server:v2.10.4`   | ~150 MB       |
+| 58 | `argoproj/argocd-applicationset` | `v0.9.0`  | quay.io         | `rr.alefba2.ir/argoproj/argocd-applicationset:v0.9.0` | ~100 MB       |
+| 59 | `argoproj/argocd-image-updater`  | `v0.12.3` | quay.io         | `rr.alefba2.ir/argoproj/argocd-image-updater:v0.12.3` | ~80 MB        |
+| 60 | `spring-boot-admin`              | `2.11.0`  | docker.io       | `rr.alefba2.ir/codecentric/spring-boot-admin:2.11.0`  | ~200 MB       |
+
+### Phase 11: Backup
+
+| #  | Image Name              | Version   | Source Registry | Target Registry                                     | Size (approx) |
+|----|-------------------------|-----------|-----------------|-----------------------------------------------------|---------------|
+| 61 | `velero/velero`         | `v1.13.0` | docker.io       | `rr.alefba2.ir/velero/velero:v1.13.0`               | ~100 MB       |
+| 62 | `velero-plugin-for-aws` | `v1.9.0`  | docker.io       | `rr.alefba2.ir/velero/velero-plugin-for-aws:v1.9.0` | ~50 MB        |
+
+**مجموع حجم تقریبی:** ~12-15 GB (بدون compression)
+
+---
+
+## جدول کامل Helm Charts (Complete Helm Charts Table)
+
+| #  | Chart Name              | Repository                                            | Version   | Chart Size | Push Command          |
+|----|-------------------------|-------------------------------------------------------|-----------|------------|-----------------------|
+| 1  | `tigera-operator`       | `https://docs.tigera.io/calico/charts`                | `v1.33.0` | ~500 KB    | Push to `helm-charts` |
+| 2  | `ingress-nginx`         | `https://kubernetes.github.io/ingress-nginx`          | `4.10.0`  | ~200 KB    | Push to `helm-charts` |
+| 3  | `cert-manager`          | `https://charts.jetstack.io`                          | `v1.14.4` | ~300 KB    | Push to `helm-charts` |
+| 4  | `kube-prometheus-stack` | `https://prometheus-community.github.io/helm-charts`  | `59.0.0`  | ~1 MB      | Push to `helm-charts` |
+| 5  | `loki-stack`            | `https://grafana.github.io/helm-charts`               | `2.10.2`  | ~400 KB    | Push to `helm-charts` |
+| 6  | `tempo`                 | `https://grafana.github.io/helm-charts`               | `1.6.0`   | ~300 KB    | Push to `helm-charts` |
+| 7  | `redis`                 | `https://charts.bitnami.com/bitnami`                  | `19.1.0`  | ~200 KB    | Push to `helm-charts` |
+| 8  | `redpanda`              | `https://charts.redpanda.com`                         | `4.0.0`   | ~400 KB    | Push to `helm-charts` |
+| 9  | `keycloak`              | `https://codecentric.github.io/helm-charts`           | `25.0.4`  | ~300 KB    | Push to `helm-charts` |
+| 10 | `trivy-operator`        | `https://aquasecurity.github.io/helm-charts`          | `0.21.0`  | ~200 KB    | Push to `helm-charts` |
+| 11 | `falco`                 | `https://falcosecurity.github.io/charts`              | `4.0.0`   | ~300 KB    | Push to `helm-charts` |
+| 12 | `jira`                  | `https://atlassian.github.io/data-center-helm-charts` | `2.0.0`   | ~500 KB    | Push to `helm-charts` |
+| 13 | `confluence`            | `https://atlassian.github.io/data-center-helm-charts` | `2.0.0`   | ~500 KB    | Push to `helm-charts` |
+| 14 | `gitlab`                | `https://charts.gitlab.io`                            | `7.7.0`   | ~2 MB      | Push to `helm-charts` |
+| 15 | `jenkins`               | `https://charts.jenkins.io`                           | `5.3.0`   | ~400 KB    | Push to `helm-charts` |
+| 16 | `nextcloud`             | `https://nextcloud.github.io/helm/`                   | `2.1.0`   | ~300 KB    | Push to `helm-charts` |
+| 17 | `argo-cd`               | `https://argoproj.github.io/argo-helm`                | `7.6.0`   | ~1 MB      | Push to `helm-charts` |
+| 18 | `velero`                | `https://vmware-tanzu.github.io/helm-charts`          | `6.0.0`   | ~300 KB    | Push to `helm-charts` |
+
+**مجموع حجم Charts:** ~10-15 MB
+
+---
+
+## اسکریپت کامل Pull و Push (Complete Script)
+
+فایل کامل اسکریپت در بخش قبلی آمده است. برای استفاده:
+
+```bash
+# روی سرور registry (192.168.10.160)
+chmod +x pull-push-all-images.sh
+./pull-push-all-images.sh
+```
+
+---
+
+## اسکریپت کامل Helm Charts (Complete Helm Script)
+
+```bash
+#!/bin/bash
+# روی Management Node
+# اسکریپت کامل برای pull و push Helm charts
+
+NEXUS_URL="https://mn.alefba2.ir/repository/helm-charts"
+NEXUS_USER="k8s-reader"
+NEXUS_PASS="<Token>"
+
+mkdir -p helm-charts-work
+cd helm-charts-work
+
+# Function برای pull, package و push chart
+pull_package_push() {
+    local repo_name=$1
+    local repo_url=$2
+    local chart_name=$3
+    local chart_version=$4
+    
+    echo "=========================================="
+    echo "Processing: $chart_name:$chart_version"
+    echo "=========================================="
+    
+    # اضافه کردن repo
+    helm repo add $repo_name $repo_url 2>/dev/null || true
+    helm repo update
+    
+    # Pull chart
+    helm pull $repo_name/$chart_name --version $chart_version
+    
+    # Package (اگر tar.gz است، نیازی به package نیست)
+    if [ -f "$chart_name-$chart_version.tgz" ]; then
+        echo "Chart downloaded: $chart_name-$chart_version.tgz"
+    else
+        echo "Error: Chart not downloaded"
+        return 1
+    fi
+    
+    # Update index
+    helm repo index . --url $NEXUS_URL
+    
+    # Push chart
+    echo "Pushing chart to Nexus..."
+    curl -u $NEXUS_USER:$NEXUS_PASS -T ./$chart_name-$chart_version.tgz $NEXUS_URL/ || echo "Error pushing chart"
+    
+    # Push index
+    echo "Updating index..."
+    curl -u $NEXUS_USER:$NEXUS_PASS -T ./index.yaml $NEXUS_URL/ || echo "Error pushing index"
+    
+    echo "✓ Done: $chart_name:$chart_version"
+    echo ""
+}
+
+# Phase 2: CNI
+pull_package_push "projectcalico" "https://docs.tigera.io/calico/charts" "tigera-operator" "v1.33.0"
+
+# Phase 3: Core Add-ons
+pull_package_push "ingress-nginx" "https://kubernetes.github.io/ingress-nginx" "ingress-nginx" "4.10.0"
+pull_package_push "jetstack" "https://charts.jetstack.io" "cert-manager" "v1.14.4"
+
+# Phase 4: Monitoring
+pull_package_push "prometheus-community" "https://prometheus-community.github.io/helm-charts" "kube-prometheus-stack" "59.0.0"
+pull_package_push "grafana" "https://grafana.github.io/helm-charts" "loki-stack" "2.10.2"
+pull_package_push "grafana" "https://grafana.github.io/helm-charts" "tempo" "1.6.0"
+
+# Phase 5: Databases
+pull_package_push "bitnami" "https://charts.bitnami.com/bitnami" "redis" "19.1.0"
+
+# Phase 6: Messaging
+pull_package_push "redpanda" "https://charts.redpanda.com" "redpanda" "4.0.0"
+
+# Phase 7: Security
+pull_package_push "codecentric" "https://codecentric.github.io/helm-charts" "keycloak" "25.0.4"
+pull_package_push "aquasecurity" "https://aquasecurity.github.io/helm-charts" "trivy-operator" "0.21.0"
+pull_package_push "falcosecurity" "https://falcosecurity.github.io/charts" "falco" "4.0.0"
+
+# Phase 8: Infrastructure Tools
+pull_package_push "atlassian-data-center" "https://atlassian.github.io/data-center-helm-charts" "jira" "2.0.0"
+pull_package_push "atlassian-data-center" "https://atlassian.github.io/data-center-helm-charts" "confluence" "2.0.0"
+pull_package_push "gitlab" "https://charts.gitlab.io" "gitlab" "7.7.0"
+pull_package_push "jenkins" "https://charts.jenkins.io" "jenkins" "5.3.0"
+pull_package_push "nextcloud" "https://nextcloud.github.io/helm/" "nextcloud" "2.1.0"
+
+# Phase 10: CI/CD
+pull_package_push "argo" "https://argoproj.github.io/argo-helm" "argo-cd" "7.6.0"
+
+# Phase 11: Backup
+pull_package_push "vmware-tanzu" "https://vmware-tanzu.github.io/helm-charts" "velero" "6.0.0"
+
+echo "=========================================="
+echo "✓ All Helm charts pushed successfully!"
+echo "=========================================="
+```
+
+---
+
+## Manifests مورد نیاز
+
+### Manifests برای Push به Nexus
+
+| Manifest                        | Source | Download Link                                                                                                      | Push Path                                          |
+|---------------------------------|--------|--------------------------------------------------------------------------------------------------------------------|----------------------------------------------------|
+| `metrics-server.yaml`           | GitHub | `https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.7.0/components.yaml`                       | `k8s-manifests/core/metrics-server.yaml`           |
+| `cockroachdb-statefulset.yaml`  | Custom | Create from template                                                                                               | `k8s-manifests/databases/cockroachdb.yaml`         |
+| `clickhouse-operator.yaml`      | GitHub | `https://github.com/Altinity/clickhouse-operator/releases/download/0.25.0/clickhouse-operator-install-bundle.yaml` | `k8s-manifests/databases/clickhouse-operator.yaml` |
+| `redis-deployment.yaml`         | Custom | Create from template                                                                                               | `k8s-manifests/databases/redis.yaml`               |
+| `namespace-dev.yaml`            | Custom | Create                                                                                                             | `k8s-manifests/namespaces/dev.yaml`                |
+| `namespace-stage.yaml`          | Custom | Create                                                                                                             | `k8s-manifests/namespaces/stage.yaml`              |
+| `namespace-production.yaml`     | Custom | Create                                                                                                             | `k8s-manifests/namespaces/production.yaml`         |
+| `namespace-infrastructure.yaml` | Custom | Create                                                                                                             | `k8s-manifests/namespaces/infrastructure.yaml`     |
+
+**دستورات Push Manifests:**
+
+```bash
+# روی Management Node یا Master Node
+# دانلود و ویرایش manifests
+curl -L https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.7.0/components.yaml -o metrics-server.yaml
+
+# ویرایش image reference
+sed -i 's|registry.k8s.io/metrics-server/metrics-server:v0.7.0|rr.alefba2.ir/k8s/metrics-server:v0.7.0|g' metrics-server.yaml
+
+# Push به Nexus
+curl -u admin:PASS --upload-file metrics-server.yaml \
+  https://mn.alefba2.ir/repository/k8s-manifests/core/metrics-server.yaml
+```
+
+---
+
+## مراجع
+
+- [Docker Registry Documentation](https://docs.docker.com/registry/)
+- [Nexus Repository Manager Documentation](https://help.sonatype.com/repomanager3)
+- [Kubernetes Images](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init/#running-kubeadm-without-an-internet-connection)
+- [Helm Charts](https://helm.sh/docs/topics/charts/)
+- [Kubernetes Official Images](https://github.com/kubernetes/k8s.io/tree/main/k8s.gcr.io)
+- [Calico Documentation](https://docs.tigera.io/calico/latest/about/)
+- [Prometheus Operator](https://github.com/prometheus-operator/prometheus-operator)
+
+---
+
+❤️ Maintained by Soroush
+
