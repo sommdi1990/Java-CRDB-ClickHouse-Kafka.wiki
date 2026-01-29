@@ -1,6 +1,6 @@
 # Kubernetes Enterprise Architecture – alefba4.ir
 
-## Rocky Linux 10 – Revision 2 (Dedicated Collaboration Node)
+## Rocky Linux 10 – Revision 3 (Registry & Nexus Infrastructure)
 
 > **Owner:** Soroush  
 > **Scope:** Enterprise Kubernetes Platform (Iran‑friendly, Secure, Scalable)
@@ -39,12 +39,12 @@
 
 ### Server‑50 (VMware)
 
-| VM            | Role                               | CPU      | RAM     | Disk    |
-|---------------|------------------------------------|----------|---------|---------|
-| k8s-worker-02 | Core Worker                        | 16 vCPU  | 32 GB   | 800 GB  |
-| k8s-collab-01 | Jira / Confluence / Nextcloud Node | 12 vCPU  | 24 GB   | 700 GB  |
-| monitoring    | Monitoring / Logging               | 8 vCPU   | 16 GB   | 600 GB  |
-| registry      | Private Docker Registry            | 4–8 vCPU | 8–16 GB | 500+ GB |
+| VM            | Role                               | CPU     | RAM   | Disk    |
+|---------------|------------------------------------|---------|-------|---------|
+| k8s-worker-02 | Core Worker                        | 16 vCPU | 32 GB | 800 GB  |
+| k8s-collab-01 | Jira / Confluence / Nextcloud Node | 12 vCPU | 24 GB | 700 GB  |
+| monitoring    | Monitoring / Logging               | 8 vCPU  | 16 GB | 600 GB  |
+| registry      | Docker Registry + Nexus            | 8 vCPU  | 16 GB | 500+ GB |
 
 ---
 
@@ -151,6 +151,8 @@ fs.inotify.max_user_watches=524288
 
 ## 8. Domain Strategy
 
+### 8.1. دامنه‌های alefba4.ir (Kubernetes Services)
+
 | Service    | Domain                |
 |------------|-----------------------|
 | Jira       | jira.alefba4.ir       |
@@ -159,7 +161,16 @@ fs.inotify.max_user_watches=524288
 | Git        | git.alefba4.ir        |
 | Jenkins    | jenkins.alefba4.ir    |
 | Grafana    | grafana.alefba4.ir    |
-| Registry   | registry.alefba4.ir   |
+
+### 8.2. دامنه‌های alefba2.ir (Registry & Nexus Infrastructure)
+
+| Service     | Domain         | Description                |
+|-------------|----------------|----------------------------|
+| Registry    | rr.alefba2.ir  | Docker Registry API        |
+| Registry UI | reg.alefba2.ir | Docker Registry UI (joxit) |
+| Nexus       | mn.alefba2.ir  | Nexus Repository Manager   |
+
+**نکته:** تمام دامنه‌ها با **CDN ابرآروان** مدیریت می‌شوند و **HTTPS** با **certbot** فعال است.
 
 ---
 
@@ -354,14 +365,14 @@ All Linux nodes **must** use static IPs in the following range:
 
 Example:
 
-| Hostname      | Role          | IP             |
-|---------------|---------------|----------------|
-| k8s-cp-01     | Control Plane | 192.168.10.151 |
-| k8s-worker-01 | Worker        | 192.168.10.152 |
-| k8s-worker-02 | Worker        | 192.168.10.153 |
-| k8s-collab-01 | Collaboration | 192.168.10.154 |
-| monitoring    | Monitoring    | 192.168.10.155 |
-| registry      | Registry      | 192.168.10.156 |
+| Hostname      | Role           | IP             |
+|---------------|----------------|----------------|
+| k8s-cp-01     | Control Plane  | 192.168.10.151 |
+| k8s-worker-01 | Worker         | 192.168.10.152 |
+| k8s-worker-02 | Worker         | 192.168.10.153 |
+| k8s-collab-01 | Collaboration  | 192.168.10.154 |
+| monitoring    | Monitoring     | 192.168.10.155 |
+| registry      | Registry+Nexus | 192.168.10.160 |
 
 ---
 
@@ -412,10 +423,124 @@ Example:
 
 ---
 
-## 18. Final Notes
+## 18. Registry & Nexus Infrastructure
+
+### 18.1. Docker Registry
+
+**سرور:** `registry` (192.168.10.160)  
+**دامنه:** `rr.alefba2.ir`  
+**UI دامنه:** `reg.alefba2.ir`  
+**احراز هویت:** `admin:<pass>`
+
+**ویژگی‌ها:**
+
+- Private Docker Registry با احراز هویت
+- Registry UI با joxit/docker-registry-ui
+- HTTPS با certbot
+- Nginx reverse proxy
+- CDN ابرآروان
+
+**استفاده:**
+
+```bash
+# Pull image
+sudo ctr images pull --user 'admin:<pass>' rr.alefba2.ir/joxit/docker-registry-ui:2.6.0
+
+# Run container
+sudo nerdctl run -d \
+  --name registry-ui \
+  --restart unless-stopped \
+  -p 8080:80 \
+  -e REGISTRY_URL=http://127.0.0.1:5000 \
+  rr.alefba2.ir/joxit/docker-registry-ui:2.6.0
+```
+
+### 18.2. Nexus Repository Manager
+
+**سرور:** `registry` (192.168.10.160)  
+**دامنه:** `mn.alefba2.ir`  
+**احراز هویت:** `admin` (password در `/opt/sonatype-work/nexus3/admin.password`)
+
+**Repositoryها:**
+
+- `k8s-manifests` - برای Kubernetes manifests
+- `helm-charts` - برای Helm charts
+- `maven-releases` - برای Maven artifacts (releases)
+- `maven-snapshots` - برای Maven artifacts (snapshots)
+- `npm-private` - برای npm packages
+- `docker-private` - برای Docker images (اختیاری)
+
+**استفاده:**
+
+**Push Manifest:**
+
+```bash
+curl -u admin:PASS --upload-file deployment.yaml \
+  https://mn.alefba2.ir/repository/k8s-manifests/deployments/app.yaml
+```
+
+**Pull Manifest:**
+
+```bash
+kubectl apply -f https://mn.alefba2.ir/repository/k8s-manifests/deployments/app.yaml
+```
+
+**Push Helm Chart:**
+
+```bash
+helm package ./my-chart
+helm repo index . --url https://mn.alefba2.ir/repository/helm-charts/
+curl -u k8s-reader:Token -T ./my-chart-0.1.0.tgz \
+  https://mn.alefba2.ir/repository/helm-charts/
+curl -u k8s-reader:Token -T ./index.yaml \
+  https://mn.alefba2.ir/repository/helm-charts/
+```
+
+**استفاده در Helm:**
+
+```bash
+helm repo add my-nexus https://mn.alefba2.ir/repository/helm-charts/ \
+  --username k8s-reader --password <Token>
+helm repo update
+helm install myapp my-nexus/my-chart
+```
+
+### 18.3. الزامات استفاده
+
+**مهم:** تمام images، manifests و charts باید ابتدا در registry/nexus push شوند و سپس از آنجا استفاده شوند. هیچ image یا
+manifest مستقیم از اینترنت استفاده نمی‌شود.
+
+**پیکربندی Kubernetes Nodes:**
+تمام Kubernetes nodes باید containerd را برای استفاده از registry پیکربندی کنند:
+
+```bash
+# روی هر Kubernetes node
+sudo mkdir -p /etc/containerd/certs.d/rr.alefba2.ir
+
+cat > /etc/containerd/certs.d/rr.alefba2.ir/hosts.toml <<EOF
+server = "https://rr.alefba2.ir"
+
+[host."https://rr.alefba2.ir"]
+  capabilities = ["pull", "resolve"]
+  skip_verify = true
+  [host."https://rr.alefba2.ir".auth]
+    username = "admin"
+    password = "<pass>"
+EOF
+
+sudo systemctl restart containerd
+```
+
+**مستندات کامل:** برای جزئیات کامل راه‌اندازی، به [مستندات Registry و Nexus](Infrastructure-Registry-Nexus-Setup) مراجعه
+کنید.
+
+---
+
+## 19. Final Notes
 
 - Architecture is execution-ready
 - Next step: OS installation & baseline config
+- Registry & Nexus setup: See [Infrastructure-Registry-Nexus-Setup](Infrastructure-Registry-Nexus-Setup)
 - This document is the **single source of truth**
 
 ---

@@ -43,6 +43,8 @@
   VMware ESXi 8
 - 🔧 **[راهنمای فنی پیاده‌سازی Kubernetes](Kubernetes-Implementation-Guide)** ⭐ - راهنمای قدم به قدم پیاده‌سازی
   Kubernetes
+- 🐳 **[راه‌اندازی Registry و Nexus](Infrastructure-Registry-Nexus-Setup)** ⭐ - راهنمای کامل راه‌اندازی Docker Registry و
+  Nexus Repository Manager
 - 🌐 **[راهنمای تنظیمات Proxy و Repository موقت](Kubernetes-Proxy-Setup)** ⭐ - راهنمای کامل برای استفاده از Proxy و
   Registry محلی
 - ⚡ **[راهنمای سریع Proxy](QUICK-START-PROXY)** - راهنمای سریع برای تنظیمات Proxy و نصب Calico
@@ -157,6 +159,7 @@
 
 - [زیرساخت پیشنهادی و عملیاتی](Infrastructure-Setup)
 - [VPN Gateway و Routing هوشمند](Infrastructure-VPN-Routing)
+- [راه‌اندازی Registry و Nexus](Infrastructure-Registry-Nexus-Setup) ⭐
 
 ### 📝 مستندات بیزینسی
 
