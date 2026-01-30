@@ -30,26 +30,26 @@
 
 | Image                      | Version | Source     | Download Link                              | Push Command                                                |
 |----------------------------|---------|------------|--------------------------------------------|-------------------------------------------------------------|
-| `registry:2`               | `2.9.2` | Docker Hub | `docker.io/library/registry:2.9.2`         | `nerdctl push rr.alefba2.ir/library/registry:2.9.2`         |
+| `registry:3`               | `3.0.0` | Docker Hub | `docker.io/library/registry:3.0.0`         | `nerdctl push rr.alefba2.ir/library/registry:3.0.0`         |
 | `joxit/docker-registry-ui` | `2.6.0` | Docker Hub | `docker.io/joxit/docker-registry-ui:2.6.0` | `nerdctl push rr.alefba2.ir/joxit/docker-registry-ui:2.6.0` |
 
 **دستورات:**
 
 ```bash
-# روی سرور registry (192.168.10.160)
+# روی سرور registry (Free internet)
 # Pull images
-nerdctl pull docker.io/library/registry:2.9.2
+nerdctl pull docker.io/library/registry:3.0.0
 nerdctl pull docker.io/joxit/docker-registry-ui:2.6.0
 
 # Tag برای registry محلی
-nerdctl tag docker.io/library/registry:2.9.2 rr.alefba2.ir/library/registry:2.9.2
+nerdctl tag docker.io/library/registry:3.0.0 rr.alefba2.ir/library/registry:3.0.0
 nerdctl tag docker.io/joxit/docker-registry-ui:2.6.0 rr.alefba2.ir/joxit/docker-registry-ui:2.6.0
 
 # Login به registry
 nerdctl login rr.alefba2.ir -u admin -p '<pass>'
 
 # Push به registry
-nerdctl push rr.alefba2.ir/library/registry:2.9.2
+nerdctl push rr.alefba2.ir/library/registry:3.0.0
 nerdctl push rr.alefba2.ir/joxit/docker-registry-ui:2.6.0
 ```
 
@@ -80,7 +80,7 @@ nerdctl push rr.alefba2.ir/joxit/docker-registry-ui:2.6.0
 **دستورات:**
 
 ```bash
-# روی سرور registry (192.168.10.160)
+# روی سرور registry (Free internet)
 # Pull همه images
 nerdctl pull registry.k8s.io/kube-apiserver:v1.29.7
 nerdctl pull registry.k8s.io/kube-controller-manager:v1.29.7
@@ -135,48 +135,51 @@ sudo kubeadm init \
 | `calico/csi`                | `v3.27.0` | docker.io | `docker.io/calico/csi:v3.27.0`                | `nerdctl push rr.alefba2.ir/calico/csi:v3.27.0`                |
 | `calico/typha`              | `v3.27.0` | docker.io | `docker.io/calico/typha:v3.27.0`              | `nerdctl push rr.alefba2.ir/calico/typha:v3.27.0`              |
 | `calico/apiserver`          | `v3.27.0` | docker.io | `docker.io/calico/apiserver:v3.27.0`          | `nerdctl push rr.alefba2.ir/calico/apiserver:v3.27.0`          |
-| `tigera/operator`           | `v1.33.0` | docker.io | `docker.io/tigera/operator:v1.33.0`           | `nerdctl push rr.alefba2.ir/tigera/operator:v1.33.0`           |
+| `tigera/operator`           | `v1.33.2` | docker.io | `docker.io/tigera/operator:v1.33.2`           | `nerdctl push rr.alefba2.ir/tigera/operator:v1.33.2`           |
 
 **دستورات:**
 
 ```bash
-# روی سرور registry (192.168.10.160)
-nerdctl pull docker.io/calico/node:v3.27.0
-nerdctl pull docker.io/calico/cni:v3.27.0
-nerdctl pull docker.io/calico/kube-controllers:v3.27.0
-nerdctl pull docker.io/calico/pod2daemon-flexvol:v3.27.0
-nerdctl pull docker.io/calico/csi:v3.27.0
-nerdctl pull docker.io/calico/typha:v3.27.0
-nerdctl pull docker.io/calico/apiserver:v3.27.0
-nerdctl pull docker.io/tigera/operator:v1.33.0
+# روی سرور registry (Free internet)
+nerdctl pull quay.io/tigera/operator:v1.40.3
+nerdctl pull quay.io/calico/node:v3.31.3
+nerdctl pull quay.io/calico/cni:v3.31.3
+nerdctl pull quay.io/calico/kube-controllers:v3.31.3
+nerdctl pull quay.io/calico/pod2daemon-flexvol:v3.31.3
+nerdctl pull quay.io/calico/csi:v3.31.3
+nerdctl pull quay.io/calico/typha:v3.31.3
+nerdctl pull quay.io/calico/apiserver:v3.31.3
+
 
 # Tag
-nerdctl tag docker.io/calico/node:v3.27.0 rr.alefba2.ir/calico/node:v3.27.0
-nerdctl tag docker.io/calico/cni:v3.27.0 rr.alefba2.ir/calico/cni:v3.27.0
-nerdctl tag docker.io/calico/kube-controllers:v3.27.0 rr.alefba2.ir/calico/kube-controllers:v3.27.0
-nerdctl tag docker.io/calico/pod2daemon-flexvol:v3.27.0 rr.alefba2.ir/calico/pod2daemon-flexvol:v3.27.0
-nerdctl tag docker.io/calico/csi:v3.27.0 rr.alefba2.ir/calico/csi:v3.27.0
-nerdctl tag docker.io/calico/typha:v3.27.0 rr.alefba2.ir/calico/typha:v3.27.0
-nerdctl tag docker.io/calico/apiserver:v3.27.0 rr.alefba2.ir/calico/apiserver:v3.27.0
-nerdctl tag docker.io/tigera/operator:v1.33.0 rr.alefba2.ir/tigera/operator:v1.33.0
+nerdctl tag quay.io/tigera/operator:v1.40.3 rr.alefba2.ir/tigera/operator:v1.40.3
+nerdctl tag quay.io/calico/node:v3.31.3 rr.alefba2.ir/quay/calico/node:v3.31.3
+nerdctl tag quay.io/calico/cni:v3.31.3 rr.alefba2.ir/quay/calico/cni:v3.31.3
+nerdctl tag quay.io/calico/kube-controllers:v3.31.3 rr.alefba2.ir/quay/calico/kube-controllers:v3.31.3
+nerdctl tag quay.io/calico/pod2daemon-flexvol:v3.31.3 rr.alefba2.ir/quay/calico/pod2daemon-flexvol:v3.31.3
+nerdctl tag quay.io/calico/csi:v3.31.3 rr.alefba2.ir/quay/calico/csi:v3.31.3
+nerdctl tag quay.io/calico/typha:v3.31.3 rr.alefba2.ir/quay/calico/typha:v3.31.3
+nerdctl tag quay.io/calico/apiserver:v3.31.3 rr.alefba2.ir/quay/calico/apiserver:v3.31.3
+
 
 # Push
 nerdctl login rr.alefba2.ir -u admin -p '<pass>'
-nerdctl push rr.alefba2.ir/calico/node:v3.27.0
-nerdctl push rr.alefba2.ir/calico/cni:v3.27.0
-nerdctl push rr.alefba2.ir/calico/kube-controllers:v3.27.0
-nerdctl push rr.alefba2.ir/calico/pod2daemon-flexvol:v3.27.0
-nerdctl push rr.alefba2.ir/calico/csi:v3.27.0
-nerdctl push rr.alefba2.ir/calico/typha:v3.27.0
-nerdctl push rr.alefba2.ir/calico/apiserver:v3.27.0
-nerdctl push rr.alefba2.ir/tigera/operator:v1.33.0
+nerdctl push rr.alefba2.ir/tigera/operator:v1.40.3
+nerdctl push rr.alefba2.ir/quay/calico/node:v3.31.3
+nerdctl push rr.alefba2.ir/quay/calico/cni:v3.31.3
+nerdctl push rr.alefba2.ir/quay/calico/kube-controllers:v3.31.3
+nerdctl push rr.alefba2.ir/quay/calico/pod2daemon-flexvol:v3.31.3
+nerdctl push rr.alefba2.ir/quay/calico/csi:v3.31.3
+nerdctl push rr.alefba2.ir/quay/calico/typha:v3.31.3
+nerdctl push rr.alefba2.ir/quay/calico/apiserver:v3.31.3
+
 ```
 
 **Helm Chart:**
 
 | Chart             | Repository                             | Version   | Download/Push               |
 |-------------------|----------------------------------------|-----------|-----------------------------|
-| `tigera-operator` | `https://docs.tigera.io/calico/charts` | `v1.33.0` | Push to Nexus `helm-charts` |
+| `tigera-operator` | `https://docs.tigera.io/calico/charts` | `v1.33.2` | Push to Nexus `helm-charts` |
 
 **دستورات Helm:**
 
@@ -187,8 +190,8 @@ helm repo add projectcalico https://docs.tigera.io/calico/charts
 helm repo update
 
 # Package chart
-helm pull projectcalico/tigera-operator --version v1.33.0
-helm package tigera-operator-v1.33.0.tgz
+helm pull projectcalico/tigera-operator --version v1.33.2
+helm package tigera-operator-v1.33.2.tgz
 
 # Push به Nexus
 helm repo index . --url https://mn.alefba2.ir/repository/helm-charts/
@@ -219,7 +222,7 @@ helm install calico my-nexus/tigera-operator
 **دستورات:**
 
 ```bash
-# روی سرور registry (192.168.10.160)
+# روی سرور registry (Free internet)
 nerdctl pull registry.k8s.io/metrics-server/metrics-server:v0.7.0
 nerdctl tag registry.k8s.io/metrics-server/metrics-server:v0.7.0 rr.alefba2.ir/k8s/metrics-server:v0.7.0
 nerdctl push rr.alefba2.ir/k8s/metrics-server:v0.7.0
@@ -248,7 +251,7 @@ curl -u admin:PASS --upload-file metrics-server.yaml https://mn.alefba2.ir/repos
 **دستورات:**
 
 ```bash
-# روی سرور registry (192.168.10.160)
+# روی سرور registry (Free internet)
 nerdctl pull registry.k8s.io/ingress-nginx/controller:v1.10.1
 nerdctl pull registry.k8s.io/ingress-nginx/kube-webhook-certgen:v20240417-8b53cabe0
 
@@ -284,7 +287,7 @@ curl -u k8s-reader:Token -T ./index.yaml https://mn.alefba2.ir/repository/helm-c
 **دستورات:**
 
 ```bash
-# روی سرور registry (192.168.10.160)
+# روی سرور registry (Free internet)
 nerdctl pull registry.k8s.io/sig-storage/snapshot-controller:v6.3.2
 nerdctl pull registry.k8s.io/sig-storage/csi-provisioner:v4.0.0
 nerdctl pull registry.k8s.io/sig-storage/csi-attacher:v4.5.0
@@ -323,7 +326,7 @@ nerdctl push rr.alefba2.ir/k8s/csi-node-driver-registrar:v2.11.0
 **دستورات:**
 
 ```bash
-# روی سرور registry (192.168.10.160)
+# روی سرور registry (Free internet)
 nerdctl pull quay.io/jetstack/cert-manager-controller:v1.14.4
 nerdctl pull quay.io/jetstack/cert-manager-webhook:v1.14.4
 nerdctl pull quay.io/jetstack/cert-manager-cainjector:v1.14.4
@@ -374,7 +377,7 @@ curl -u k8s-reader:Token -T ./index.yaml https://mn.alefba2.ir/repository/helm-c
 **دستورات:**
 
 ```bash
-# روی سرور registry (192.168.10.160)
+# روی سرور registry (Free internet)
 nerdctl pull quay.io/prometheus/prometheus:v2.51.0
 nerdctl pull quay.io/prometheus/alertmanager:v0.27.0
 nerdctl pull quay.io/prometheus/node-exporter:v1.7.0
@@ -461,7 +464,7 @@ curl -u k8s-reader:Token -T ./index.yaml https://mn.alefba2.ir/repository/helm-c
 **دستورات:**
 
 ```bash
-# روی سرور registry (192.168.10.160)
+# روی سرور registry (Free internet)
 nerdctl pull docker.io/cockroachdb/cockroach:v24.1.0
 nerdctl tag docker.io/cockroachdb/cockroach:v24.1.0 rr.alefba2.ir/cockroachdb/cockroach:v24.1.0
 nerdctl push rr.alefba2.ir/cockroachdb/cockroach:v24.1.0
@@ -533,7 +536,7 @@ curl -u admin:PASS --upload-file cockroachdb-statefulset.yaml https://mn.alefba2
 **دستورات:**
 
 ```bash
-# روی سرور registry (192.168.10.160)
+# روی سرور registry (Free internet)
 nerdctl pull docker.io/confluentinc/cp-kafka:7.6.0
 nerdctl pull docker.io/confluentinc/cp-zookeeper:7.6.0
 nerdctl pull quay.io/strimzi/kafka:0.40.0-kafka-3.6.0
@@ -794,8 +797,8 @@ nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.8.0
 
 ### مرحله 0: آماده‌سازی Registry و Nexus
 
-1. **نصب و راه‌اندازی Registry** (روی سرور `registry` - 192.168.10.160)
-2. **نصب و راه‌اندازی Nexus** (روی سرور `registry` - 192.168.10.160)
+1. **نصب و راه‌اندازی Registry** (روی سرور `registry` - Free internet)
+2. **نصب و راه‌اندازی Nexus** (روی سرور `registry` - Free internet)
 3. **Push تمام images و charts به Registry و Nexus**
 
 ### مرحله 1: Kubernetes Core
@@ -921,7 +924,7 @@ pull_tag_push() {
 }
 
 # Phase 0: Registry
-pull_tag_push "docker.io/library/registry:2.9.2" "$REGISTRY/library/registry:2.9.2"
+pull_tag_push "docker.io/library/registry:3.0.0" "$REGISTRY/library/registry:3.0.0"
 pull_tag_push "docker.io/joxit/docker-registry-ui:2.6.0" "$REGISTRY/joxit/docker-registry-ui:2.6.0"
 
 # Phase 1: Kubernetes Core
@@ -941,7 +944,7 @@ pull_tag_push "docker.io/calico/pod2daemon-flexvol:v3.27.0" "$REGISTRY/calico/po
 pull_tag_push "docker.io/calico/csi:v3.27.0" "$REGISTRY/calico/csi:v3.27.0"
 pull_tag_push "docker.io/calico/typha:v3.27.0" "$REGISTRY/calico/typha:v3.27.0"
 pull_tag_push "docker.io/calico/apiserver:v3.27.0" "$REGISTRY/calico/apiserver:v3.27.0"
-pull_tag_push "docker.io/tigera/operator:v1.33.0" "$REGISTRY/tigera/operator:v1.33.0"
+pull_tag_push "docker.io/tigera/operator:v1.33.2" "$REGISTRY/tigera/operator:v1.33.2"
 
 # Phase 3: Core Add-ons
 pull_tag_push "registry.k8s.io/metrics-server/metrics-server:v0.7.0" "$REGISTRY/k8s/metrics-server:v0.7.0"
@@ -1072,7 +1075,7 @@ pull_package_push() {
 }
 
 # Phase 2: Calico
-pull_package_push "projectcalico" "https://docs.tigera.io/calico/charts" "tigera-operator" "v1.33.0"
+pull_package_push "projectcalico" "https://docs.tigera.io/calico/charts" "tigera-operator" "v1.33.2"
 
 # Phase 3: Core Add-ons
 pull_package_push "ingress-nginx" "https://kubernetes.github.io/ingress-nginx" "ingress-nginx" "4.10.0"
@@ -1178,7 +1181,7 @@ echo "✓ All Helm charts pushed successfully!"
 
 | # | Image Name                 | Version | Source Registry | Target Registry                                | Size (approx) |
 |---|----------------------------|---------|-----------------|------------------------------------------------|---------------|
-| 1 | `registry:2`               | `2.9.2` | docker.io       | `rr.alefba2.ir/library/registry:2.9.2`         | ~25 MB        |
+| 1 | `registry:3`               | `3.0.0` | docker.io       | `rr.alefba2.ir/library/registry:3.0.0`         | ~25 MB        |
 | 2 | `joxit/docker-registry-ui` | `2.6.0` | docker.io       | `rr.alefba2.ir/joxit/docker-registry-ui:2.6.0` | ~15 MB        |
 
 ### Phase 1: Kubernetes Core
@@ -1204,7 +1207,7 @@ echo "✓ All Helm charts pushed successfully!"
 | 14 | `calico/csi`                | `v3.27.0` | docker.io       | `rr.alefba2.ir/calico/csi:v3.27.0`                | ~50 MB        |
 | 15 | `calico/typha`              | `v3.27.0` | docker.io       | `rr.alefba2.ir/calico/typha:v3.27.0`              | ~100 MB       |
 | 16 | `calico/apiserver`          | `v3.27.0` | docker.io       | `rr.alefba2.ir/calico/apiserver:v3.27.0`          | ~80 MB        |
-| 17 | `tigera/operator`           | `v1.33.0` | docker.io       | `rr.alefba2.ir/tigera/operator:v1.33.0`           | ~100 MB       |
+| 17 | `tigera/operator`           | `v1.33.2` | docker.io       | `rr.alefba2.ir/tigera/operator:v1.33.2`           | ~100 MB       |
 
 ### Phase 3: Core Add-ons
 
@@ -1325,7 +1328,7 @@ echo "✓ All Helm charts pushed successfully!"
 
 | #  | Chart Name              | Repository                                            | Version   | Chart Size | Push Command          |
 |----|-------------------------|-------------------------------------------------------|-----------|------------|-----------------------|
-| 1  | `tigera-operator`       | `https://docs.tigera.io/calico/charts`                | `v1.33.0` | ~500 KB    | Push to `helm-charts` |
+| 1  | `tigera-operator`       | `https://docs.tigera.io/calico/charts`                | `v1.33.2` | ~500 KB    | Push to `helm-charts` |
 | 2  | `ingress-nginx`         | `https://kubernetes.github.io/ingress-nginx`          | `4.10.0`  | ~200 KB    | Push to `helm-charts` |
 | 3  | `cert-manager`          | `https://charts.jetstack.io`                          | `v1.14.4` | ~300 KB    | Push to `helm-charts` |
 | 4  | `kube-prometheus-stack` | `https://prometheus-community.github.io/helm-charts`  | `59.0.0`  | ~1 MB      | Push to `helm-charts` |
@@ -1353,7 +1356,7 @@ echo "✓ All Helm charts pushed successfully!"
 فایل کامل اسکریپت در بخش قبلی آمده است. برای استفاده:
 
 ```bash
-# روی سرور registry (192.168.10.160)
+# روی سرور registry (Free internet)
 chmod +x pull-push-all-images.sh
 ./pull-push-all-images.sh
 ```
@@ -1416,7 +1419,7 @@ pull_package_push() {
 }
 
 # Phase 2: CNI
-pull_package_push "projectcalico" "https://docs.tigera.io/calico/charts" "tigera-operator" "v1.33.0"
+pull_package_push "projectcalico" "https://docs.tigera.io/calico/charts" "tigera-operator" "v1.33.2"
 
 # Phase 3: Core Add-ons
 pull_package_push "ingress-nginx" "https://kubernetes.github.io/ingress-nginx" "ingress-nginx" "4.10.0"
