@@ -741,8 +741,9 @@ curl -u admin:PASS --upload-file cockroachdb-statefulset.yaml https://mn.alefba2
 
 ```bash
 #!/bin/bash
-# روی سرور registry (192.168.10.160)
-# اسکریپت برای pull و push تمام images
+# روی سرور مبدأ با دیسک محدود (Download Source)
+# این سرور فقط pull/tag/push انجام می‌دهد؛ سرور Registry و Nexus فضای دیسک کافی دارند.
+# اسکریپت برای pull و push تمام images با تمیزکاری دوره‌ای دیسک
 
 REGISTRY="rr.alefba2.ir"
 REGISTRY_USER="admin"
@@ -751,21 +752,35 @@ REGISTRY_PASS="<pass>"
 # Login
 nerdctl login $REGISTRY -u $REGISTRY_USER -p "$REGISTRY_PASS"
 
-# Function برای pull, tag و push
+# شمارنده برای کنترل تمیزکاری دوره‌ای (بعد از هر ۳ تصویر)
+IMAGE_COUNTER=0
+
+# Function برای pull, tag, push و تمیزکاری روی سرور مبدأ
 pull_tag_push() {
     local source_image=$1
     local target_image=$2
     
     echo "Pulling $source_image..."
-    nerdctl pull $source_image
+    nerdctl pull "$source_image"
     
     echo "Tagging as $target_image..."
-    nerdctl tag $source_image $target_image
+    nerdctl tag "$source_image" "$target_image"
     
     echo "Pushing $target_image..."
-    nerdctl push $target_image
+    nerdctl push "$target_image"
     
     echo "✓ Done: $target_image"
+
+    # حذف ایمیج‌های محلی برای آزادسازی دیسک روی سرور مبدأ
+    echo "Cleaning up local images for $source_image and $target_image..."
+    nerdctl rmi "$source_image" "$target_image" >/dev/null 2>&1 || true
+
+    # افزایش شمارنده و تمیزکاری عمیق بعد از هر ۳ ایمیج
+    IMAGE_COUNTER=$((IMAGE_COUNTER + 1))
+    if (( IMAGE_COUNTER % 3 == 0 )); then
+        echo "Running deep cleanup after $IMAGE_COUNTER images..."
+        nerdctl image prune -f >/dev/null 2>&1 || true
+    fi
 }
 
 # Phase 0: Registry
@@ -982,13 +997,19 @@ echo "✓ All Helm charts pushed successfully!"
 1. **همه images باید ابتدا pull و push شوند قبل از استفاده**
 2. **همه manifests باید در Nexus push شوند**
 3. **همه Helm charts باید در Nexus push شوند**
-4. **استفاده از ورژن‌های stable و LTS**
-5. **بررسی compatibility بین ورژن‌ها**
-6. **Backup منظم registry و nexus**
-7. **تخمین حجم کل:** تقریباً 50-100 GB برای تمام images
-8. **زمان دانلود:** بسته به سرعت اینترنت، 4-8 ساعت برای تمام images
-9. **فضای مورد نیاز برای Registry:** حداقل 200 GB (با در نظر گیری رشد آینده)
-10. **فضای مورد نیاز برای Nexus:** حداقل 100 GB (برای charts و manifests)
+4. **اسکریپت Pull/Push برای سرور مبدأ با دیسک محدود طراحی شده است** → بعد از push هر ایمیج، نسخه‌های محلی آن حذف می‌شود
+   و بعد از هر ۳ ایمیج، تمیزکاری عمیق (`image prune`) اجرا می‌شود تا مشکل کمبود فضا پیش نیاید. روی سرور Registry/Nexus
+   نیازی به این تمیزکاری نیست چون دیسک کافی در نظر گرفته شده است.
+5. **برخی ایمیج‌ها و پلاگین‌ها مانند Kafka/Strimzi، Postgres 15، distroless/java21، Velero GCP plugin و ... به‌صورت
+   اختیاری در فازها ذکر شده‌اند**؛ لیست و اسکریپت خودکار «Complete» فقط مجموعه حداقلی و نهایی مورد توافق برای این پروژه
+   را پوشش می‌دهد. در صورت نیاز می‌توان این موارد اختیاری را نیز به اسکریپت و جدول‌ها اضافه کرد.
+6. **استفاده از ورژن‌های stable و LTS**
+7. **بررسی compatibility بین ورژن‌ها**
+8. **Backup منظم registry و nexus**
+9. **تخمین حجم کل:** تقریباً 50-100 GB برای تمام images
+10. **زمان دانلود:** بسته به سرعت اینترنت، 4-8 ساعت برای تمام images
+11. **فضای مورد نیاز برای Registry:** حداقل 200 GB (با در نظر گیری رشد آینده)
+12. **فضای مورد نیاز برای Nexus:** حداقل 100 GB (برای charts و manifests)
 
 ---
 
