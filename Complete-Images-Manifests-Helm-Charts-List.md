@@ -36,7 +36,7 @@
 **دستورات:**
 
 ```bash
-# روی سرور registry (Free internet)
+# روی سرور هلند با اینترنت آزاد (Download Source)
 # Pull images
 nerdctl pull docker.io/library/registry:3.0.0
 nerdctl pull docker.io/joxit/docker-registry-ui:2.6.0
@@ -80,7 +80,7 @@ nerdctl push rr.alefba2.ir/joxit/docker-registry-ui:2.6.0
 **دستورات:**
 
 ```bash
-# روی سرور registry (Free internet)
+# روی سرور هلند با اینترنت آزاد (Download Source)
 # Pull همه images
 nerdctl pull registry.k8s.io/kube-apiserver:v1.29.7
 nerdctl pull registry.k8s.io/kube-controller-manager:v1.29.7
@@ -90,7 +90,7 @@ nerdctl pull registry.k8s.io/etcd:3.5.12-0
 nerdctl pull registry.k8s.io/coredns/coredns:v1.11.1
 nerdctl pull registry.k8s.io/pause:3.10
 
-# Tag برای registry محلی
+# Tag برای registry محلی (سرور ایران)
 nerdctl tag registry.k8s.io/kube-apiserver:v1.29.7 rr.alefba2.ir/k8s/kube-apiserver:v1.29.7
 nerdctl tag registry.k8s.io/kube-controller-manager:v1.29.7 rr.alefba2.ir/k8s/kube-controller-manager:v1.29.7
 nerdctl tag registry.k8s.io/kube-scheduler:v1.29.7 rr.alefba2.ir/k8s/kube-scheduler:v1.29.7
@@ -99,7 +99,7 @@ nerdctl tag registry.k8s.io/etcd:3.5.12-0 rr.alefba2.ir/k8s/etcd:3.5.12-0
 nerdctl tag registry.k8s.io/coredns/coredns:v1.11.1 rr.alefba2.ir/k8s/coredns:v1.11.1
 nerdctl tag registry.k8s.io/pause:3.10 rr.alefba2.ir/k8s/pause:3.10
 
-# Push به registry
+# Push به registry سرور ایران
 nerdctl login rr.alefba2.ir -u admin -p '<pass>'
 nerdctl push rr.alefba2.ir/k8s/kube-apiserver:v1.29.7
 nerdctl push rr.alefba2.ir/k8s/kube-controller-manager:v1.29.7
@@ -126,21 +126,22 @@ sudo kubeadm init \
 
 ### 2.1. Calico CNI Images
 
-| Image                       | Version   | Source    | Download Link                                 | Push Command                                                   |
-|-----------------------------|-----------|-----------|-----------------------------------------------|----------------------------------------------------------------|
-| `calico/node`               | `v3.27.0` | docker.io | `docker.io/calico/node:v3.27.0`               | `nerdctl push rr.alefba2.ir/calico/node:v3.27.0`               |
-| `calico/cni`                | `v3.27.0` | docker.io | `docker.io/calico/cni:v3.27.0`                | `nerdctl push rr.alefba2.ir/calico/cni:v3.27.0`                |
-| `calico/kube-controllers`   | `v3.27.0` | docker.io | `docker.io/calico/kube-controllers:v3.27.0`   | `nerdctl push rr.alefba2.ir/calico/kube-controllers:v3.27.0`   |
-| `calico/pod2daemon-flexvol` | `v3.27.0` | docker.io | `docker.io/calico/pod2daemon-flexvol:v3.27.0` | `nerdctl push rr.alefba2.ir/calico/pod2daemon-flexvol:v3.27.0` |
-| `calico/csi`                | `v3.27.0` | docker.io | `docker.io/calico/csi:v3.27.0`                | `nerdctl push rr.alefba2.ir/calico/csi:v3.27.0`                |
-| `calico/typha`              | `v3.27.0` | docker.io | `docker.io/calico/typha:v3.27.0`              | `nerdctl push rr.alefba2.ir/calico/typha:v3.27.0`              |
-| `calico/apiserver`          | `v3.27.0` | docker.io | `docker.io/calico/apiserver:v3.27.0`          | `nerdctl push rr.alefba2.ir/calico/apiserver:v3.27.0`          |
-| `tigera/operator`           | `v1.33.2` | docker.io | `docker.io/tigera/operator:v1.33.2`           | `nerdctl push rr.alefba2.ir/tigera/operator:v1.33.2`           |
+| Image                          | Version   | Source  | Download Link                                  | Push Command                                                           |
+|--------------------------------|-----------|---------|------------------------------------------------|------------------------------------------------------------------------|
+| `calico/node`                  | `v3.31.3` | quay.io | `quay.io/calico/node:v3.31.3`                  | `nerdctl push rr.alefba2.ir/quay/calico/node:v3.31.3`                  |
+| `calico/cni`                   | `v3.31.3` | quay.io | `quay.io/calico/cni:v3.31.3`                   | `nerdctl push rr.alefba2.ir/quay/calico/cni:v3.31.3`                   |
+| `calico/kube-controllers`      | `v3.31.3` | quay.io | `quay.io/calico/kube-controllers:v3.31.3`      | `nerdctl push rr.alefba2.ir/quay/calico/kube-controllers:v3.31.3`      |
+| `calico/pod2daemon-flexvol`    | `v3.31.3` | quay.io | `quay.io/calico/pod2daemon-flexvol:v3.31.3`    | `nerdctl push rr.alefba2.ir/quay/calico/pod2daemon-flexvol:v3.31.3`    |
+| `calico/csi`                   | `v3.31.3` | quay.io | `quay.io/calico/csi:v3.31.3`                   | `nerdctl push rr.alefba2.ir/quay/calico/csi:v3.31.3`                   |
+| `calico/typha`                 | `v3.31.3` | quay.io | `quay.io/calico/typha:v3.31.3`                 | `nerdctl push rr.alefba2.ir/quay/calico/typha:v3.31.3`                 |
+| `calico/apiserver`             | `v3.31.3` | quay.io | `quay.io/calico/apiserver:v3.31.3`             | `nerdctl push rr.alefba2.ir/quay/calico/apiserver:v3.31.3`             |
+| `calico/node-driver-registrar` | `v3.31.3` | quay.io | `quay.io/calico/node-driver-registrar:v3.31.3` | `nerdctl push rr.alefba2.ir/quay/calico/node-driver-registrar:v3.31.3` |
+| `tigera/operator`              | `v1.40.3` | quay.io | `quay.io/tigera/operator:v1.40.3`              | `nerdctl push rr.alefba2.ir/tigera/operator:v1.40.3`                   |
 
 **دستورات:**
 
 ```bash
-# روی سرور registry (Free internet)
+# روی سرور هلند با اینترنت آزاد (Download Source)
 nerdctl pull quay.io/tigera/operator:v1.40.3
 nerdctl pull quay.io/calico/node:v3.31.3
 nerdctl pull quay.io/calico/cni:v3.31.3
@@ -148,10 +149,11 @@ nerdctl pull quay.io/calico/kube-controllers:v3.31.3
 nerdctl pull quay.io/calico/pod2daemon-flexvol:v3.31.3
 nerdctl pull quay.io/calico/csi:v3.31.3
 nerdctl pull quay.io/calico/typha:v3.31.3
+nerdctl pull quay.io/calico/node-driver-registrar:v3.31.3
 nerdctl pull quay.io/calico/apiserver:v3.31.3
 
 
-# Tag
+# Tag برای registry محلی (سرور ایران)
 nerdctl tag quay.io/tigera/operator:v1.40.3 rr.alefba2.ir/tigera/operator:v1.40.3
 nerdctl tag quay.io/calico/node:v3.31.3 rr.alefba2.ir/quay/calico/node:v3.31.3
 nerdctl tag quay.io/calico/cni:v3.31.3 rr.alefba2.ir/quay/calico/cni:v3.31.3
@@ -159,10 +161,10 @@ nerdctl tag quay.io/calico/kube-controllers:v3.31.3 rr.alefba2.ir/quay/calico/ku
 nerdctl tag quay.io/calico/pod2daemon-flexvol:v3.31.3 rr.alefba2.ir/quay/calico/pod2daemon-flexvol:v3.31.3
 nerdctl tag quay.io/calico/csi:v3.31.3 rr.alefba2.ir/quay/calico/csi:v3.31.3
 nerdctl tag quay.io/calico/typha:v3.31.3 rr.alefba2.ir/quay/calico/typha:v3.31.3
+nerdctl tag quay.io/calico/node-driver-registrar:v3.31.3 rr.alefba2.ir/quay/calico/node-driver-registrar:v3.31.3
 nerdctl tag quay.io/calico/apiserver:v3.31.3 rr.alefba2.ir/quay/calico/apiserver:v3.31.3
 
-
-# Push
+# Push به registry سرور ایران
 nerdctl login rr.alefba2.ir -u admin -p '<pass>'
 nerdctl push rr.alefba2.ir/tigera/operator:v1.40.3
 nerdctl push rr.alefba2.ir/quay/calico/node:v3.31.3
@@ -171,6 +173,7 @@ nerdctl push rr.alefba2.ir/quay/calico/kube-controllers:v3.31.3
 nerdctl push rr.alefba2.ir/quay/calico/pod2daemon-flexvol:v3.31.3
 nerdctl push rr.alefba2.ir/quay/calico/csi:v3.31.3
 nerdctl push rr.alefba2.ir/quay/calico/typha:v3.31.3
+nerdctl push rr.alefba2.ir/quay/calico/node-driver-registrar:v3.31.3
 nerdctl push rr.alefba2.ir/quay/calico/apiserver:v3.31.3
 
 ```
@@ -179,7 +182,7 @@ nerdctl push rr.alefba2.ir/quay/calico/apiserver:v3.31.3
 
 | Chart             | Repository                             | Version   | Download/Push               |
 |-------------------|----------------------------------------|-----------|-----------------------------|
-| `tigera-operator` | `https://docs.tigera.io/calico/charts` | `v1.33.2` | Push to Nexus `helm-charts` |
+| `tigera-operator` | `https://docs.tigera.io/calico/charts` | `v3.31.3` | Push to Nexus `helm-charts` |
 
 **دستورات Helm:**
 
@@ -190,8 +193,8 @@ helm repo add projectcalico https://docs.tigera.io/calico/charts
 helm repo update
 
 # Package chart
-helm pull projectcalico/tigera-operator --version v1.33.2
-helm package tigera-operator-v1.33.2.tgz
+helm pull projectcalico/tigera-operator --version v3.31.3
+helm package tigera-operator-v3.31.3.tgz
 
 # Push به Nexus
 helm repo index . --url https://mn.alefba2.ir/repository/helm-charts/
@@ -222,7 +225,7 @@ helm install calico my-nexus/tigera-operator
 **دستورات:**
 
 ```bash
-# روی سرور registry (Free internet)
+# روی سرور هلند با اینترنت آزاد (Download Source)
 nerdctl pull registry.k8s.io/metrics-server/metrics-server:v0.7.0
 nerdctl tag registry.k8s.io/metrics-server/metrics-server:v0.7.0 rr.alefba2.ir/k8s/metrics-server:v0.7.0
 nerdctl push rr.alefba2.ir/k8s/metrics-server:v0.7.0
@@ -251,7 +254,7 @@ curl -u admin:PASS --upload-file metrics-server.yaml https://mn.alefba2.ir/repos
 **دستورات:**
 
 ```bash
-# روی سرور registry (Free internet)
+# روی سرور هلند با اینترنت آزاد (Download Source)
 nerdctl pull registry.k8s.io/ingress-nginx/controller:v1.10.1
 nerdctl pull registry.k8s.io/ingress-nginx/kube-webhook-certgen:v20240417-8b53cabe0
 
@@ -287,7 +290,7 @@ curl -u k8s-reader:Token -T ./index.yaml https://mn.alefba2.ir/repository/helm-c
 **دستورات:**
 
 ```bash
-# روی سرور registry (Free internet)
+# روی سرور هلند با اینترنت آزاد (Download Source)
 nerdctl pull registry.k8s.io/sig-storage/snapshot-controller:v6.3.2
 nerdctl pull registry.k8s.io/sig-storage/csi-provisioner:v4.0.0
 nerdctl pull registry.k8s.io/sig-storage/csi-attacher:v4.5.0
@@ -326,7 +329,7 @@ nerdctl push rr.alefba2.ir/k8s/csi-node-driver-registrar:v2.11.0
 **دستورات:**
 
 ```bash
-# روی سرور registry (Free internet)
+# روی سرور هلند با اینترنت آزاد (Download Source)
 nerdctl pull quay.io/jetstack/cert-manager-controller:v1.14.4
 nerdctl pull quay.io/jetstack/cert-manager-webhook:v1.14.4
 nerdctl pull quay.io/jetstack/cert-manager-cainjector:v1.14.4
@@ -377,7 +380,7 @@ curl -u k8s-reader:Token -T ./index.yaml https://mn.alefba2.ir/repository/helm-c
 **دستورات:**
 
 ```bash
-# روی سرور registry (Free internet)
+# روی سرور هلند با اینترنت آزاد (Download Source)
 nerdctl pull quay.io/prometheus/prometheus:v2.51.0
 nerdctl pull quay.io/prometheus/alertmanager:v0.27.0
 nerdctl pull quay.io/prometheus/node-exporter:v1.7.0
@@ -464,7 +467,7 @@ curl -u k8s-reader:Token -T ./index.yaml https://mn.alefba2.ir/repository/helm-c
 **دستورات:**
 
 ```bash
-# روی سرور registry (Free internet)
+# روی سرور هلند با اینترنت آزاد (Download Source)
 nerdctl pull docker.io/cockroachdb/cockroach:v24.1.0
 nerdctl tag docker.io/cockroachdb/cockroach:v24.1.0 rr.alefba2.ir/cockroachdb/cockroach:v24.1.0
 nerdctl push rr.alefba2.ir/cockroachdb/cockroach:v24.1.0
@@ -536,7 +539,7 @@ curl -u admin:PASS --upload-file cockroachdb-statefulset.yaml https://mn.alefba2
 **دستورات:**
 
 ```bash
-# روی سرور registry (Free internet)
+# روی سرور هلند با اینترنت آزاد (Download Source)
 nerdctl pull docker.io/confluentinc/cp-kafka:7.6.0
 nerdctl pull docker.io/confluentinc/cp-zookeeper:7.6.0
 nerdctl pull quay.io/strimzi/kafka:0.40.0-kafka-3.6.0
@@ -881,9 +884,10 @@ nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.8.0
 
 ```bash
 #!/bin/bash
-# روی سرور مبدأ با دیسک محدود (Download Source)
-# این سرور فقط pull/tag/push انجام می‌دهد؛ سرور Registry و Nexus فضای دیسک کافی دارند.
+# روی سرور هلند با اینترنت آزاد (Download Source)
+# این سرور فقط pull/tag/push انجام می‌دهد؛ سرور Registry و Nexus در ایران (rr.alefba2.ir و mn.alefba2.ir) فضای دیسک کافی دارند.
 # اسکریپت برای pull و push تمام images با تمیزکاری دوره‌ای دیسک
+# تمام images از سرور هلند pull شده و به registry سرور ایران (rr.alefba2.ir) push می‌شوند
 
 REGISTRY="rr.alefba2.ir"
 REGISTRY_USER="admin"
@@ -937,14 +941,15 @@ pull_tag_push "registry.k8s.io/coredns/coredns:v1.11.1" "$REGISTRY/k8s/coredns:v
 pull_tag_push "registry.k8s.io/pause:3.10" "$REGISTRY/k8s/pause:3.10"
 
 # Phase 2: Calico
-pull_tag_push "docker.io/calico/node:v3.27.0" "$REGISTRY/calico/node:v3.27.0"
-pull_tag_push "docker.io/calico/cni:v3.27.0" "$REGISTRY/calico/cni:v3.27.0"
-pull_tag_push "docker.io/calico/kube-controllers:v3.27.0" "$REGISTRY/calico/kube-controllers:v3.27.0"
-pull_tag_push "docker.io/calico/pod2daemon-flexvol:v3.27.0" "$REGISTRY/calico/pod2daemon-flexvol:v3.27.0"
-pull_tag_push "docker.io/calico/csi:v3.27.0" "$REGISTRY/calico/csi:v3.27.0"
-pull_tag_push "docker.io/calico/typha:v3.27.0" "$REGISTRY/calico/typha:v3.27.0"
-pull_tag_push "docker.io/calico/apiserver:v3.27.0" "$REGISTRY/calico/apiserver:v3.27.0"
-pull_tag_push "docker.io/tigera/operator:v1.33.2" "$REGISTRY/tigera/operator:v1.33.2"
+pull_tag_push "quay.io/tigera/operator:v1.40.3" "$REGISTRY/tigera/operator:v1.40.3"
+pull_tag_push "quay.io/calico/node:v3.31.3" "$REGISTRY/quay/calico/node:v3.31.3"
+pull_tag_push "quay.io/calico/cni:v3.31.3" "$REGISTRY/quay/calico/cni:v3.31.3"
+pull_tag_push "quay.io/calico/kube-controllers:v3.31.3" "$REGISTRY/quay/calico/kube-controllers:v3.31.3"
+pull_tag_push "quay.io/calico/pod2daemon-flexvol:v3.31.3" "$REGISTRY/quay/calico/pod2daemon-flexvol:v3.31.3"
+pull_tag_push "quay.io/calico/csi:v3.31.3" "$REGISTRY/quay/calico/csi:v3.31.3"
+pull_tag_push "quay.io/calico/typha:v3.31.3" "$REGISTRY/quay/calico/typha:v3.31.3"
+pull_tag_push "quay.io/calico/apiserver:v3.31.3" "$REGISTRY/quay/calico/apiserver:v3.31.3"
+pull_tag_push "quay.io/calico/node-driver-registrar:v3.31.3" "$REGISTRY/quay/calico/node-driver-registrar:v3.31.3"
 
 # Phase 3: Core Add-ons
 pull_tag_push "registry.k8s.io/metrics-server/metrics-server:v0.7.0" "$REGISTRY/k8s/metrics-server:v0.7.0"
@@ -954,6 +959,7 @@ pull_tag_push "quay.io/jetstack/cert-manager-controller:v1.14.4" "$REGISTRY/jets
 pull_tag_push "quay.io/jetstack/cert-manager-webhook:v1.14.4" "$REGISTRY/jetstack/cert-manager-webhook:v1.14.4"
 pull_tag_push "quay.io/jetstack/cert-manager-cainjector:v1.14.4" "$REGISTRY/jetstack/cert-manager-cainjector:v1.14.4"
 pull_tag_push "quay.io/jetstack/cert-manager-ctl:v1.14.4" "$REGISTRY/jetstack/cert-manager-ctl:v1.14.4"
+pull_tag_push "quay.io/jetstack/cert-manager-acmesolver:v1.14.4" "$REGISTRY/jetstack/cert-manager-acmesolver:v1.14.4"
 # CSI Drivers (برای StorageClass)
 pull_tag_push "registry.k8s.io/sig-storage/snapshot-controller:v6.3.2" "$REGISTRY/k8s/snapshot-controller:v6.3.2"
 pull_tag_push "registry.k8s.io/sig-storage/csi-provisioner:v4.0.0" "$REGISTRY/k8s/csi-provisioner:v4.0.0"
@@ -1015,6 +1021,9 @@ pull_tag_push "docker.io/library/node:20-slim" "$REGISTRY/library/node:20-slim"
 pull_tag_push "docker.io/library/nginx:1.27-alpine" "$REGISTRY/library/nginx:1.27-alpine"
 pull_tag_push "docker.io/library/busybox:1.36" "$REGISTRY/library/busybox:1.36"
 pull_tag_push "docker.io/library/alpine:3.19" "$REGISTRY/library/alpine:3.19"
+pull_tag_push "docker.io/library/ubuntu:22.04" "$REGISTRY/library/ubuntu:22.04"
+pull_tag_push "docker.io/library/debian:12-slim" "$REGISTRY/library/debian:12-slim"
+pull_tag_push "docker.io/alpine/helm:3.15.3" "$REGISTRY/alpine/helm:3.15.3"
 
 # Phase 10: CI/CD
 pull_tag_push "quay.io/argoproj/argocd:v2.10.4" "$REGISTRY/argoproj/argocd:v2.10.4"
@@ -1023,6 +1032,8 @@ pull_tag_push "quay.io/argoproj/argocd-applicationset:v0.9.0" "$REGISTRY/argopro
 pull_tag_push "quay.io/argoproj/argocd-image-updater:v0.12.3" "$REGISTRY/argoproj/argocd-image-updater:v0.12.3"
 pull_tag_push "quay.io/argoproj/argocd-notifications:v2.10.4" "$REGISTRY/argoproj/argocd-notifications:v2.10.4"
 pull_tag_push "quay.io/argoproj/argocd-rollouts:v2.10.4" "$REGISTRY/argoproj/argocd-rollouts:v2.10.4"
+pull_tag_push "quay.io/argoproj/notifications-controller:v1.5.0" "$REGISTRY/argoproj/notifications-controller:v1.5.0"
+pull_tag_push "quay.io/argoproj/notifications-bot:v1.5.0" "$REGISTRY/argoproj/notifications-bot:v1.5.0"
 pull_tag_push "docker.io/codecentric/spring-boot-admin:2.11.0" "$REGISTRY/codecentric/spring-boot-admin:2.11.0"
 
 # Phase 11: Backup
@@ -1030,6 +1041,18 @@ pull_tag_push "docker.io/velero/velero:v1.13.0" "$REGISTRY/velero/velero:v1.13.0
 pull_tag_push "docker.io/velero/velero-plugin-for-aws:v1.9.0" "$REGISTRY/velero/velero-plugin-for-aws:v1.9.0"
 pull_tag_push "docker.io/velero/velero-plugin-for-gcp:v1.9.0" "$REGISTRY/velero/velero-plugin-for-gcp:v1.9.0"
 pull_tag_push "docker.io/velero/velero-plugin-for-csi:v0.7.0" "$REGISTRY/velero/velero-plugin-for-csi:v0.7.0"
+# Kubernetes Control Plane - Additional versions for upgrade scenarios
+pull_tag_push "registry.k8s.io/kube-apiserver:v1.29.6" "$REGISTRY/k8s/kube-apiserver:v1.29.6"
+pull_tag_push "registry.k8s.io/kube-controller-manager:v1.29.6" "$REGISTRY/k8s/kube-controller-manager:v1.29.6"
+pull_tag_push "registry.k8s.io/kube-scheduler:v1.29.6" "$REGISTRY/k8s/kube-scheduler:v1.29.6"
+pull_tag_push "registry.k8s.io/kube-proxy:v1.29.6" "$REGISTRY/k8s/kube-proxy:v1.29.6"
+# DNS & Network Utilities
+pull_tag_push "registry.k8s.io/e2e-test-images/dnsutils:1.3" "$REGISTRY/k8s/dnsutils:1.3"
+pull_tag_push "docker.io/praqma/network-multitool:latest" "$REGISTRY/praqma/network-multitool:latest"
+# Storage - NFS Provisioner
+pull_tag_push "registry.k8s.io/sig-storage/nfs-subdir-external-provisioner:v4.0.2" "$REGISTRY/k8s/nfs-subdir-external-provisioner:v4.0.2"
+# Security - Trivy CLI
+pull_tag_push "docker.io/aquasec/trivy:0.50.1" "$REGISTRY/aquasec/trivy:0.50.1"
 
 echo "✓ All images pushed successfully!"
 ```
@@ -1040,8 +1063,8 @@ echo "✓ All images pushed successfully!"
 
 ```bash
 #!/bin/bash
-# روی Management Node
-# اسکریپت برای pull و push Helm charts
+# روی Management Node (یا سرور هلند با اینترنت آزاد)
+# اسکریپت برای pull و push Helm charts به Nexus سرور ایران (mn.alefba2.ir)
 
 NEXUS_URL="https://mn.alefba2.ir/repository/helm-charts"
 NEXUS_USER="k8s-reader"
@@ -1075,7 +1098,7 @@ pull_package_push() {
 }
 
 # Phase 2: Calico
-pull_package_push "projectcalico" "https://docs.tigera.io/calico/charts" "tigera-operator" "v1.33.2"
+pull_package_push "projectcalico" "https://docs.tigera.io/calico/charts" "tigera-operator" "v3.31.3"
 
 # Phase 3: Core Add-ons
 pull_package_push "ingress-nginx" "https://kubernetes.github.io/ingress-nginx" "ingress-nginx" "4.10.0"
@@ -1211,20 +1234,21 @@ echo "✓ All Helm charts pushed successfully!"
 
 ### Phase 3: Core Add-ons
 
-| #  | Image Name                           | Version               | Source Registry | Target Registry                                                        | Size (approx) |
-|----|--------------------------------------|-----------------------|-----------------|------------------------------------------------------------------------|---------------|
-| 18 | `metrics-server`                     | `v0.7.0`              | registry.k8s.io | `rr.alefba2.ir/k8s/metrics-server:v0.7.0`                              | ~60 MB        |
-| 19 | `ingress-nginx/controller`           | `v1.10.1`             | registry.k8s.io | `rr.alefba2.ir/ingress-nginx/controller:v1.10.1`                       | ~200 MB       |
-| 20 | `ingress-nginx/kube-webhook-certgen` | `v20240417-8b53cabe0` | registry.k8s.io | `rr.alefba2.ir/ingress-nginx/kube-webhook-certgen:v20240417-8b53cabe0` | ~50 MB        |
-| 21 | `cert-manager-controller`            | `v1.14.4`             | quay.io         | `rr.alefba2.ir/jetstack/cert-manager-controller:v1.14.4`               | ~150 MB       |
-| 22 | `cert-manager-webhook`               | `v1.14.4`             | quay.io         | `rr.alefba2.ir/jetstack/cert-manager-webhook:v1.14.4`                  | ~100 MB       |
-| 23 | `cert-manager-cainjector`            | `v1.14.4`             | quay.io         | `rr.alefba2.ir/jetstack/cert-manager-cainjector:v1.14.4`               | ~100 MB       |
-| 24 | `cert-manager-ctl`                   | `v1.14.4`             | quay.io         | `rr.alefba2.ir/jetstack/cert-manager-ctl:v1.14.4`                      | ~50 MB        |
-| 25 | `snapshot-controller`                | `v6.3.2`              | registry.k8s.io | `rr.alefba2.ir/k8s/snapshot-controller:v6.3.2`                         | ~50 MB        |
-| 26 | `csi-provisioner`                    | `v4.0.0`              | registry.k8s.io | `rr.alefba2.ir/k8s/csi-provisioner:v4.0.0`                             | ~50 MB        |
-| 27 | `csi-attacher`                       | `v4.5.0`              | registry.k8s.io | `rr.alefba2.ir/k8s/csi-attacher:v4.5.0`                                | ~50 MB        |
-| 28 | `csi-resizer`                        | `v1.10.0`             | registry.k8s.io | `rr.alefba2.ir/k8s/csi-resizer:v1.10.0`                                | ~50 MB        |
-| 29 | `csi-node-driver-registrar`          | `v2.11.0`             | registry.k8s.io | `rr.alefba2.ir/k8s/csi-node-driver-registrar:v2.11.0`                  | ~30 MB        |
+| #   | Image Name                           | Version               | Source Registry | Target Registry                                                        | Size (approx) |
+|-----|--------------------------------------|-----------------------|-----------------|------------------------------------------------------------------------|---------------|
+| 18  | `metrics-server`                     | `v0.7.0`              | registry.k8s.io | `rr.alefba2.ir/k8s/metrics-server:v0.7.0`                              | ~60 MB        |
+| 19  | `ingress-nginx/controller`           | `v1.10.1`             | registry.k8s.io | `rr.alefba2.ir/ingress-nginx/controller:v1.10.1`                       | ~200 MB       |
+| 20  | `ingress-nginx/kube-webhook-certgen` | `v20240417-8b53cabe0` | registry.k8s.io | `rr.alefba2.ir/ingress-nginx/kube-webhook-certgen:v20240417-8b53cabe0` | ~50 MB        |
+| 21  | `cert-manager-controller`            | `v1.14.4`             | quay.io         | `rr.alefba2.ir/jetstack/cert-manager-controller:v1.14.4`               | ~150 MB       |
+| 22  | `cert-manager-webhook`               | `v1.14.4`             | quay.io         | `rr.alefba2.ir/jetstack/cert-manager-webhook:v1.14.4`                  | ~100 MB       |
+| 23  | `cert-manager-cainjector`            | `v1.14.4`             | quay.io         | `rr.alefba2.ir/jetstack/cert-manager-cainjector:v1.14.4`               | ~100 MB       |
+| 24  | `cert-manager-ctl`                   | `v1.14.4`             | quay.io         | `rr.alefba2.ir/jetstack/cert-manager-ctl:v1.14.4`                      | ~50 MB        |
+| 24a | `cert-manager-acmesolver`            | `v1.14.4`             | quay.io         | `rr.alefba2.ir/jetstack/cert-manager-acmesolver:v1.14.4`               | ~50 MB        |
+| 25  | `snapshot-controller`                | `v6.3.2`              | registry.k8s.io | `rr.alefba2.ir/k8s/snapshot-controller:v6.3.2`                         | ~50 MB        |
+| 26  | `csi-provisioner`                    | `v4.0.0`              | registry.k8s.io | `rr.alefba2.ir/k8s/csi-provisioner:v4.0.0`                             | ~50 MB        |
+| 27  | `csi-attacher`                       | `v4.5.0`              | registry.k8s.io | `rr.alefba2.ir/k8s/csi-attacher:v4.5.0`                                | ~50 MB        |
+| 28  | `csi-resizer`                        | `v1.10.0`             | registry.k8s.io | `rr.alefba2.ir/k8s/csi-resizer:v1.10.0`                                | ~50 MB        |
+| 29  | `csi-node-driver-registrar`          | `v2.11.0`             | registry.k8s.io | `rr.alefba2.ir/k8s/csi-node-driver-registrar:v2.11.0`                  | ~30 MB        |
 
 ### Phase 4: Monitoring Stack
 
@@ -1299,15 +1323,17 @@ echo "✓ All Helm charts pushed successfully!"
 
 ### Phase 10: CI/CD
 
-| #  | Image Name                       | Version   | Source Registry | Target Registry                                       | Size (approx) |
-|----|----------------------------------|-----------|-----------------|-------------------------------------------------------|---------------|
-| 71 | `argoproj/argocd`                | `v2.10.4` | quay.io         | `rr.alefba2.ir/argoproj/argocd:v2.10.4`               | ~200 MB       |
-| 72 | `argoproj/argocd-repo-server`    | `v2.10.4` | quay.io         | `rr.alefba2.ir/argoproj/argocd-repo-server:v2.10.4`   | ~150 MB       |
-| 73 | `argoproj/argocd-applicationset` | `v0.9.0`  | quay.io         | `rr.alefba2.ir/argoproj/argocd-applicationset:v0.9.0` | ~100 MB       |
-| 74 | `argoproj/argocd-image-updater`  | `v0.12.3` | quay.io         | `rr.alefba2.ir/argoproj/argocd-image-updater:v0.12.3` | ~80 MB        |
-| 75 | `argoproj/argocd-notifications`  | `v2.10.4` | quay.io         | `rr.alefba2.ir/argoproj/argocd-notifications:v2.10.4` | ~100 MB       |
-| 76 | `argoproj/argocd-rollouts`       | `v2.10.4` | quay.io         | `rr.alefba2.ir/argoproj/argocd-rollouts:v2.10.4`      | ~150 MB       |
-| 77 | `spring-boot-admin`              | `2.11.0`  | docker.io       | `rr.alefba2.ir/codecentric/spring-boot-admin:2.11.0`  | ~200 MB       |
+| #   | Image Name                        | Version   | Source Registry | Target Registry                                          | Size (approx) |
+|-----|-----------------------------------|-----------|-----------------|----------------------------------------------------------|---------------|
+| 71  | `argoproj/argocd`                 | `v2.10.4` | quay.io         | `rr.alefba2.ir/argoproj/argocd:v2.10.4`                  | ~200 MB       |
+| 72  | `argoproj/argocd-repo-server`     | `v2.10.4` | quay.io         | `rr.alefba2.ir/argoproj/argocd-repo-server:v2.10.4`      | ~150 MB       |
+| 73  | `argoproj/argocd-applicationset`  | `v0.9.0`  | quay.io         | `rr.alefba2.ir/argoproj/argocd-applicationset:v0.9.0`    | ~100 MB       |
+| 74  | `argoproj/argocd-image-updater`   | `v0.12.3` | quay.io         | `rr.alefba2.ir/argoproj/argocd-image-updater:v0.12.3`    | ~80 MB        |
+| 75  | `argoproj/argocd-notifications`   | `v2.10.4` | quay.io         | `rr.alefba2.ir/argoproj/argocd-notifications:v2.10.4`    | ~100 MB       |
+| 76  | `argoproj/argocd-rollouts`        | `v2.10.4` | quay.io         | `rr.alefba2.ir/argoproj/argocd-rollouts:v2.10.4`         | ~150 MB       |
+| 77  | `spring-boot-admin`               | `2.11.0`  | docker.io       | `rr.alefba2.ir/codecentric/spring-boot-admin:2.11.0`     | ~200 MB       |
+| 77a | `argocd-notifications-controller` | `v1.5.0`  | quay.io         | `rr.alefba2.ir/argoproj/notifications-controller:v1.5.0` | ~100 MB       |
+| 77b | `argocd-notifications-bot`        | `v1.5.0`  | quay.io         | `rr.alefba2.ir/argoproj/notifications-bot:v1.5.0`        | ~50 MB        |
 
 ### Phase 11: Backup
 
@@ -1328,7 +1354,7 @@ echo "✓ All Helm charts pushed successfully!"
 
 | #  | Chart Name              | Repository                                            | Version   | Chart Size | Push Command          |
 |----|-------------------------|-------------------------------------------------------|-----------|------------|-----------------------|
-| 1  | `tigera-operator`       | `https://docs.tigera.io/calico/charts`                | `v1.33.2` | ~500 KB    | Push to `helm-charts` |
+| 1  | `tigera-operator`       | `https://docs.tigera.io/calico/charts`                | `v3.31.3` | ~500 KB    | Push to `helm-charts` |
 | 2  | `ingress-nginx`         | `https://kubernetes.github.io/ingress-nginx`          | `4.10.0`  | ~200 KB    | Push to `helm-charts` |
 | 3  | `cert-manager`          | `https://charts.jetstack.io`                          | `v1.14.4` | ~300 KB    | Push to `helm-charts` |
 | 4  | `kube-prometheus-stack` | `https://prometheus-community.github.io/helm-charts`  | `59.0.0`  | ~1 MB      | Push to `helm-charts` |
@@ -1356,7 +1382,7 @@ echo "✓ All Helm charts pushed successfully!"
 فایل کامل اسکریپت در بخش قبلی آمده است. برای استفاده:
 
 ```bash
-# روی سرور registry (Free internet)
+# روی سرور هلند با اینترنت آزاد (Download Source)
 chmod +x pull-push-all-images.sh
 ./pull-push-all-images.sh
 ```
@@ -1367,8 +1393,8 @@ chmod +x pull-push-all-images.sh
 
 ```bash
 #!/bin/bash
-# روی Management Node
-# اسکریپت کامل برای pull و push Helm charts
+# روی Management Node (یا سرور هلند با اینترنت آزاد)
+# اسکریپت کامل برای pull و push Helm charts به Nexus سرور ایران (mn.alefba2.ir)
 
 NEXUS_URL="https://mn.alefba2.ir/repository/helm-charts"
 NEXUS_USER="k8s-reader"
@@ -1419,7 +1445,7 @@ pull_package_push() {
 }
 
 # Phase 2: CNI
-pull_package_push "projectcalico" "https://docs.tigera.io/calico/charts" "tigera-operator" "v1.33.2"
+pull_package_push "projectcalico" "https://docs.tigera.io/calico/charts" "tigera-operator" "v3.31.3"
 
 # Phase 3: Core Add-ons
 pull_package_push "ingress-nginx" "https://kubernetes.github.io/ingress-nginx" "ingress-nginx" "4.10.0"
