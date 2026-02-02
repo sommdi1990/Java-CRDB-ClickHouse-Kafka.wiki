@@ -92,7 +92,7 @@ nerdctl pull registry.k8s.io/kube-scheduler:v1.32.1
 nerdctl pull registry.k8s.io/kube-proxy:v1.32.1
 nerdctl pull registry.k8s.io/etcd:3.5.15-0
 nerdctl pull registry.k8s.io/coredns/coredns:v1.11.3
-nerdctl pull registry.k8s.io/pause:3.11
+nerdctl pull registry.k8s.io/pause:3.10.1
 
 # Tag برای registry محلی (سرور ایران)
 nerdctl tag registry.k8s.io/kube-apiserver:v1.32.1 rr.alefba2.ir/k8s/kube-apiserver:v1.32.1
@@ -101,7 +101,7 @@ nerdctl tag registry.k8s.io/kube-scheduler:v1.32.1 rr.alefba2.ir/k8s/kube-schedu
 nerdctl tag registry.k8s.io/kube-proxy:v1.32.1 rr.alefba2.ir/k8s/kube-proxy:v1.32.1
 nerdctl tag registry.k8s.io/etcd:3.5.15-0 rr.alefba2.ir/k8s/etcd:3.5.15-0
 nerdctl tag registry.k8s.io/coredns/coredns:v1.11.3 rr.alefba2.ir/k8s/coredns:v1.11.3
-nerdctl tag registry.k8s.io/pause:3.11 rr.alefba2.ir/k8s/pause:3.11
+nerdctl tag registry.k8s.io/pause:3.10.1 rr.alefba2.ir/k8s/pause:3.10.1
 
 # Push به registry سرور ایران
 nerdctl push rr.alefba2.ir/k8s/kube-apiserver:v1.32.1
@@ -110,7 +110,7 @@ nerdctl push rr.alefba2.ir/k8s/kube-scheduler:v1.32.1
 nerdctl push rr.alefba2.ir/k8s/kube-proxy:v1.32.1
 nerdctl push rr.alefba2.ir/k8s/etcd:3.5.15-0
 nerdctl push rr.alefba2.ir/k8s/coredns:v1.11.3
-nerdctl push rr.alefba2.ir/k8s/pause:3.11
+nerdctl push rr.alefba2.ir/k8s/pause:3.10.1
 ```
 
 **استفاده در kubeadm:**
@@ -372,7 +372,7 @@ curl -u k8s-reader -T ./index.yaml https://mn.alefba2.ir/repository/helm-charts/
 | `prometheus/alertmanager`                        | `v0.30.1` | quay.io         | `quay.io/prometheus/alertmanager:v0.30.1`                        | `nerdctl push rr.alefba2.ir/prometheus/alertmanager:v0.30.1`                        |
 | `prometheus/node-exporter`                       | `v1.10.2` | quay.io         | `quay.io/prometheus/node-exporter:v1.10.2`                       | `nerdctl push rr.alefba2.ir/prometheus/node-exporter:v1.10.2`                       |
 | `prometheus/pushgateway`                         | `v1.11.2` | quay.io         | `quay.io/prometheus/pushgateway:v1.11.2`                         | `nerdctl push rr.alefba2.ir/prometheus/pushgateway:v1.11.2`                         |
-| `grafana/grafana`                                | `10.4.2`  | docker.io       | `docker.io/grafana/grafana:10.4.2`                               | `nerdctl push rr.alefba2.ir/grafana/grafana:10.4.2`                                 |
+| `grafana/grafana`                                | `12.3`    | docker.io       | `docker.io/grafana/grafana:12.3`                                 | `nerdctl push rr.alefba2.ir/grafana/grafana:12.3`                                   |
 | `kube-state-metrics/kube-state-metrics`          | `v2.16.0` | registry.k8s.io | `registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.16.0`  | `nerdctl push rr.alefba2.ir/k8s/kube-state-metrics:v2.16.0`                         |
 | `prometheus-operator/prometheus-operator`        | `v0.88.1` | quay.io         | `quay.io/prometheus-operator/prometheus-operator:v0.88.1`        | `nerdctl push rr.alefba2.ir/prometheus-operator/prometheus-operator:v0.88.1`        |
 | `prometheus-operator/prometheus-config-reloader` | `v0.88.1` | quay.io         | `quay.io/prometheus-operator/prometheus-config-reloader:v0.88.1` | `nerdctl push rr.alefba2.ir/prometheus-operator/prometheus-config-reloader:v0.88.1` |
@@ -387,33 +387,33 @@ curl -u k8s-reader -T ./index.yaml https://mn.alefba2.ir/repository/helm-charts/
 
 ```bash
 # روی سرور هلند با اینترنت آزاد (Download Source)
-docker pull quay.io/prometheus/prometheus:v3.9.1
-docker pull quay.io/prometheus/alertmanager:v0.30.1
-docker pull quay.io/prometheus/node-exporter:v1.10.2
-docker pull quay.io/prometheus/pushgateway:v1.11.2
-docker pull docker.io/grafana/grafana:10.4.2
-docker pull registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.16.0
-docker pull quay.io/prometheus-operator/prometheus-operator:v0.88.1
-docker pull quay.io/prometheus-operator/prometheus-config-reloader:v0.88.1
+nerdctl pull quay.io/prometheus/prometheus:v3.9.1
+nerdctl pull quay.io/prometheus/alertmanager:v0.30.1
+nerdctl pull quay.io/prometheus/node-exporter:v1.10.2
+nerdctl pull quay.io/prometheus/pushgateway:v1.11.2
+nerdctl pull docker.io/grafana/grafana:12.3
+nerdctl pull registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.16.0
+nerdctl pull quay.io/prometheus-operator/prometheus-operator:v0.88.1
+nerdctl pull quay.io/prometheus-operator/prometheus-config-reloader:v0.88.1
 
 # Tag و Push
-docker tag quay.io/prometheus/prometheus:v3.9.1 rr.alefba2.ir/prometheus-stack/prometheus:v3.9.1
-docker tag quay.io/prometheus/alertmanager:v0.30.1 rr.alefba2.ir/prometheus-stack/alertmanager:v0.30.1
-docker tag quay.io/prometheus/node-exporter:v1.10.2 rr.alefba2.ir/prometheus-stack/node-exporter:v1.10.2
-docker tag quay.io/prometheus/pushgateway:v1.11.2 rr.alefba2.ir/prometheus-stack/pushgateway:v1.11.2
-docker tag docker.io/grafana/grafana:10.4.2 rr.alefba2.ir/prometheus-stack/grafana:10.4.2
-docker tag registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.16.0 rr.alefba2.ir/prometheus-stack/kube-state-metrics:v2.16.0
-docker tag quay.io/prometheus-operator/prometheus-operator:v0.88.1 rr.alefba2.ir/prometheus-stack/prometheus-operator:v0.88.1
-docker tag quay.io/prometheus-operator/prometheus-config-reloader:v0.88.1 rr.alefba2.ir/prometheus-stack/prometheus-config-reloader:v0.88.1
+nerdctl tag quay.io/prometheus/prometheus:v3.9.1 rr.alefba2.ir/prometheus-stack/prometheus:v3.9.1
+nerdctl tag quay.io/prometheus/alertmanager:v0.30.1 rr.alefba2.ir/prometheus-stack/alertmanager:v0.30.1
+nerdctl tag quay.io/prometheus/node-exporter:v1.10.2 rr.alefba2.ir/prometheus-stack/node-exporter:v1.10.2
+nerdctl tag quay.io/prometheus/pushgateway:v1.11.2 rr.alefba2.ir/prometheus-stack/pushgateway:v1.11.2
+nerdctl tag docker.io/grafana/grafana:12.3 rr.alefba2.ir/prometheus-stack/grafana:12.3
+nerdctl tag registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.16.0 rr.alefba2.ir/prometheus-stack/kube-state-metrics:v2.16.0
+nerdctl tag quay.io/prometheus-operator/prometheus-operator:v0.88.1 rr.alefba2.ir/prometheus-stack/prometheus-operator:v0.88.1
+nerdctl tag quay.io/prometheus-operator/prometheus-config-reloader:v0.88.1 rr.alefba2.ir/prometheus-stack/prometheus-config-reloader:v0.88.1
 
-docker push rr.alefba2.ir/prometheus-stack/prometheus:v3.9.1
-docker push rr.alefba2.ir/prometheus-stack/alertmanager:v0.30.1
-docker push rr.alefba2.ir/prometheus-stack/node-exporter:v1.10.2
-docker push rr.alefba2.ir/prometheus-stack/pushgateway:v1.11.2
-docker push rr.alefba2.ir/prometheus-stack/grafana:10.4.2
-docker push rr.alefba2.ir/prometheus-stack/kube-state-metrics:v2.16.0
-docker push rr.alefba2.ir/prometheus-stack/prometheus-operator:v0.88.1
-docker push rr.alefba2.ir/prometheus-stack/prometheus-config-reloader:v0.88.1
+nerdctl push rr.alefba2.ir/prometheus-stack/prometheus:v3.9.1
+nerdctl push rr.alefba2.ir/prometheus-stack/alertmanager:v0.30.1
+nerdctl push rr.alefba2.ir/prometheus-stack/node-exporter:v1.10.2
+nerdctl push rr.alefba2.ir/prometheus-stack/pushgateway:v1.11.2
+nerdctl push rr.alefba2.ir/prometheus-stack/grafana:12.3
+nerdctl push rr.alefba2.ir/prometheus-stack/kube-state-metrics:v2.16.0
+nerdctl push rr.alefba2.ir/prometheus-stack/prometheus-operator:v0.88.1
+nerdctl push rr.alefba2.ir/prometheus-stack/prometheus-config-reloader:v0.88.1
 
 # Helm Chart
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
@@ -469,6 +469,65 @@ curl -u k8s-reader -T ./index.yaml https://mn.alefba2.ir/repository/helm-charts/
 | `tempo` | `https://grafana.github.io/helm-charts` | `1.6.0` | Push to Nexus `helm-charts` |
 
 ---
+
+```bash
+# 1. Loki Stack Images - Updated versions to match your stack
+# Pull images
+nerdctl pull docker.io/grafana/loki:2.9.3
+nerdctl pull docker.io/grafana/promtail:2.9.3
+
+# Tag images
+nerdctl tag docker.io/grafana/loki:2.9.3 rr.alefba2.ir/grafana/loki:2.9.3
+nerdctl tag docker.io/grafana/promtail:2.9.3 rr.alefba2.ir/grafana/promtail:2.9.3
+
+# Push images
+nerdctl push rr.alefba2.ir/grafana/loki:2.9.3
+nerdctl push rr.alefba2.ir/grafana/promtail:2.9.3
+
+# 2. Tempo Image - Updated version
+# Pull image
+nerdctl pull docker.io/grafana/tempo:2.3.1
+
+# Tag image
+nerdctl tag docker.io/grafana/tempo:2.3.1 rr.alefba2.ir/grafana/tempo:2.3.1
+
+# Push image
+nerdctl push rr.alefba2.ir/grafana/tempo:2.3.1
+
+# 3. Grafana Agent Image - Updated version
+# Pull image
+nerdctl pull docker.io/grafana/agent:v0.40.0
+
+# Tag image
+nerdctl tag docker.io/grafana/agent:v0.40.0 rr.alefba2.ir/grafana/agent:v0.40.0
+
+# Push image
+nerdctl push rr.alefba2.ir/grafana/agent:v0.40.0
+
+# 5. Helm Charts (unchanged)
+# Add repositories
+helm repo add grafana https://grafana.github.io/helm-charts
+helm repo update
+
+# Pull Loki Stack chart
+helm pull grafana/loki-stack --version 2.10.2
+# Push to Nexus helm-charts repository
+
+# Pull Tempo chart
+helm pull grafana/tempo --version 1.6.0
+# Push to Nexus helm-charts repository
+
+# 6. Verification commands
+# List all grafana images
+nerdctl images | grep -E "(grafana|loki|promtail|tempo|agent)"
+
+# List all prometheus images
+nerdctl images | grep -E "(prometheus|alertmanager|node-exporter|pushgateway|kube-state-metrics)"
+
+# List all tagged images for your registry
+nerdctl images | grep rr.alefba2.ir
+
+```
 
 ## Phase 5: Databases
 
@@ -992,7 +1051,7 @@ pull_tag_push "quay.io/prometheus/prometheus:v3.9.1" "$REGISTRY/prometheus/prome
 pull_tag_push "quay.io/prometheus/alertmanager:v0.30.1" "$REGISTRY/prometheus/alertmanager:v0.30.1"
 pull_tag_push "quay.io/prometheus/node-exporter:v1.10.2" "$REGISTRY/prometheus/node-exporter:v1.10.2"
 pull_tag_push "quay.io/prometheus/pushgateway:v1.11.2" "$REGISTRY/prometheus/pushgateway:v1.11.2"
-pull_tag_push "docker.io/grafana/grafana:10.4.2" "$REGISTRY/grafana/grafana:10.4.2"
+pull_tag_push "docker.io/grafana/grafana:12.3" "$REGISTRY/grafana/grafana:12.3"
 pull_tag_push "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.16.0" "$REGISTRY/k8s/kube-state-metrics:v2.16.0"
 pull_tag_push "quay.io/prometheus-operator/prometheus-operator:v0.88.1" "$REGISTRY/prometheus-operator/prometheus-operator:v0.88.1"
 pull_tag_push "quay.io/prometheus-operator/prometheus-config-reloader:v0.88.1" "$REGISTRY/prometheus-operator/prometheus-config-reloader:v0.88.1"
@@ -1278,7 +1337,7 @@ echo "✓ All Helm charts pushed successfully!"
 | 31 | `alertmanager`               | `v0.27.0` | quay.io         | `rr.alefba2.ir/prometheus/alertmanager:v0.30.1`                        | ~80 MB        |
 | 32 | `node-exporter`              | `v1.7.0`  | quay.io         | `rr.alefba2.ir/prometheus/node-exporter:v1.10.2`                       | ~30 MB        |
 | 33 | `pushgateway`                | `v1.7.0`  | quay.io         | `rr.alefba2.ir/prometheus/pushgateway:v1.11.2`                         | ~30 MB        |
-| 34 | `grafana`                    | `10.4.2`  | docker.io       | `rr.alefba2.ir/grafana/grafana:10.4.2`                                 | ~200 MB       |
+| 34 | `grafana`                    | `10.4.2`  | docker.io       | `rr.alefba2.ir/grafana/grafana:12.3`                                   | ~200 MB       |
 | 35 | `kube-state-metrics`         | `v2.10.1` | registry.k8s.io | `rr.alefba2.ir/k8s/kube-state-metrics:v2.16.0`                         | ~50 MB        |
 | 36 | `prometheus-operator`        | `v0.73.2` | quay.io         | `rr.alefba2.ir/prometheus-operator/prometheus-operator:v0.88.1`        | ~100 MB       |
 | 37 | `prometheus-config-reloader` | `v0.73.2` | quay.io         | `rr.alefba2.ir/prometheus-operator/prometheus-config-reloader:v0.88.1` | ~30 MB        |
