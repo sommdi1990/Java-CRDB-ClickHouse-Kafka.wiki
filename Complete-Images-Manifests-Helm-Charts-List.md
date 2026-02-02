@@ -426,10 +426,10 @@ curl -u k8s-reader -T ./index.yaml https://mn.alefba2.ir/repository/helm-charts/
 
 ### 4.2. Loki Stack
 
-| Image              | Version | Source    | Download Link                      | Push Command                                        |
-|--------------------|---------|-----------|------------------------------------|-----------------------------------------------------|
-| `grafana/loki`     | `2.9.3` | docker.io | `docker.io/grafana/loki:2.9.3`     | `nerdctl push rr.alefba2.ir/grafana/loki:2.9.3`     |
-| `grafana/promtail` | `2.9.3` | docker.io | `docker.io/grafana/promtail:2.9.3` | `nerdctl push rr.alefba2.ir/grafana/promtail:2.9.3` |
+| Image              | Version | Source    | Download Link                    | Push Command                                      |
+|--------------------|---------|-----------|----------------------------------|---------------------------------------------------|
+| `grafana/loki`     | `2.9.3` | docker.io | `docker.io/grafana/loki:3.6`     | `nerdctl push rr.alefba2.ir/grafana/loki:3.6`     |
+| `grafana/promtail` | `2.9.3` | docker.io | `docker.io/grafana/promtail:3.6` | `nerdctl push rr.alefba2.ir/grafana/promtail:3.6` |
 
 **Helm Chart:**
 
@@ -439,9 +439,9 @@ curl -u k8s-reader -T ./index.yaml https://mn.alefba2.ir/repository/helm-charts/
 
 ### 4.3. Tempo (Distributed Tracing)
 
-| Image           | Version | Source    | Download Link                   | Push Command                                     |
-|-----------------|---------|-----------|---------------------------------|--------------------------------------------------|
-| `grafana/tempo` | `2.3.1` | docker.io | `docker.io/grafana/tempo:2.3.1` | `nerdctl push rr.alefba2.ir/grafana/tempo:2.3.1` |
+| Image           | Version | Source    | Download Link                    | Push Command                                      |
+|-----------------|---------|-----------|----------------------------------|---------------------------------------------------|
+| `grafana/tempo` | `2.3.1` | docker.io | `docker.io/grafana/tempo:2.10.0` | `nerdctl push rr.alefba2.ir/grafana/tempo:2.10.0` |
 
 **Helm Chart:**
 
@@ -453,14 +453,14 @@ curl -u k8s-reader -T ./index.yaml https://mn.alefba2.ir/repository/helm-charts/
 
 | Image           | Version   | Source    | Download Link                     | Push Command                                       |
 |-----------------|-----------|-----------|-----------------------------------|----------------------------------------------------|
-| `grafana/agent` | `v0.40.0` | docker.io | `docker.io/grafana/agent:v0.40.0` | `nerdctl push rr.alefba2.ir/grafana/agent:v0.40.0` |
+| `grafana/agent` | `v0.40.0` | docker.io | `docker.io/grafana/agent:v0.44.7` | `nerdctl push rr.alefba2.ir/grafana/agent:v0.44.7` |
 
 **نکته:** Grafana Agent برای جمع‌آوری metrics و logs به صورت یکپارچه استفاده می‌شود. اختیاری است ولی برای آینده توصیه
 می‌شود.
 
-| Image           | Version | Source    | Download Link                   | Push Command                                     |
-|-----------------|---------|-----------|---------------------------------|--------------------------------------------------|
-| `grafana/tempo` | `2.3.1` | docker.io | `docker.io/grafana/tempo:2.3.1` | `nerdctl push rr.alefba2.ir/grafana/tempo:2.3.1` |
+| Image           | Version | Source    | Download Link                    | Push Command                                      |
+|-----------------|---------|-----------|----------------------------------|---------------------------------------------------|
+| `grafana/tempo` | `2.3.1` | docker.io | `docker.io/grafana/tempo:2.10.0` | `nerdctl push rr.alefba2.ir/grafana/tempo:2.10.0` |
 
 **Helm Chart:**
 
@@ -471,38 +471,38 @@ curl -u k8s-reader -T ./index.yaml https://mn.alefba2.ir/repository/helm-charts/
 ---
 
 ```bash
-# 1. Loki Stack Images - Updated versions to match your stack
+# 1. Loki Stack Imagess to match your stack
 # Pull images
-nerdctl pull docker.io/grafana/loki:2.9.3
-nerdctl pull docker.io/grafana/promtail:2.9.3
+docker pull docker.io/grafana/loki:3.6
+docker pull docker.io/grafana/promtail:3.6
 
 # Tag images
-nerdctl tag docker.io/grafana/loki:2.9.3 rr.alefba2.ir/grafana/loki:2.9.3
-nerdctl tag docker.io/grafana/promtail:2.9.3 rr.alefba2.ir/grafana/promtail:2.9.3
+docker tag docker.io/grafana/loki:3.6 rr.alefba2.ir/grafana/loki:3.6
+docker tag docker.io/grafana/promtail:3.6 rr.alefba2.ir/grafana/promtail:3.6
 
 # Push images
-nerdctl push rr.alefba2.ir/grafana/loki:2.9.3
-nerdctl push rr.alefba2.ir/grafana/promtail:2.9.3
+docker push rr.alefba2.ir/grafana/loki:3.6
+docker push rr.alefba2.ir/grafana/promtail:3.6
 
-# 2. Tempo Image - Updated version
+# 2. Tempo Image
 # Pull image
-nerdctl pull docker.io/grafana/tempo:2.3.1
+docker pull docker.io/grafana/tempo:2.10.0
 
 # Tag image
-nerdctl tag docker.io/grafana/tempo:2.3.1 rr.alefba2.ir/grafana/tempo:2.3.1
+docker tag docker.io/grafana/tempo:2.10.0 rr.alefba2.ir/grafana/tempo:2.10.0
 
 # Push image
-nerdctl push rr.alefba2.ir/grafana/tempo:2.3.1
+docker push rr.alefba2.ir/grafana/tempo:2.10.0
 
-# 3. Grafana Agent Image - Updated version
+# 3. Grafana Agent Image
 # Pull image
-nerdctl pull docker.io/grafana/agent:v0.40.0
+docker pull docker.io/grafana/agent:v0.44.7
 
 # Tag image
-nerdctl tag docker.io/grafana/agent:v0.40.0 rr.alefba2.ir/grafana/agent:v0.40.0
+docker tag docker.io/grafana/agent:v0.44.7 rr.alefba2.ir/grafana/agent:v0.44.7
 
 # Push image
-nerdctl push rr.alefba2.ir/grafana/agent:v0.40.0
+docker push rr.alefba2.ir/grafana/agent:v0.44.7
 
 # 5. Helm Charts (unchanged)
 # Add repositories
@@ -510,11 +510,11 @@ helm repo add grafana https://grafana.github.io/helm-charts
 helm repo update
 
 # Pull Loki Stack chart
-helm pull grafana/loki-stack --version 2.10.2
+helm pull grafana/loki --version 6.51.0
 # Push to Nexus helm-charts repository
 
 # Pull Tempo chart
-helm pull grafana/tempo --version 1.6.0
+helm pull grafana/tempo --version 1.24.4
 # Push to Nexus helm-charts repository
 
 # 6. Verification commands
@@ -1055,10 +1055,10 @@ pull_tag_push "docker.io/grafana/grafana:12.3" "$REGISTRY/grafana/grafana:12.3"
 pull_tag_push "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.16.0" "$REGISTRY/k8s/kube-state-metrics:v2.16.0"
 pull_tag_push "quay.io/prometheus-operator/prometheus-operator:v0.88.1" "$REGISTRY/prometheus-operator/prometheus-operator:v0.88.1"
 pull_tag_push "quay.io/prometheus-operator/prometheus-config-reloader:v0.88.1" "$REGISTRY/prometheus-operator/prometheus-config-reloader:v0.88.1"
-pull_tag_push "docker.io/grafana/loki:2.9.3" "$REGISTRY/grafana/loki:2.9.3"
-pull_tag_push "docker.io/grafana/promtail:2.9.3" "$REGISTRY/grafana/promtail:2.9.3"
-pull_tag_push "docker.io/grafana/tempo:2.3.1" "$REGISTRY/grafana/tempo:2.3.1"
-pull_tag_push "docker.io/grafana/agent:v0.40.0" "$REGISTRY/grafana/agent:v0.40.0"
+pull_tag_push "docker.io/grafana/loki:3.6" "$REGISTRY/grafana/loki:3.6"
+pull_tag_push "docker.io/grafana/promtail:3.6" "$REGISTRY/grafana/promtail:3.6"
+pull_tag_push "docker.io/grafana/tempo:2.10.0" "$REGISTRY/grafana/tempo:2.10.0"
+pull_tag_push "docker.io/grafana/agent:v0.44.7" "$REGISTRY/grafana/agent:v0.44.7"
 
 # Phase 5: Databases
 pull_tag_push "docker.io/cockroachdb/cockroach:v24.1.0" "$REGISTRY/cockroachdb/cockroach:v24.1.0"
@@ -1341,10 +1341,10 @@ echo "✓ All Helm charts pushed successfully!"
 | 35 | `kube-state-metrics`         | `v2.10.1` | registry.k8s.io | `rr.alefba2.ir/k8s/kube-state-metrics:v2.16.0`                         | ~50 MB        |
 | 36 | `prometheus-operator`        | `v0.73.2` | quay.io         | `rr.alefba2.ir/prometheus-operator/prometheus-operator:v0.88.1`        | ~100 MB       |
 | 37 | `prometheus-config-reloader` | `v0.73.2` | quay.io         | `rr.alefba2.ir/prometheus-operator/prometheus-config-reloader:v0.88.1` | ~30 MB        |
-| 38 | `loki`                       | `2.9.3`   | docker.io       | `rr.alefba2.ir/grafana/loki:2.9.3`                                     | ~150 MB       |
-| 39 | `promtail`                   | `2.9.3`   | docker.io       | `rr.alefba2.ir/grafana/promtail:2.9.3`                                 | ~80 MB        |
-| 40 | `tempo`                      | `2.3.1`   | docker.io       | `rr.alefba2.ir/grafana/tempo:2.3.1`                                    | ~100 MB       |
-| 41 | `grafana-agent`              | `v0.40.0` | docker.io       | `rr.alefba2.ir/grafana/agent:v0.40.0`                                  | ~100 MB       |
+| 38 | `loki`                       | `2.9.3`   | docker.io       | `rr.alefba2.ir/grafana/loki:3.6`                                       | ~150 MB       |
+| 39 | `promtail`                   | `2.9.3`   | docker.io       | `rr.alefba2.ir/grafana/promtail:3.6`                                   | ~80 MB        |
+| 40 | `tempo`                      | `2.3.1`   | docker.io       | `rr.alefba2.ir/grafana/tempo:2.10.0`                                   | ~100 MB       |
+| 41 | `grafana-agent`              | `v0.40.0` | docker.io       | `rr.alefba2.ir/grafana/agent:v0.44.7`                                  | ~100 MB       |
 
 ### Phase 5: Databases
 
