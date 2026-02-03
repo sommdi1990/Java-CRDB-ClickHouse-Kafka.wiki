@@ -533,9 +533,9 @@ nerdctl images | grep rr.alefba2.ir
 
 ### 5.1. CockroachDB
 
-| Image                   | Version   | Source    | Download Link                             | Push Command                                               |
-|-------------------------|-----------|-----------|-------------------------------------------|------------------------------------------------------------|
-| `cockroachdb/cockroach` | `v24.1.0` | docker.io | `docker.io/cockroachdb/cockroach:v24.1.0` | `nerdctl push rr.alefba2.ir/cockroachdb/cockroach:v24.1.0` |
+| Image                   | Version   | Source    | Download Link                              | Push Command                                                |
+|-------------------------|-----------|-----------|--------------------------------------------|-------------------------------------------------------------|
+| `cockroachdb/cockroach` | `v24.1.0` | docker.io | `docker.io/cockroachdb/cockroach:v24.3.25` | `nerdctl push rr.alefba2.ir/cockroachdb/cockroach:v24.3.25` |
 
 **Manifest:**
 
@@ -547,9 +547,9 @@ nerdctl images | grep rr.alefba2.ir
 
 ```bash
 # روی سرور هلند با اینترنت آزاد (Download Source)
-nerdctl pull docker.io/cockroachdb/cockroach:v24.1.0
-nerdctl tag docker.io/cockroachdb/cockroach:v24.1.0 rr.alefba2.ir/cockroachdb/cockroach:v24.1.0
-nerdctl push rr.alefba2.ir/cockroachdb/cockroach:v24.1.0
+nerdctl pull docker.io/cockroachdb/cockroach:v24.3.25
+nerdctl tag docker.io/cockroachdb/cockroach:v24.3.25 rr.alefba2.ir/cockroachdb/cockroach:v24.3.25
+nerdctl push rr.alefba2.ir/cockroachdb/cockroach:v24.3.25
 
 # ایجاد و push manifest
 # (استفاده از manifest از Phase 10 در Kubernetes-Implementation-Guide)
@@ -558,29 +558,45 @@ curl -u k8s-reader --upload-file cockroachdb-statefulset.yaml https://mn.alefba2
 
 ### 5.2. ClickHouse
 
-| Image                            | Version  | Source    | Download Link                                   | Push Command                                                     |
-|----------------------------------|----------|-----------|-------------------------------------------------|------------------------------------------------------------------|
-| `clickhouse/clickhouse-server`   | `24.1`   | docker.io | `docker.io/clickhouse/clickhouse-server:24.1`   | `nerdctl push rr.alefba2.ir/clickhouse/clickhouse-server:24.1`   |
-| `clickhouse/clickhouse-operator` | `0.25.0` | docker.io | `docker.io/altinity/clickhouse-operator:0.25.0` | `nerdctl push rr.alefba2.ir/altinity/clickhouse-operator:0.25.0` |
+| Image                            | Version   | Source    | Download Link                                    | Push Command                                                      |
+|----------------------------------|-----------|-----------|--------------------------------------------------|-------------------------------------------------------------------|
+| `clickhouse/clickhouse-server`   | `25.12.2` | docker.io | `docker.io/clickhouse/clickhouse-server:25.12.2` | `nerdctl push rr.alefba2.ir/clickhouse/clickhouse-server:25.12.2` |
+| `clickhouse/clickhouse-operator` | `0.26.0`  | docker.io | `docker.io/altinity/clickhouse-operator:0.26.0`  | `nerdctl push rr.alefba2.ir/altinity/clickhouse-operator:0.26.0`  |
 
 **Helm Chart:**
 
 | Chart                 | Repository                                        | Version  | Download/Push               |
 |-----------------------|---------------------------------------------------|----------|-----------------------------|
-| `clickhouse-operator` | `https://github.com/Altinity/clickhouse-operator` | `0.25.0` | Push to Nexus `helm-charts` |
+| `clickhouse-operator` | `https://github.com/Altinity/clickhouse-operator` | `0.26.0` | Push to Nexus `helm-charts` |
+
+```bash
+nerdctl pull clickhouse/clickhouse-server:25.12.5
+nerdctl tag clickhouse/clickhouse-server:25.12.5 rr.alefba2.ir/clickhouse/clickhouse-server:25.12.5
+nerdctl push rr.alefba2.ir/clickhouse/clickhouse-server:25.12.5
+
+nerdctl pull altinity/clickhouse-operator:0.26.0
+nerdctl tag altinity/clickhouse-operator:0.26.0 rr.alefba2.ir/clickhouse/clickhouse-operator:0.26.0
+nerdctl push rr.alefba2.ir/clickhouse/clickhouse-operator:0.26.0
+
+```
 
 ### 5.3. Redis
 
-| Image   | Version      | Source    | Download Link                        | Push Command                                          |
-|---------|--------------|-----------|--------------------------------------|-------------------------------------------------------|
-| `redis` | `7.2-alpine` | docker.io | `docker.io/library/redis:7.2-alpine` | `nerdctl push rr.alefba2.ir/library/redis:7.2-alpine` |
-| `redis` | `7.2`        | docker.io | `docker.io/library/redis:7.2`        | `nerdctl push rr.alefba2.ir/library/redis:7.2`        |
+| Image   | Version | Source    | Download Link                   | Push Command                                     |
+|---------|---------|-----------|---------------------------------|--------------------------------------------------|
+| `redis` | `8.4.0` | docker.io | `docker.io/library/redis:8.4.0` | `nerdctl push rr.alefba2.ir/library/redis:8.4.0` |
 
 **Helm Chart:**
 
 | Chart   | Repository                           | Version  | Download/Push               |
 |---------|--------------------------------------|----------|-----------------------------|
 | `redis` | `https://charts.bitnami.com/bitnami` | `19.1.0` | Push to Nexus `helm-charts` |
+
+```bash
+nerdctl pull redis:8.4.0
+nerdctl tag redis:8.4.0 rr.alefba2.ir/library/redis:8.4.0
+nerdctl push rr.alefba2.ir/library/redis:8.4.0
+```
 
 ---
 
@@ -590,8 +606,8 @@ curl -u k8s-reader --upload-file cockroachdb-statefulset.yaml https://mn.alefba2
 
 | Image                   | Version   | Source    | Download Link                             | Push Command                                               |
 |-------------------------|-----------|-----------|-------------------------------------------|------------------------------------------------------------|
-| `redpandadata/redpanda` | `v24.1.1` | docker.io | `docker.io/redpandadata/redpanda:v24.1.1` | `nerdctl push rr.alefba2.ir/redpandadata/redpanda:v24.1.1` |
-| `redpandadata/console`  | `v2.5.0`  | docker.io | `docker.io/redpandadata/console:v2.5.0`   | `nerdctl push rr.alefba2.ir/redpandadata/console:v2.5.0`   |
+| `redpandadata/redpanda` | `v24.1.1` | docker.io | `docker.io/redpandadata/redpanda:v25.3.6` | `nerdctl push rr.alefba2.ir/redpandadata/redpanda:v24.1.1` |
+| `redpandadata/console`  | `v3.5.1`  | docker.io | `docker.io/redpandadata/console:v3.5.1`   | `nerdctl push rr.alefba2.ir/redpandadata/console:v2.5.0`   |
 
 **Helm Chart:**
 
@@ -599,15 +615,26 @@ curl -u k8s-reader --upload-file cockroachdb-statefulset.yaml https://mn.alefba2
 |------------|-------------------------------|---------|-----------------------------|
 | `redpanda` | `https://charts.redpanda.com` | `4.0.0` | Push to Nexus `helm-charts` |
 
+```bash
+nerdctl pull redpandadata/redpanda:v25.3.6
+nerdctl pull redpandadata/console:v3.5.1
+
+nerdctl tag redpandadata/redpanda:v25.3.6 rr.alefba2.ir/redpandadata/redpanda:v25.3.6
+nerdctl tag redpandadata/console:v3.5.1 rr.alefba2.ir/redpandadata/console:v3.5.1
+
+nerdctl push rr.alefba2.ir/redpandadata/redpanda:v25.3.6
+nerdctl push rr.alefba2.ir/redpandadata/console:v3.5.1
+```
+
 ### 6.2. Apache Kafka (جایگزین - کامل)
 
 | Image                       | Version              | Source    | Download Link                               | Push Command                                                  |
 |-----------------------------|----------------------|-----------|---------------------------------------------|---------------------------------------------------------------|
-| `confluentinc/cp-kafka`     | `7.6.0`              | docker.io | `docker.io/confluentinc/cp-kafka:7.6.0`     | `nerdctl push rr.alefba2.ir/confluentinc/cp-kafka:7.6.0`      |
-| `confluentinc/cp-zookeeper` | `7.6.0`              | docker.io | `docker.io/confluentinc/cp-zookeeper:7.6.0` | `nerdctl push rr.alefba2.ir/confluentinc/cp-zookeeper:7.6.0`  |
-| `strimzi/kafka`             | `0.40.0-kafka-3.6.0` | quay.io   | `quay.io/strimzi/kafka:0.40.0-kafka-3.6.0`  | `nerdctl push rr.alefba2.ir/strimzi/kafka:0.40.0-kafka-3.6.0` |
-| `strimzi/operator`          | `0.40.0`             | quay.io   | `quay.io/strimzi/kafka-operator:0.40.0`     | `nerdctl push rr.alefba2.ir/strimzi/kafka-operator:0.40.0`    |
-| `danielqsj/kafka-exporter`  | `v1.8.0`             | docker.io | `docker.io/danielqsj/kafka-exporter:v1.8.0` | `nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.8.0`  |
+| `confluentinc/cp-kafka`     | `7.7.7`              | docker.io | `docker.io/confluentinc/cp-kafka:7.7.7`     | `nerdctl push rr.alefba2.ir/confluentinc/cp-kafka:7.7.7`      |
+| `confluentinc/cp-zookeeper` | `7.6.0`              | docker.io | `docker.io/confluentinc/cp-zookeeper:7.7.7` | `nerdctl push rr.alefba2.ir/confluentinc/cp-zookeeper:7.7.7`  |
+| `strimzi/kafka`             | `0.40.0-kafka-3.6.0` | quay.io   | `quay.io/strimzi/kafka:0.50.0-kafka-4.1.1`  | `nerdctl push rr.alefba2.ir/strimzi/kafka:0.50.0-kafka-4.1.1` |
+| `strimzi/operator`          | `0.40.0`             | quay.io   | `quay.io/strimzi/operator:0.50.0`           | `nerdctl push rr.alefba2.ir/strimzi/operator:0.50.0`          |
+| `danielqsj/kafka-exporter`  | `v1.8.0`             | docker.io | `docker.io/danielqsj/kafka-exporter:v1.9.0` | `nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.9.0`  |
 
 **Helm Chart:**
 
@@ -619,24 +646,24 @@ curl -u k8s-reader --upload-file cockroachdb-statefulset.yaml https://mn.alefba2
 
 ```bash
 # روی سرور هلند با اینترنت آزاد (Download Source)
-nerdctl pull docker.io/confluentinc/cp-kafka:7.6.0
-nerdctl pull docker.io/confluentinc/cp-zookeeper:7.6.0
-nerdctl pull quay.io/strimzi/kafka:0.40.0-kafka-3.6.0
-nerdctl pull quay.io/strimzi/kafka-operator:0.40.0
-nerdctl pull docker.io/danielqsj/kafka-exporter:v1.8.0
+nerdctl pull docker.io/confluentinc/cp-kafka:7.7.7
+nerdctl pull docker.io/confluentinc/cp-zookeeper:7.7.7
+nerdctl pull quay.io/strimzi/kafka:0.50.0-kafka-4.1.1
+nerdctl pull quay.io/strimzi/operator:0.50.0
+nerdctl pull docker.io/danielqsj/kafka-exporter:v1.9.0
 
 # Tag و Push
-nerdctl tag docker.io/confluentinc/cp-kafka:7.6.0 rr.alefba2.ir/confluentinc/cp-kafka:7.6.0
-nerdctl tag docker.io/confluentinc/cp-zookeeper:7.6.0 rr.alefba2.ir/confluentinc/cp-zookeeper:7.6.0
-nerdctl tag quay.io/strimzi/kafka:0.40.0-kafka-3.6.0 rr.alefba2.ir/strimzi/kafka:0.40.0-kafka-3.6.0
-nerdctl tag quay.io/strimzi/kafka-operator:0.40.0 rr.alefba2.ir/strimzi/kafka-operator:0.40.0
-nerdctl tag docker.io/danielqsj/kafka-exporter:v1.8.0 rr.alefba2.ir/danielqsj/kafka-exporter:v1.8.0
+nerdctl tag docker.io/confluentinc/cp-kafka:7.7.7 rr.alefba2.ir/confluentinc/cp-kafka:7.7.7
+nerdctl tag docker.io/confluentinc/cp-zookeeper:7.7.7 rr.alefba2.ir/confluentinc/cp-zookeeper:7.7.7
+nerdctl tag quay.io/strimzi/kafka:0.50.0-kafka-4.1.1 rr.alefba2.ir/strimzi/kafka:0.50.0-kafka-4.1.1
+nerdctl tag quay.io/strimzi/operator:0.50.0 rr.alefba2.ir/strimzi/operator:0.50.0
+nerdctl tag docker.io/danielqsj/kafka-exporter:v1.9.0 rr.alefba2.ir/danielqsj/kafka-exporter:v1.9.0
 
-nerdctl push rr.alefba2.ir/confluentinc/cp-kafka:7.6.0
-nerdctl push rr.alefba2.ir/confluentinc/cp-zookeeper:7.6.0
-nerdctl push rr.alefba2.ir/strimzi/kafka:0.40.0-kafka-3.6.0
-nerdctl push rr.alefba2.ir/strimzi/kafka-operator:0.40.0
-nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.8.0
+nerdctl push rr.alefba2.ir/confluentinc/cp-kafka:7.7.7
+nerdctl push rr.alefba2.ir/confluentinc/cp-zookeeper:7.7.7
+nerdctl push rr.alefba2.ir/strimzi/kafka:0.50.0-kafka-4.1.1
+nerdctl push rr.alefba2.ir/strimzi/operator:0.50.0
+nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.9.0
 ```
 
 ---
@@ -1061,7 +1088,7 @@ pull_tag_push "docker.io/grafana/tempo:2.10.0" "$REGISTRY/grafana/tempo:2.10.0"
 pull_tag_push "docker.io/grafana/agent:v0.44.7" "$REGISTRY/grafana/agent:v0.44.7"
 
 # Phase 5: Databases
-pull_tag_push "docker.io/cockroachdb/cockroach:v24.1.0" "$REGISTRY/cockroachdb/cockroach:v24.1.0"
+pull_tag_push "docker.io/cockroachdb/cockroach:v24.3.25" "$REGISTRY/cockroachdb/cockroach:v24.3.25"
 pull_tag_push "docker.io/clickhouse/clickhouse-server:24.1" "$REGISTRY/clickhouse/clickhouse-server:24.1"
 pull_tag_push "docker.io/altinity/clickhouse-operator:0.25.0" "$REGISTRY/altinity/clickhouse-operator:0.25.0"
 pull_tag_push "docker.io/library/redis:7.2-alpine" "$REGISTRY/library/redis:7.2-alpine"
@@ -1350,7 +1377,7 @@ echo "✓ All Helm charts pushed successfully!"
 
 | #  | Image Name                     | Version      | Source Registry | Target Registry                                     | Size (approx) |
 |----|--------------------------------|--------------|-----------------|-----------------------------------------------------|---------------|
-| 42 | `cockroachdb/cockroach`        | `v24.1.0`    | docker.io       | `rr.alefba2.ir/cockroachdb/cockroach:v24.1.0`       | ~250 MB       |
+| 42 | `cockroachdb/cockroach`        | `v24.1.0`    | docker.io       | `rr.alefba2.ir/cockroachdb/cockroach:v24.3.25`      | ~250 MB       |
 | 43 | `clickhouse/clickhouse-server` | `24.1`       | docker.io       | `rr.alefba2.ir/clickhouse/clickhouse-server:24.1`   | ~600 MB       |
 | 44 | `clickhouse-operator`          | `0.25.0`     | docker.io       | `rr.alefba2.ir/altinity/clickhouse-operator:0.25.0` | ~100 MB       |
 | 45 | `redis`                        | `7.2-alpine` | docker.io       | `rr.alefba2.ir/library/redis:7.2-alpine`            | ~30 MB        |
