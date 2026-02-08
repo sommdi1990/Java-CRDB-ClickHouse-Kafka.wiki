@@ -112,6 +112,8 @@
 
 ### 🔐 سیستم‌های امنیتی و احراز هویت
 
+- [راهنمای جامع استانداردهای امنیتی OWASP](Security-OWASP-Comprehensive-Guide) ⭐ - راهنمای کامل OWASP Top 10، API
+  Security، ASVS، Dependency Check و ZAP
 - [Keycloak](Security-Keycloak)
 - [مدیریت کاربران](Security-User-Management)
 - [مدیریت دسترسی‌ها](Security-Access-Control)

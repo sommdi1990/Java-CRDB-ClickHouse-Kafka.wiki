@@ -1701,6 +1701,243 @@ spec:
 EOF
 ```
 
+### 13.4. راه‌اندازی ابزارهای امنیتی OWASP
+
+**⚠ مهم**: این ابزارها برای امنیت Kubernetes cluster ضروری هستند. برای جزئیات کامل،
+به [راهنمای جامع OWASP](Security-OWASP-Comprehensive-Guide) مراجعه کنید.
+
+#### 13.4.1. نصب Trivy Operator (Vulnerability Scanning)
+
+**⚠ مهم**: Trivy Operator images باید در registry محلی (`rr.alefba2.ir`) موجود باشند.
+
+```bash
+# روی Control Plane Node (k8s-cp-01)
+# اطمینان از پیکربندی Helm برای Nexus (بخش 0.3)
+
+# نصب Trivy Operator از Nexus
+helm install trivy-operator my-nexus/trivy-operator \
+  --namespace trivy-system \
+  --create-namespace \
+  --set image.registry=rr.alefba2.ir \
+  --set image.repository=aquasec/trivy-operator \
+  --set image.tag=0.29.0
+
+# بررسی Status
+kubectl get pods -n trivy-system
+kubectl get vulnerabilityreports -A
+```
+
+#### 13.4.2. نصب Falco (Runtime Security Monitoring)
+
+**⚠ مهم**: Falco images باید در registry محلی (`rr.alefba2.ir`) موجود باشند.
+
+```bash
+# روی Control Plane Node (k8s-cp-01)
+# نصب Falco از Nexus
+helm install falco my-nexus/falco \
+  --namespace falco-system \
+  --create-namespace \
+  --set image.registry=rr.alefba2.ir \
+  --set image.repository=falcosecurity/falco \
+  --set image.tag=0.43.0 \
+  --set falcosidekick.enabled=true \
+  --set falcosidekick.image.registry=rr.alefba2.ir \
+  --set falcosidekick.image.repository=falcosecurity/falcosidekick \
+  --set falcosidekick.image.tag=2.32.0
+
+# بررسی Status
+kubectl get pods -n falco-system
+```
+
+#### 13.4.3. نصب OPA Gatekeeper یا Kyverno (Policy Enforcement)
+
+**⚠ مهم**: انتخاب یکی از این دو ابزار. Kyverno ساده‌تر است و برای شروع توصیه می‌شود.
+
+##### گزینه 1: Kyverno (توصیه می‌شود)
+
+```bash
+# روی Control Plane Node (k8s-cp-01)
+# نصب Kyverno از Nexus
+helm install kyverno my-nexus/kyverno \
+  --namespace kyverno \
+  --create-namespace \
+  --set image.registry=rr.alefba2.ir \
+  --set image.repository=kyverno/kyverno \
+  --set image.tag=v1.17.0 \
+  --set initImage.registry=rr.alefba2.ir \
+  --set initImage.repository=kyverno/kyvernopre \
+  --set initImage.tag=v1.17.0
+
+# بررسی Status
+kubectl get pods -n kyverno
+
+# ایجاد Policy نمونه: جلوگیری از استفاده از latest tag
+cat <<EOF | kubectl apply -f -
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: disallow-latest-tag
+spec:
+  validationFailureAction: enforce
+  rules:
+  - name: require-image-tag
+    match:
+      resources:
+        kinds:
+        - Pod
+    validate:
+      message: "Using 'latest' tag is not allowed"
+      pattern:
+        spec:
+          containers:
+          - name: "*"
+            image: "!*:latest"
+EOF
+```
+
+##### گزینه 2: OPA Gatekeeper
+
+```bash
+# روی Control Plane Node (k8s-cp-01)
+# نصب OPA Gatekeeper از Nexus
+helm install gatekeeper my-nexus/gatekeeper \
+  --namespace gatekeeper-system \
+  --create-namespace \
+  --set image.registry=rr.alefba2.ir \
+  --set image.repository=openpolicyagent/gatekeeper \
+  --set image.tag=v3.21.0
+
+# بررسی Status
+kubectl get pods -n gatekeeper-system
+```
+
+#### 13.4.4. پیکربندی Security Policies
+
+```bash
+# روی Control Plane Node (k8s-cp-01)
+# ایجاد Security Policies با Kyverno
+
+# Policy 1: جلوگیری از اجرای Pod با root user
+cat <<EOF | kubectl apply -f -
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: require-non-root-user
+spec:
+  validationFailureAction: enforce
+  rules:
+  - name: check-security-context
+    match:
+      resources:
+        kinds:
+        - Pod
+    validate:
+      message: "Pods must run as non-root user"
+      pattern:
+        spec:
+          securityContext:
+            runAsNonRoot: true
+          containers:
+          - name: "*"
+            securityContext:
+              runAsNonRoot: true
+EOF
+
+# Policy 2: الزام استفاده از read-only root filesystem
+cat <<EOF | kubectl apply -f -
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: require-read-only-root-fs
+spec:
+  validationFailureAction: enforce
+  rules:
+  - name: check-read-only-root
+    match:
+      resources:
+        kinds:
+        - Pod
+    validate:
+      message: "Root filesystem must be read-only"
+      pattern:
+        spec:
+          containers:
+          - name: "*"
+            securityContext:
+              readOnlyRootFilesystem: true
+EOF
+
+# Policy 3: جلوگیری از استفاده از hostNetwork
+cat <<EOF | kubectl apply -f -
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: disallow-host-network
+spec:
+  validationFailureAction: enforce
+  rules:
+  - name: check-host-network
+    match:
+      resources:
+        kinds:
+        - Pod
+    validate:
+      message: "hostNetwork is not allowed"
+      pattern:
+        spec:
+          hostNetwork: "false"
+EOF
+```
+
+#### 13.4.5. بررسی و Monitoring امنیتی
+
+```bash
+# روی Control Plane Node (k8s-cp-01)
+# بررسی Vulnerability Reports از Trivy
+kubectl get vulnerabilityreports -A
+
+# بررسی Falco Events
+kubectl logs -n falco-system -l app=falco --tail=100
+
+# بررسی Kyverno Policy Violations
+kubectl get policyreport -A
+kubectl get clusterpolicyreport
+
+# مشاهده Policy Violations
+kubectl describe policyreport -n <namespace>
+```
+
+#### 13.4.6. یکپارچه‌سازی با Prometheus (اختیاری)
+
+```bash
+# روی Control Plane Node (k8s-cp-01)
+# Falco metrics در Prometheus
+# Falco به صورت خودکار metrics را در /metrics endpoint ارائه می‌دهد
+
+# اضافه کردن ServiceMonitor برای Falco
+cat <<EOF | kubectl apply -f -
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: falco
+  namespace: falco-system
+spec:
+  selector:
+    matchLabels:
+      app: falco
+  endpoints:
+  - port: metrics
+    interval: 30s
+EOF
+```
+
+**نکات مهم:**
+
+- **Trivy Operator**: به صورت خودکار تمام images را اسکن می‌کند و Vulnerability Reports ایجاد می‌کند
+- **Falco**: به صورت real-time رفتارهای مشکوک را شناسایی می‌کند
+- **Kyverno/OPA**: از اجرای Podها و Deployments ناامن جلوگیری می‌کند
+- برای جزئیات بیشتر، به [راهنمای جامع OWASP](Security-OWASP-Comprehensive-Guide) مراجعه کنید
+
 ---
 
 ## 14. راه‌اندازی Backup و Disaster Recovery

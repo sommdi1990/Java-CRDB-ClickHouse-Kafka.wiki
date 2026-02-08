@@ -81,13 +81,20 @@
 
 ## Security & Authentication
 
-| ابزار              | توضیح                                      | لینک Documentation                                             | لینک‌های اضافی                                                       |
-|--------------------|--------------------------------------------|----------------------------------------------------------------|----------------------------------------------------------------------|
-| **Keycloak**       | Open-source identity and access management | [Keycloak Docs](https://www.keycloak.org/documentation)        | [Keycloak Guides](https://www.keycloak.org/guides)                   |
-| **OAuth 2.0**      | Authorization framework                    | [OAuth 2.0 Spec](https://oauth.net/2/)                         | [OAuth 2.0 Simplified](https://aaronparecki.com/oauth-2-simplified/) |
-| **OpenID Connect** | Identity layer on top of OAuth 2.0         | [OpenID Connect Spec](https://openid.net/connect/)             | [OpenID Connect Explained](https://openid.net/connect/faq/)          |
-| **JWT**            | JSON Web Token                             | [JWT.io](https://jwt.io/)                                      | [JWT Specification](https://datatracker.ietf.org/doc/html/rfc7519)   |
-| **SAML 2.0**       | Security assertion markup language         | [SAML 2.0 Spec](https://www.oasis-open.org/standards#samlv2.0) | [SAML Explained](https://www.okta.com/identity-101/what-is-saml/)    |
+| ابزار                      | توضیح                                      | لینک Documentation                                                                      | لینک‌های اضافی                                                                                              |
+|----------------------------|--------------------------------------------|-----------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------|
+| **OWASP**                  | Open Web Application Security Project      | [OWASP Website](https://owasp.org/)                                                     | [راهنمای جامع OWASP در پروژه](Security-OWASP-Comprehensive-Guide) ⭐                                         |
+| **OWASP Top 10**           | لیست 10 آسیب‌پذیری رایج در وب اپلیکیشن‌ها  | [OWASP Top 10](https://owasp.org/www-project-top-ten/)                                  | [OWASP Top 10 (2021)](https://owasp.org/www-project-top-ten/)                                               |
+| **OWASP API Security**     | آسیب‌پذیری‌های رایج در APIها               | [OWASP API Security](https://owasp.org/www-project-api-security/)                       | [OWASP API Security Top 10](https://owasp.org/www-project-api-security/)                                    |
+| **OWASP ASVS**             | استاندارد تایید امنیت اپلیکیشن             | [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) | [OWASP ASVS Levels](https://owasp.org/www-project-application-security-verification-standard/)              |
+| **OWASP Dependency Check** | ابزار اسکن وابستگی‌ها برای آسیب‌پذیری‌ها   | [OWASP Dependency Check](https://owasp.org/www-project-dependency-check/)               | [OWASP Dependency Check Maven Plugin](https://jeremylong.github.io/DependencyCheck/dependency-check-maven/) |
+| **OWASP ZAP**              | ابزار تست نفوذ خودکار                      | [OWASP ZAP](https://www.zaproxy.org/)                                                   | [OWASP ZAP Documentation](https://www.zaproxy.org/docs/)                                                    |
+| **OWASP Cheat Sheets**     | مجموعه cheat sheetهای امنیتی               | [OWASP Cheat Sheets](https://cheatsheetseries.owasp.org/)                               | [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)                                             |
+| **Keycloak**               | Open-source identity and access management | [Keycloak Docs](https://www.keycloak.org/documentation)                                 | [Keycloak Guides](https://www.keycloak.org/guides)                                                          |
+| **OAuth 2.0**              | Authorization framework                    | [OAuth 2.0 Spec](https://oauth.net/2/)                                                  | [OAuth 2.0 Simplified](https://aaronparecki.com/oauth-2-simplified/)                                        |
+| **OpenID Connect**         | Identity layer on top of OAuth 2.0         | [OpenID Connect Spec](https://openid.net/connect/)                                      | [OpenID Connect Explained](https://openid.net/connect/faq/)                                                 |
+| **JWT**                    | JSON Web Token                             | [JWT.io](https://jwt.io/)                                                               | [JWT Specification](https://datatracker.ietf.org/doc/html/rfc7519)                                          |
+| **SAML 2.0**               | Security assertion markup language         | [SAML 2.0 Spec](https://www.oasis-open.org/standards#samlv2.0)                          | [SAML Explained](https://www.okta.com/identity-101/what-is-saml/)                                           |
 
 ## Frontend
 
