@@ -10,7 +10,7 @@
 
 ## فهرست مطالب
 
-0. [تنظیمات Proxy و اینترنت (قبل از شروع)](#0-تنظیمات-proxy-و-اینترنت-قبل-از-شروع) ⭐
+0. [تنظیمات اولیه Registry و Nexus](#0-تنظیمات-اولیه-registry-و-nexus) ⭐
 1. [پیش‌نیازها و آماده‌سازی](#1-پیشنیازها-و-آمادهسازی)
 2. [نصب و راه‌اندازی VMware ESXi 8](#2-نصب-و-راهاندازی-vmware-esxi-8)
 3. [نصب Rocky Linux 10 روی VMها](#3-نصب-rocky-linux-10-روی-vmها)
@@ -32,115 +32,86 @@
 
 ## ⚠ نکات مهم و راهنمای استفاده
 
-**قبل از شروع، حتماً بخش 0 (تنظیمات Proxy) را مطالعه کنید.**
+### مشخصات Infrastructure
 
-### مشخصات سرورها
-
-- **سرور هلند (141.11.25.11:111)**:
-    - اینترنت آزاد و استیبل
-    - دانلود مستقیم images (بدون proxychains)
-    - Docker Registry روی localhost:5000
-    - فقط پورت SSH (111) باز است
-
-- **سرور ایران (Nodes)**:
-    - اینترنت محدود و غیر استیبل
-    - استفاده از proxychains برای دسترسی به اینترنت
-    - استفاده از socat برای HTTP proxy
-    - SSH tunnel برای دسترسی به Registry سرور هلند
+- **Registry**: `rr.alefba2.ir` - تمام Docker images در این registry هستند
+- **Nexus**: `mn.alefba2.ir` - Helm charts و Kubernetes manifests در این repository هستند
+- **احراز هویت Registry**: `admin:<pass>`
+- **احراز هویت Nexus**: `k8s-reader:<Token>`
 
 ### راهنمای خواندن دستورات
 
 در تمام دستورات، مشخص شده که:
 
-- **روی سرور هلند**: دستورات باید روی سرور هلند (141.11.25.11) اجرا شوند
-- **روی سرور ایران**: دستورات باید روی یکی از Nodes در سرور ایران اجرا شوند
-    - **Master Node (k8s-master)**: برای دستورات kubectl و مدیریت cluster
-    - **Worker Node (k8s-worker1, k8s-worker2)**: برای join کردن به cluster
-    - **Management Node (k8s-management)**: برای ابزارهای مدیریتی مثل Helm
+- **روی Control Plane (k8s-cp-01)**: برای دستورات kubectl و مدیریت cluster
+- **روی Worker Nodes (k8s-worker-01, k8s-worker-02)**: برای join کردن به cluster
+- **روی Collaboration Node (k8s-collab-01)**: برای Jira, Confluence, Nextcloud
+- **روی Registry Node (registry)**: برای مدیریت Registry و Nexus
 
-### استفاده از proxychains
+### استفاده از Registry و Nexus
 
-وقتی می‌بینید `proxychains` قبل از یک دستور، یعنی:
-
-- دستور روی **سرور ایران** اجرا می‌شود
-- نیاز به دسترسی به اینترنت دارد
-- از طریق proxy سرور هلند به اینترنت متصل می‌شود
-
-مثال:
-
-```bash
-# روی Master Node (سرور ایران)
-proxychains kubectl apply -f https://...
-```
+**مهم:** تمام images، manifests و charts باید از registry و Nexus محلی استفاده شوند. هیچ image یا manifest مستقیم از
+اینترنت استفاده نمی‌شود.
 
 ---
 
-## 0. تنظیمات Proxy و اینترنت (قبل از شروع)
+## 0. تنظیمات اولیه Registry و Nexus
 
-**⚠ مهم**: این بخش باید قبل از هر چیز دیگری انجام شود.
+**⚠ مهم**: این بخش باید قبل از نصب Kubernetes انجام شود.
 
-### 0.1. معماری Proxy
+### 0.1. پیکربندی containerd برای استفاده از Registry محلی
 
-- **سرور هلند (141.11.25.11:111)**: اینترنت آزاد و استیبل
-- **سرور ایران (Nodes)**: اینترنت محدود و غیر استیبل
-- **Proxy**: از ایران به هلند (141.11.25.11:1080)
-
-برای جزئیات کامل به [راهنمای تنظیمات Proxy](Kubernetes-Proxy-Setup) مراجعه کنید.
-
-### 0.2. تنظیمات اولیه Proxy روی سرور ایران
-
-برای تنظیمات کامل proxy، به [راهنمای Proxy](Kubernetes-Proxy-Setup) مراجعه کنید.
-
-**تنظیمات دستی:**
+**روی همه Kubernetes nodes (k8s-cp-01, k8s-worker-01, k8s-worker-02, k8s-collab-01):**
 
 ```bash
-# روی همه Nodes (سرور ایران): k8s-master, k8s-worker1, k8s-worker2, k8s-management
+# ایجاد دایرکتوری برای registry config
+sudo mkdir -p /etc/containerd/certs.d/rr.alefba2.ir
 
-# نصب proxychains و socat
-sudo dnf install -y proxychains-ng socat
+# ایجاد فایل hosts.toml
+cat > /tmp/hosts.toml <<EOF
+server = "https://rr.alefba2.ir"
 
-# تنظیمات proxychains برای اتصال به سرور هلند
-sudo cp /etc/proxychains.conf /etc/proxychains.conf.bak
-cat <<EOF | sudo tee -a /etc/proxychains.conf
-# SOCKS5 Proxy برای دسترسی به اینترنت از طریق سرور هلند
-socks5 141.11.25.11 1080
+[host."https://rr.alefba2.ir"]
+  capabilities = ["pull", "resolve"]
+  skip_verify = true
+  [host."https://rr.alefba2.ir".auth]
+    username = "admin"
+    password = "<pass>"
 EOF
 
-# راه‌اندازی socat برای تبدیل SOCKS5 به HTTP
-# برای برنامه‌هایی که نیاز به HTTP proxy دارند (مثل dnf)
-nohup socat TCP-LISTEN:8123,fork SOCKS4A:141.11.25.11:141.11.25.11:1080,socksport=1080 > /tmp/socat.log 2>&1 &
+sudo mv /tmp/hosts.toml /etc/containerd/certs.d/rr.alefba2.ir/hosts.toml
 
-# تست اتصال
-proxychains curl -I https://www.google.com
+# Restart containerd
+sudo systemctl restart containerd
+sudo systemctl enable containerd
 ```
 
-### 0.3. تنظیمات Proxy برای dnf/yum
+### 0.2. تست اتصال به Registry
 
 ```bash
-# روی همه Nodes (سرور ایران)
-# تنظیمات proxy برای dnf (استفاده از socat که HTTP proxy می‌دهد)
-sudo mkdir -p /etc/dnf
-cat <<EOF | sudo tee /etc/dnf/proxy.conf
-proxy=http://127.0.0.1:8123
-EOF
+# روی هر Kubernetes node
+# تست pull image
+sudo ctr images pull --user 'admin:<pass>' rr.alefba2.ir/k8s/pause:3.10
 
-# تست
-sudo dnf makecache
+# بررسی image
+sudo ctr images list | grep rr.alefba2.ir
 ```
 
-### 0.4. راه‌اندازی Registry روی سرور هلند
+### 0.3. پیکربندی Helm برای استفاده از Nexus
+
+**روی Control Plane یا Management Node:**
 
 ```bash
-# روی سرور هلند (141.11.25.11:111)
-# این بخش باید قبل از نصب Kubernetes انجام شود
+# اضافه کردن Nexus Helm repository
+helm repo add my-nexus https://mn.alefba2.ir/repository/helm-charts/ \
+  --username k8s-reader \
+  --password '<Token>'
 
-# برای جزئیات کامل به راهنمای Proxy مراجعه کنید:
-# [راهنمای تنظیمات Proxy](Kubernetes-Proxy-Setup)
+# Update repositories
+helm repo update
 
-# خلاصه:
-# 1. راه‌اندازی Docker Registry روی localhost:5000
-# 2. دانلود Kubernetes images و push به Registry
-# 3. راه‌اندازی SSH tunnel از سرور ایران به Registry
+# بررسی charts موجود
+helm search repo my-nexus
 ```
 
 ---
@@ -196,10 +167,10 @@ sudo dnf makecache
 
 ```bash
 # تنظیم IP Static برای iDRAC/iLO
-- IP Address: 192.168.1.10 (سرور 1)
-- IP Address: 192.168.1.11 (سرور 2)
+- IP Address: 192.168.10.10 (Server-55)
+- IP Address: 192.168.10.11 (Server-50)
 - Subnet Mask: 255.255.255.0
-- Gateway: 192.168.1.1
+- Gateway: 192.168.10.1
 - DNS: 8.8.8.8, 8.8.4.4
 ```
 
@@ -211,7 +182,7 @@ sudo dnf makecache
 
 #### 2.1.1. دسترسی به iDRAC/iLO
 
-1. اتصال به iDRAC/iLO از طریق مرورگر: `https://192.168.1.10`
+1. اتصال به iDRAC/iLO از طریق مرورگر: `https://192.168.10.10` (Server-55) یا `https://192.168.10.11` (Server-50)
 2. Login با credentials
 3. دسترسی به Remote Console (KVM over IP)
 
@@ -236,10 +207,10 @@ sudo dnf makecache
 3. انتخاب Disk برای نصب
 4. تنظیم Root Password
 5. تنظیم Network Configuration:
-   - IP Address: 192.168.1.20 (سرور 1)
-   - IP Address: 192.168.1.21 (سرور 2)
+   - IP Address: 192.168.10.20 (Server-55)
+   - IP Address: 192.168.10.21 (Server-50)
    - Subnet Mask: 255.255.255.0
-   - Gateway: 192.168.1.1
+   - Gateway: 192.168.10.1
    - DNS: 8.8.8.8, 8.8.4.4
 6. تایید و شروع نصب
 ```
@@ -250,8 +221,8 @@ sudo dnf makecache
 
 ```bash
 # دسترسی از طریق vSphere Client یا Web Client
-URL: https://192.168.1.20 (سرور 1)
-URL: https://192.168.1.21 (سرور 2)
+URL: https://192.168.10.20 (Server-55)
+URL: https://192.168.10.21 (Server-50)
 Username: root
 Password: [password set during installation]
 ```
@@ -337,9 +308,9 @@ Password: [password set during installation]
    - Hostname: rocky-linux-10-template
    - Network: Enable
    - IPv4 Settings: Manual
-     - Address: 192.168.1.100
+     - Address: 192.168.10.100
      - Netmask: 255.255.255.0
-     - Gateway: 192.168.1.1
+     - Gateway: 192.168.10.1
      - DNS: 8.8.8.8, 8.8.4.4
 4. Root Password: تنظیم password قوی
 5. User Creation: ایجاد user با sudo access
@@ -350,7 +321,7 @@ Password: [password set during installation]
 
 ```bash
 # Login به VM
-ssh root@192.168.1.100
+ssh root@192.168.10.100
 
 # Update system
 dnf update -y
@@ -379,86 +350,132 @@ firewall-cmd --reload
 
 ### 3.2. ایجاد VMها از Template
 
-#### 3.2.1. VM Master Node (سرور 1)
+**⚠ مهم:** طبق ساختار جدید
+در [New-Proposal-Kubernates-Enterprise-Architecure](New-Proposal-Kubernates-Enterprise-Architecure)، IP addresses باید
+در محدوده `192.168.10.151-199` باشند.
+
+#### 3.2.1. VM Control Plane (k8s-cp-01) - Server-55
 
 ```bash
 # در vSphere Client
 1. Right-click روی Template
 2. Deploy Virtual Machine from Template
 3. Configuration:
-   - Name: k8s-master
-   - Location: سرور 1 ESXi
-   - CPU: 4 vCPU
+   - Name: k8s-cp-01
+   - Location: Server-55 ESXi
+   - CPU: 8 vCPU
    - Memory: 16GB RAM
-   - Disk: 100GB
-4. Customize:
-   - Hostname: k8s-master
-   - IP Address: 192.168.1.30
-   - Netmask: 255.255.255.0
-   - Gateway: 192.168.1.1
-   - DNS: 8.8.8.8, 8.8.4.4
-5. Power On VM
-```
-
-#### 3.2.2. VM Worker Node 1 (سرور 1)
-
-```bash
-# در vSphere Client
-1. Right-click روی Template
-2. Deploy Virtual Machine from Template
-3. Configuration:
-   - Name: k8s-worker1
-   - Location: سرور 1 ESXi
-   - CPU: 8 vCPU
-   - Memory: 32GB RAM
    - Disk: 200GB
 4. Customize:
-   - Hostname: k8s-worker1
-   - IP Address: 192.168.1.31
+   - Hostname: k8s-cp-01
+   - IP Address: 192.168.10.151
    - Netmask: 255.255.255.0
-   - Gateway: 192.168.1.1
+   - Gateway: 192.168.10.1
    - DNS: 8.8.8.8, 8.8.4.4
 5. Power On VM
 ```
 
-#### 3.2.3. VM Worker Node 2 (سرور 2)
+#### 3.2.2. VM Worker Node 1 (k8s-worker-01) - Server-55
 
 ```bash
 # در vSphere Client
 1. Right-click روی Template
 2. Deploy Virtual Machine from Template
 3. Configuration:
-   - Name: k8s-worker2
-   - Location: سرور 2 ESXi
-   - CPU: 8 vCPU
+   - Name: k8s-worker-01
+   - Location: Server-55 ESXi
+   - CPU: 16 vCPU
    - Memory: 32GB RAM
-   - Disk: 200GB
+   - Disk: 800GB
 4. Customize:
-   - Hostname: k8s-worker2
-   - IP Address: 192.168.1.32
+   - Hostname: k8s-worker-01
+   - IP Address: 192.168.10.152
    - Netmask: 255.255.255.0
-   - Gateway: 192.168.1.1
+   - Gateway: 192.168.10.1
    - DNS: 8.8.8.8, 8.8.4.4
 5. Power On VM
 ```
 
-#### 3.2.4. VM Management (سرور 2)
+#### 3.2.3. VM Worker Node 2 (k8s-worker-02) - Server-50
 
 ```bash
 # در vSphere Client
 1. Right-click روی Template
 2. Deploy Virtual Machine from Template
 3. Configuration:
-   - Name: k8s-management
-   - Location: سرور 2 ESXi
-   - CPU: 4 vCPU
-   - Memory: 8GB RAM
-   - Disk: 100GB
+   - Name: k8s-worker-02
+   - Location: Server-50 ESXi
+   - CPU: 16 vCPU
+   - Memory: 32GB RAM
+   - Disk: 800GB
 4. Customize:
-   - Hostname: k8s-management
-   - IP Address: 192.168.1.33
+   - Hostname: k8s-worker-02
+   - IP Address: 192.168.10.153
    - Netmask: 255.255.255.0
-   - Gateway: 192.168.1.1
+   - Gateway: 192.168.10.1
+   - DNS: 8.8.8.8, 8.8.4.4
+5. Power On VM
+```
+
+#### 3.2.4. VM Collaboration Node (k8s-collab-01) - Server-50
+
+```bash
+# در vSphere Client
+1. Right-click روی Template
+2. Deploy Virtual Machine from Template
+3. Configuration:
+   - Name: k8s-collab-01
+   - Location: Server-50 ESXi
+   - CPU: 12 vCPU
+   - Memory: 24GB RAM
+   - Disk: 700GB
+4. Customize:
+   - Hostname: k8s-collab-01
+   - IP Address: 192.168.10.154
+   - Netmask: 255.255.255.0
+   - Gateway: 192.168.10.1
+   - DNS: 8.8.8.8, 8.8.4.4
+5. Power On VM
+```
+
+#### 3.2.5. VM Monitoring Node (monitoring) - Server-50
+
+```bash
+# در vSphere Client
+1. Right-click روی Template
+2. Deploy Virtual Machine from Template
+3. Configuration:
+   - Name: monitoring
+   - Location: Server-50 ESXi
+   - CPU: 8 vCPU
+   - Memory: 16GB RAM
+   - Disk: 600GB
+4. Customize:
+   - Hostname: monitoring
+   - IP Address: 192.168.10.155
+   - Netmask: 255.255.255.0
+   - Gateway: 192.168.10.1
+   - DNS: 8.8.8.8, 8.8.4.4
+5. Power On VM
+```
+
+#### 3.2.6. VM Registry Node (registry) - Server-50
+
+```bash
+# در vSphere Client
+1. Right-click روی Template
+2. Deploy Virtual Machine from Template
+3. Configuration:
+   - Name: registry
+   - Location: Server-50 ESXi
+   - CPU: 8 vCPU
+   - Memory: 16GB RAM
+   - Disk: 500GB+
+4. Customize:
+   - Hostname: registry
+   - IP Address: 192.168.10.160
+   - Netmask: 255.255.255.0
+   - Gateway: 192.168.10.1
    - DNS: 8.8.8.8, 8.8.4.4
 5. Power On VM
 ```
@@ -517,10 +534,10 @@ sudo firewall-cmd --reload
 #### 4.2.1. نصب containerd
 
 ```bash
-# روی همه Nodes (سرور ایران)
-# استفاده از proxychains برای دسترسی به repository
-proxychains sudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
-proxychains sudo dnf install -y containerd.io
+# روی همه Kubernetes Nodes (k8s-cp-01, k8s-worker-01, k8s-worker-02, k8s-collab-01)
+# اضافه کردن Docker repository
+sudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+sudo dnf install -y containerd.io
 
 sudo mkdir -p /etc/containerd
 containerd config default | sudo tee /etc/containerd/config.toml
@@ -537,80 +554,61 @@ sudo systemctl enable containerd
 #### 4.3.1. اضافه کردن Kubernetes Repository
 
 ```bash
-# روی همه Nodes (سرور ایران)
-# استفاده از proxychains برای دسترسی به repository
-proxychains cat <<EOF | sudo tee /etc/yum.repos.d/kubernetes.repo
+# روی همه Kubernetes Nodes (k8s-cp-01, k8s-worker-01, k8s-worker-02, k8s-collab-01)
+# اضافه کردن Kubernetes repository
+cat <<EOF | sudo tee /etc/yum.repos.d/kubernetes.repo
 [kubernetes]
 name=Kubernetes
-baseurl=https://pkgs.k8s.io/core:/stable:/v1.28/rpm/
+baseurl=https://pkgs.k8s.io/core:/stable:/v1.29/rpm/
 enabled=1
 gpgcheck=1
-gpgkey=https://pkgs.k8s.io/core:/stable:/v1.28/rpm/repodata/repomd.xml.key
+gpgkey=https://pkgs.k8s.io/core:/stable:/v1.29/rpm/repodata/repomd.xml.key
 EOF
 
-proxychains sudo dnf install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
+sudo dnf install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
 sudo systemctl enable --now kubelet
 ```
 
-### 4.4. Initialize Master Node
+### 4.4. Initialize Control Plane Node
 
 #### 4.4.1. Initialize Cluster
 
-**⚠ مهم**: قبل از initialize، باید images را از سرور هلند آماده کنید.
+**⚠ مهم**: قبل از initialize، باید containerd را برای استفاده از registry محلی پیکربندی کرده باشید (بخش 0.1).
 
-**روش 1: استفاده از Registry محلی (توصیه می‌شود)**
+**استفاده از Registry محلی (rr.alefba2.ir):**
 
 ```bash
-# مرحله 1: روی سرور هلند - دانلود images
-# (به بخش 0.4 مراجعه کنید)
+# روی Control Plane Node (k8s-cp-01)
+# بررسی اتصال به registry
+sudo ctr images pull --user 'admin:<pass>' rr.alefba2.ir/k8s/pause:3.10
 
-# مرحله 2: روی Master Node (سرور ایران) - راه‌اندازی SSH tunnel
-ssh -f -N -L 5000:127.0.0.1:5000 -p 111 user@141.11.25.11
-
-# مرحله 3: روی Master Node - Initialize با استفاده از Registry محلی
+# Initialize cluster با استفاده از registry محلی
 sudo kubeadm init \
-  --pod-network-cidr=10.244.0.0/16 \
-  --apiserver-advertise-address=192.168.1.30 \
-  --control-plane-endpoint=192.168.1.30:6443 \
-  --image-repository=127.0.0.1:5000/k8s
+  --pod-network-cidr=192.168.0.0/16 \
+  --apiserver-advertise-address=192.168.10.151 \
+  --control-plane-endpoint=192.168.10.151:6443 \
+  --image-repository=rr.alefba2.ir/k8s \
+  --kubernetes-version=v1.29.7 \
+  --cri-socket=unix:///var/run/containerd/containerd.sock
 
 # خروجی شامل join command برای worker nodes است
 # این command را ذخیره کنید
-```
-
-**روش 2: استفاده از proxychains (اگر Registry آماده نیست)**
-
-```bash
-# روی Master Node (سرور ایران)
-# Pull همه images لازم با proxychains
-proxychains sudo kubeadm config images pull \
-  --image-repository registry.aliyuncs.com/google_containers \
-  --kubernetes-version v1.35.0 \
-  --cri-socket unix:///var/run/containerd/containerd.sock
-
-proxychains sudo kubeadm init \
-  --pod-network-cidr=10.244.0.0/16 \
-  --apiserver-advertise-address=192.168.1.30 \
-  --control-plane-endpoint=192.168.1.30:6443 \
-  --image-repository registry.aliyuncs.com/google_containers \
-  --kubernetes-version v1.35.0
+# مثال:
+# kubeadm join 192.168.10.151:6443 --token <token> \
+#   --discovery-token-ca-cert-hash sha256:<hash>
 ```
 
 #### 4.4.2. تنظیم kubeconfig
 
 ```bash
-# روی Master Node (سرور ایران)
+# روی Control Plane Node (k8s-cp-01)
 mkdir -p $HOME/.kube
 sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
-```
 
-#### 4.4.3. بررسی Status
-
-```bash
-# روی Master Node (سرور ایران)
+# بررسی
 kubectl get nodes
-# باید Master Node را با status NotReady ببینید (تا CNI plugin نصب نشود)
+# باید Control Plane Node را با status NotReady ببینید (تا CNI plugin نصب نشود)
 ```
 
 ### 4.5. Join Worker Nodes
@@ -618,29 +616,40 @@ kubectl get nodes
 #### 4.5.1. Join Worker Node 1
 
 ```bash
-# روی Worker Node 1 (سرور ایران - k8s-worker1)
-# راه‌اندازی SSH tunnel (اگر هنوز راه‌اندازی نشده)
-ssh -f -N -L 5000:127.0.0.1:5000 -p 111 user@141.11.25.11
+# روی Worker Node 1 (k8s-worker-01)
+# اطمینان از پیکربندی containerd برای registry (بخش 0.1)
 
-# از join command که از master node دریافت کردید استفاده کنید
-sudo kubeadm join 192.168.1.30:6443 --token <token> --discovery-token-ca-cert-hash sha256:<hash>
+# از join command که از Control Plane دریافت کردید استفاده کنید
+sudo kubeadm join 192.168.10.151:6443 --token <token> --discovery-token-ca-cert-hash sha256:<hash>
 ```
 
 #### 4.5.2. Join Worker Node 2
 
 ```bash
-# روی Worker Node 2 (سرور ایران - k8s-worker2)
-# راه‌اندازی SSH tunnel (اگر هنوز راه‌اندازی نشده)
-ssh -f -N -L 5000:127.0.0.1:5000 -p 111 user@141.11.25.11
+# روی Worker Node 2 (k8s-worker-02)
+# اطمینان از پیکربندی containerd برای registry (بخش 0.1)
 
-# از join command که از master node دریافت کردید استفاده کنید
-sudo kubeadm join 192.168.1.30:6443 --token <token> --discovery-token-ca-cert-hash sha256:<hash>
+# از join command که از Control Plane دریافت کردید استفاده کنید
+sudo kubeadm join 192.168.10.151:6443 --token <token> --discovery-token-ca-cert-hash sha256:<hash>
 ```
 
-#### 4.5.3. بررسی Nodes
+#### 4.5.3. Join Collaboration Node
 
 ```bash
-# روی Master Node (سرور ایران)
+# روی Collaboration Node (k8s-collab-01)
+# اطمینان از پیکربندی containerd برای registry (بخش 0.1)
+
+# از join command که از Control Plane دریافت کردید استفاده کنید
+sudo kubeadm join 192.168.10.151:6443 --token <token> --discovery-token-ca-cert-hash sha256:<hash>
+
+# بعد از join، label و taint اضافه کنید
+# (این کار بعد از نصب CNI انجام می‌شود)
+```
+
+#### 4.5.4. بررسی Nodes
+
+```bash
+# روی Control Plane Node (k8s-cp-01)
 kubectl get nodes
 # باید همه nodes را ببینید (هنوز NotReady هستند تا CNI plugin نصب شود)
 ```
@@ -649,59 +658,52 @@ kubectl get nodes
 
 ## 5. نصب CNI Plugin و Networking
 
-### 5.1. نصب Flannel (ساده و سبک)
+### 5.1. نصب Calico CNI (با Network Policy) ⭐ توصیه می‌شود
 
-#### 5.1.1. نصب Flannel
+**⚠ مهم**: Calico images باید در registry محلی (`rr.alefba2.ir`) موجود باشند. برای لیست کامل images
+به [Complete-Images-Manifests-Helm-Charts-List](Complete-Images-Manifests-Helm-Charts-List) مراجعه کنید.
+
+#### 5.1.1. نصب Calico با Helm (از Nexus)
 
 ```bash
-# روی Master Node (سرور ایران)
-# استفاده از proxychains برای دانلود manifest
-proxychains kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
+# روی Control Plane Node (k8s-cp-01)
+# اطمینان از پیکربندی Helm برای Nexus (بخش 0.3)
+
+# نصب Calico از Nexus
+helm install calico my-nexus/tigera-operator \
+  --namespace tigera-operator \
+  --create-namespace \
+  --set installation.registry=rr.alefba2.ir
+
+# یا اگر chart در Nexus نیست، از منبع اصلی pull کنید و به Nexus push کنید
+# (به Complete-Images-Manifests-Helm-Charts-List مراجعه کنید)
 ```
 
-#### 5.1.2. بررسی Status
+#### 5.1.2. نصب Calico با Manifest (از Nexus)
 
 ```bash
-# روی Master Node (سرور ایران)
-kubectl get pods -n kube-flannel
-# باید همه pods Running باشند
+# روی Control Plane Node (k8s-cp-01)
+# دانلود manifest از Nexus
+curl -u k8s-reader:'<Token>' \
+  https://mn.alefba2.ir/repository/k8s-manifests/networking/calico/tigera-operator.yaml \
+  -o tigera-operator.yaml
 
-kubectl get nodes
-# باید همه nodes Ready باشند
-```
+curl -u k8s-reader:'<Token>' \
+  https://mn.alefba2.ir/repository/k8s-manifests/networking/calico/custom-resources.yaml \
+  -o custom-resources.yaml
 
-### 5.2. نصب Calico (با Network Policy) ⭐ توصیه می‌شود
+# ویرایش manifests برای استفاده از registry محلی
+# (اگر image references در manifest هستند، باید به rr.alefba2.ir تغییر یابند)
 
-**⚠ مهم**: برای نصب Calico با استفاده از Registry محلی، به [راهنمای تنظیمات Proxy](Kubernetes-Proxy-Setup) مراجعه کنید.
-
-#### 5.2.1. نصب Calico (روش 1: استفاده از Registry محلی - توصیه می‌شود)
-
-```bash
-# مرحله 1: روی سرور هلند - دانلود images و راه‌اندازی Registry
-# (به راهنمای Proxy مراجعه کنید)
-
-# مرحله 2: روی Master Node (سرور ایران) - کپی manifests
-scp -P 111 user@141.11.25.11:/opt/registry/manifests/calico/*.yaml ~/calico-setup/
-
-# مرحله 3: روی Master Node - نصب Calico
-cd ~/calico-setup
+# نصب Calico
 kubectl create -f tigera-operator.yaml
 kubectl create -f custom-resources.yaml
 ```
 
-#### 5.2.2. نصب Calico (روش 2: استفاده از proxychains)
+#### 5.1.3. بررسی Status
 
 ```bash
-# روی Master Node (سرور ایران)
-# استفاده از proxychains برای دانلود manifests
-proxychains kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/tigera-operator.yaml
-proxychains kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/custom-resources.yaml
-```
-
-#### 5.2.3. بررسی Status
-
-```bash
-# روی Master Node (سرور ایران)
+# روی Control Plane Node (k8s-cp-01)
 kubectl get pods -n calico-system
 # باید همه pods Running باشند
 
@@ -712,39 +714,51 @@ kubectl get nodes
 # باید همه nodes Ready باشند
 ```
 
+#### 5.1.4. Label و Taint برای Collaboration Node
+
+```bash
+# روی Control Plane Node (k8s-cp-01)
+# بعد از نصب CNI و Ready شدن nodes
+
+# Label برای Collaboration Node
+kubectl label node k8s-collab-01 node-role.kubernetes.io/collab=true
+
+# Taint برای Collaboration Node (اختیاری - برای isolation)
+kubectl taint node k8s-collab-01 collab=true:NoSchedule
+```
+
 ---
 
 ## 6. نصب Ingress Controller
 
 ### 6.1. نصب Nginx Ingress Controller
 
-#### 6.1.1. نصب با kubectl
+**⚠ مهم**: Ingress NGINX images باید در registry محلی (`rr.alefba2.ir`) موجود باشند.
+
+#### 6.1.1. نصب با Helm از Nexus (توصیه می‌شود)
 
 ```bash
-# روی Master Node
-kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.8.1/deploy/static/provider/cloud/deploy.yaml
-```
+# روی Control Plane Node (k8s-cp-01)
+# اطمینان از پیکربندی Helm برای Nexus (بخش 0.3)
 
-#### 6.1.2. نصب با Helm (توصیه می‌شود)
-
-```bash
-# روی Management Node
-# نصب Helm (بخش بعدی)
-helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
-helm repo update
-
-helm install ingress-nginx ingress-nginx/ingress-nginx \
+# نصب Ingress NGINX از Nexus
+helm install ingress-nginx my-nexus/ingress-nginx \
   --namespace ingress-nginx \
   --create-namespace \
+  --set controller.image.registry=rr.alefba2.ir \
+  --set controller.image.repository=ingress-nginx/controller \
+  --set controller.image.tag=v1.10.1 \
   --set controller.service.type=NodePort \
   --set controller.service.nodePorts.http=30080 \
   --set controller.service.nodePorts.https=30443
+
+# یا اگر chart در Nexus نیست، از منبع اصلی pull کنید و به Nexus push کنید
 ```
 
-#### 6.1.3. بررسی Status
+#### 6.1.2. بررسی Status
 
 ```bash
-# روی Master Node
+# روی Control Plane Node (k8s-cp-01)
 kubectl get pods -n ingress-nginx
 kubectl get svc -n ingress-nginx
 ```
@@ -755,35 +769,67 @@ kubectl get svc -n ingress-nginx
 
 ### 7.1. نصب Helm
 
-#### 7.1.1. نصب Helm روی Management Node
+#### 7.1.1. نصب Helm روی Control Plane Node
 
 ```bash
-# روی Management Node (سرور ایران - k8s-management)
-# استفاده از proxychains برای دانلود
-proxychains curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+# روی Control Plane Node (k8s-cp-01)
+# دانلود Helm
+curl -L https://get.helm.sh/helm-v3.15.3-linux-amd64.tar.gz -o helm.tar.gz
+tar -xzf helm.tar.gz
+sudo mv linux-amd64/helm /usr/local/bin/helm
+rm -rf linux-amd64 helm.tar.gz
 
 helm version
 ```
 
-#### 7.1.2. اضافه کردن Helm Repositories
+#### 7.1.2. پیکربندی Helm برای استفاده از Nexus
 
 ```bash
-# روی Management Node (سرور ایران)
-# استفاده از proxychains برای دسترسی به repositories
-proxychains helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
-proxychains helm repo add grafana https://grafana.github.io/helm-charts
-proxychains helm repo update
+# روی Control Plane Node (k8s-cp-01)
+# اضافه کردن Nexus Helm repository (بخش 0.3)
+helm repo add my-nexus https://mn.alefba2.ir/repository/helm-charts/ \
+  --username k8s-reader \
+  --password '<Token>'
+
+helm repo update
 ```
 
-### 7.2. نصب Prometheus Operator
+### 7.2. نصب Metrics Server
 
-#### 7.2.1. نصب Prometheus Stack
+#### 7.2.1. نصب Metrics Server از Nexus
 
 ```bash
-# روی Management Node (سرور ایران)
-# Helm از proxychains استفاده نمی‌کند، باید images از Registry محلی باشند
-# یا از --set برای استفاده از Registry محلی استفاده کنید
-helm install prometheus prometheus-community/kube-prometheus-stack \
+# روی Control Plane Node (k8s-cp-01)
+# دانلود manifest از Nexus
+curl -u k8s-reader:'<Token>' \
+  https://mn.alefba2.ir/repository/k8s-manifests/core/metrics-server.yaml \
+  -o metrics-server.yaml
+
+# بررسی و ویرایش image reference در manifest (اگر نیاز باشد)
+# sed -i 's|registry.k8s.io/metrics-server|rr.alefba2.ir/k8s/metrics-server|g' metrics-server.yaml
+
+# نصب Metrics Server
+kubectl apply -f metrics-server.yaml
+```
+
+#### 7.2.2. بررسی Status
+
+```bash
+# روی Control Plane Node (k8s-cp-01)
+kubectl get pods -n kube-system | grep metrics-server
+kubectl top nodes
+```
+
+### 7.3. نصب Prometheus Stack (اختیاری - بعد از Infrastructure Tools)
+
+**⚠ توجه**: این بخش را بعد از نصب Jira, Confluence, Nextcloud انجام دهید.
+
+#### 7.3.1. نصب Prometheus Stack از Nexus
+
+```bash
+# روی Control Plane Node (k8s-cp-01)
+# نصب Prometheus Stack از Nexus
+helm install prometheus my-nexus/kube-prometheus-stack \
   --namespace monitoring \
   --create-namespace \
   --set prometheus.prometheusSpec.retention=30d \
@@ -792,46 +838,32 @@ helm install prometheus prometheus-community/kube-prometheus-stack \
   --set prometheus.service.nodePort=30090 \
   --set grafana.service.type=NodePort \
   --set grafana.service.nodePort=30091 \
-  --set global.imageRegistry=127.0.0.1:5000
-```
+  --set global.imageRegistry=rr.alefba2.ir
 
-#### 7.2.2. بررسی Status
-
-```bash
-# روی Master Node
-kubectl get pods -n monitoring
-kubectl get svc -n monitoring
-```
-
-#### 7.2.3. دسترسی به Grafana
-
-```bash
-# روی Management Node
-# Port forward
-kubectl port-forward -n monitoring svc/prometheus-grafana 3000:80
-
-# یا از طریق NodePort
-# http://192.168.1.33:30091
-# Username: admin
-# Password: admin
-```
-
-### 7.3. نصب Metrics Server
-
-#### 7.3.1. نصب Metrics Server
-
-```bash
-# روی Master Node (سرور ایران)
-# استفاده از proxychains برای دانلود manifest
-proxychains kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+# یا تنظیم image registry برای هر component
+# --set prometheus.image.registry=rr.alefba2.ir
+# --set grafana.image.registry=rr.alefba2.ir
 ```
 
 #### 7.3.2. بررسی Status
 
 ```bash
-# روی Master Node (سرور ایران)
-kubectl get pods -n kube-system | grep metrics-server
-kubectl top nodes
+# روی Control Plane Node (k8s-cp-01)
+kubectl get pods -n monitoring
+kubectl get svc -n monitoring
+```
+
+#### 7.3.3. دسترسی به Grafana
+
+```bash
+# روی Control Plane Node (k8s-cp-01)
+# Port forward
+kubectl port-forward -n monitoring svc/prometheus-grafana 3000:80
+
+# یا از طریق NodePort
+# http://192.168.10.151:30091
+# Username: admin
+# Password: admin
 ```
 
 ---
@@ -1407,79 +1439,166 @@ EOF
 
 ---
 
-## 12. راه‌اندازی Infrastructure Tools
+## 12. راه‌اندازی Infrastructure Tools (اولویت: Jira, Confluence, Nextcloud)
 
-### 12.1. Deploy Jira
+**⚠ مهم**: این بخش با اولویت نصب Jira, Confluence و Nextcloud انجام می‌شود. تمام این سرویس‌ها باید روی Collaboration
+Node (`k8s-collab-01`) deploy شوند.
 
-#### 12.1.1. استفاده از Helm Chart
+### 12.1. ایجاد Namespace و تنظیمات اولیه
 
 ```bash
-# روی Management Node
-helm repo add atlassian-data-center https://atlassian.github.io/data-center-helm-charts
-helm repo update
+# روی Control Plane Node (k8s-cp-01)
+# ایجاد namespace برای Infrastructure Tools
+kubectl create namespace infrastructure
 
-helm install jira atlassian-data-center/jira \
+# ایجاد ResourceQuota برای namespace
+cat <<EOF | kubectl apply -f -
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: infrastructure-quota
+  namespace: infrastructure
+spec:
+  hard:
+    requests.cpu: "20"
+    requests.memory: 40Gi
+    limits.cpu: "40"
+    limits.memory: 80Gi
+    persistentvolumeclaims: "10"
+EOF
+```
+
+### 12.2. Deploy Jira Data Center (اولویت 1)
+
+**⚠ مهم**: Jira images باید در registry محلی (`rr.alefba2.ir`) موجود باشند.
+
+#### 12.2.1. نصب Jira از Nexus
+
+```bash
+# روی Control Plane Node (k8s-cp-01)
+# نصب Jira از Nexus
+helm install jira my-nexus/jira \
   --namespace infrastructure \
+  --set image.registry=rr.alefba2.ir \
+  --set image.repository=atlassian/jira-software \
+  --set image.tag=9.12.0 \
   --set replicaCount=1 \
-  --set database.type=postgresql \
-  --set database.url=cockroachdb.production.svc.cluster.local:26257
+  --set nodeSelector."node-role\.kubernetes\.io/collab"=true \
+  --set tolerations[0].key=collab \
+  --set tolerations[0].operator=Equal \
+  --set tolerations[0].value="true" \
+  --set tolerations[0].effect=NoSchedule \
+  --set persistence.size=200Gi \
+  --set service.type=ClusterIP \
+  --set ingress.enabled=true \
+  --set ingress.hostname=jira.alefba4.ir \
+  --set ingress.tls[0].hosts[0]=jira.alefba4.ir
+
+# یا اگر chart در Nexus نیست، از منبع اصلی pull کنید و به Nexus push کنید
 ```
 
-### 12.2. Deploy Confluence
-
-#### 12.2.1. استفاده از Helm Chart
+#### 12.2.2. بررسی Status
 
 ```bash
-# روی Management Node
-helm install confluence atlassian-data-center/confluence \
+# روی Control Plane Node (k8s-cp-01)
+kubectl get pods -n infrastructure -l app=jira
+kubectl get svc -n infrastructure -l app=jira
+kubectl get ingress -n infrastructure
+```
+
+### 12.3. Deploy Confluence Data Center (اولویت 2)
+
+**⚠ مهم**: Confluence images باید در registry محلی (`rr.alefba2.ir`) موجود باشند.
+
+#### 12.3.1. نصب Confluence از Nexus
+
+```bash
+# روی Control Plane Node (k8s-cp-01)
+# نصب Confluence از Nexus
+helm install confluence my-nexus/confluence \
   --namespace infrastructure \
+  --set image.registry=rr.alefba2.ir \
+  --set image.repository=atlassian/confluence \
+  --set image.tag=8.7.2 \
   --set replicaCount=1 \
-  --set database.type=postgresql \
-  --set database.url=cockroachdb.production.svc.cluster.local:26257
+  --set nodeSelector."node-role\.kubernetes\.io/collab"=true \
+  --set tolerations[0].key=collab \
+  --set tolerations[0].operator=Equal \
+  --set tolerations[0].value="true" \
+  --set tolerations[0].effect=NoSchedule \
+  --set persistence.size=200Gi \
+  --set service.type=ClusterIP \
+  --set ingress.enabled=true \
+  --set ingress.hostname=confluence.alefba4.ir \
+  --set ingress.tls[0].hosts[0]=confluence.alefba4.ir
 ```
 
-### 12.3. Deploy Git Server (GitLab)
-
-#### 12.3.1. استفاده از Helm Chart
+#### 12.3.2. بررسی Status
 
 ```bash
-# روی Management Node
-helm repo add gitlab https://charts.gitlab.io
-helm repo update
-
-helm install gitlab gitlab/gitlab \
-  --namespace infrastructure \
-  --set global.hosts.domain=git.example.com \
-  --set certmanager-issuer.email=admin@example.com
+# روی Control Plane Node (k8s-cp-01)
+kubectl get pods -n infrastructure -l app=confluence
+kubectl get svc -n infrastructure -l app=confluence
 ```
 
-### 12.4. Deploy CI/CD (Jenkins)
+### 12.4. Deploy Nextcloud (اولویت 3)
 
-#### 12.4.1. استفاده از Helm Chart
+**⚠ مهم**: Nextcloud images باید در registry محلی (`rr.alefba2.ir`) موجود باشند.
+
+#### 12.4.1. نصب Nextcloud از Nexus
 
 ```bash
-# روی Management Node
-helm repo add jenkins https://charts.jenkins.io
-helm repo update
-
-helm install jenkins jenkins/jenkins \
+# روی Control Plane Node (k8s-cp-01)
+# نصب Nextcloud از Nexus
+helm install nextcloud my-nexus/nextcloud \
   --namespace infrastructure \
+  --set image.registry=rr.alefba2.ir \
+  --set image.repository=library/nextcloud \
+  --set image.tag=28.0.4-apache \
+  --set replicaCount=1 \
+  --set nodeSelector."node-role\.kubernetes\.io/collab"=true \
+  --set tolerations[0].key=collab \
+  --set tolerations[0].operator=Equal \
+  --set tolerations[0].value="true" \
+  --set tolerations[0].effect=NoSchedule \
+  --set persistence.size=300Gi \
+  --set service.type=ClusterIP \
+  --set ingress.enabled=true \
+  --set ingress.hostname=cloud.alefba4.ir \
+  --set ingress.tls[0].hosts[0]=cloud.alefba4.ir
+```
+
+#### 12.4.2. بررسی Status
+
+```bash
+# روی Control Plane Node (k8s-cp-01)
+kubectl get pods -n infrastructure -l app=nextcloud
+kubectl get svc -n infrastructure -l app=nextcloud
+```
+
+### 12.5. Deploy GitLab (اختیاری - بعد از اولویت‌ها)
+
+#### 12.5.1. نصب GitLab از Nexus
+
+```bash
+# روی Control Plane Node (k8s-cp-01)
+helm install gitlab my-nexus/gitlab \
+  --namespace infrastructure \
+  --set global.hosts.domain=git.alefba4.ir \
+  --set global.imageRegistry=rr.alefba2.ir
+```
+
+### 12.6. Deploy Jenkins (اختیاری - بعد از اولویت‌ها)
+
+#### 12.6.1. نصب Jenkins از Nexus
+
+```bash
+# روی Control Plane Node (k8s-cp-01)
+helm install jenkins my-nexus/jenkins \
+  --namespace infrastructure \
+  --set controller.image.registry=rr.alefba2.ir \
   --set controller.serviceType=NodePort \
   --set controller.serviceNodePort=30092
-```
-
-### 12.5. Deploy File Management (Nextcloud)
-
-#### 12.5.1. استفاده از Helm Chart
-
-```bash
-# روی Management Node
-helm repo add nextcloud https://nextcloud.github.io/helm/
-helm repo update
-
-helm install nextcloud nextcloud/nextcloud \
-  --namespace infrastructure \
-  --set persistence.size=500Gi
 ```
 
 ---

@@ -473,36 +473,36 @@ curl -u k8s-reader -T ./index.yaml https://mn.alefba2.ir/repository/helm-charts/
 ```bash
 # 1. Loki Stack Imagess to match your stack
 # Pull images
-docker pull docker.io/grafana/loki:3.6
-docker pull docker.io/grafana/promtail:3.6
+nerdctl pull docker.io/grafana/loki:3.6
+nerdctl pull docker.io/grafana/promtail:3.6
 
 # Tag images
-docker tag docker.io/grafana/loki:3.6 rr.alefba2.ir/grafana/loki:3.6
-docker tag docker.io/grafana/promtail:3.6 rr.alefba2.ir/grafana/promtail:3.6
+nerdctl tag docker.io/grafana/loki:3.6 rr.alefba2.ir/grafana/loki:3.6
+nerdctl tag docker.io/grafana/promtail:3.6 rr.alefba2.ir/grafana/promtail:3.6
 
 # Push images
-docker push rr.alefba2.ir/grafana/loki:3.6
-docker push rr.alefba2.ir/grafana/promtail:3.6
+nerdctl push rr.alefba2.ir/grafana/loki:3.6
+nerdctl push rr.alefba2.ir/grafana/promtail:3.6
 
 # 2. Tempo Image
 # Pull image
-docker pull docker.io/grafana/tempo:2.10.0
+nerdctl pull docker.io/grafana/tempo:2.10.0
 
 # Tag image
-docker tag docker.io/grafana/tempo:2.10.0 rr.alefba2.ir/grafana/tempo:2.10.0
+nerdctl tag docker.io/grafana/tempo:2.10.0 rr.alefba2.ir/grafana/tempo:2.10.0
 
 # Push image
-docker push rr.alefba2.ir/grafana/tempo:2.10.0
+nerdctl push rr.alefba2.ir/grafana/tempo:2.10.0
 
 # 3. Grafana Agent Image
 # Pull image
-docker pull docker.io/grafana/agent:v0.44.7
+nerdctl pull docker.io/grafana/agent:v0.44.7
 
 # Tag image
-docker tag docker.io/grafana/agent:v0.44.7 rr.alefba2.ir/grafana/agent:v0.44.7
+nerdctl tag docker.io/grafana/agent:v0.44.7 rr.alefba2.ir/grafana/agent:v0.44.7
 
 # Push image
-docker push rr.alefba2.ir/grafana/agent:v0.44.7
+nerdctl push rr.alefba2.ir/grafana/agent:v0.44.7
 
 # 5. Helm Charts (unchanged)
 # Add repositories
@@ -682,6 +682,17 @@ nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.9.0
 |------------|---------------------------------------------|----------|-----------------------------|
 | `keycloak` | `https://codecentric.github.io/helm-charts` | `25.0.4` | Push to Nexus `helm-charts` |
 
+```bash
+nerdctl pull quay.io/keycloak/keycloak:26.5.2
+nerdctl tag quay.io/keycloak/keycloak:26.5.2 rr.alefba2.ir/keycloak/keycloak:26.5.2
+nerdctl push rr.alefba2.ir/keycloak/keycloak:26.5.2
+
+helm repo add codecentric https://codecentric.github.io/helm-charts
+helm pull codecentric/keycloak --version 26.5.2
+helm package keycloak-26.5.2.tgz --destination ./helm-charts
+helm push keycloak-26.5.2.tgz nexus-repo
+```
+
 ### 7.2. Trivy Operator
 
 | Image                    | Version  | Source    | Download Link                             | Push Command                                               |
@@ -693,6 +704,17 @@ nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.9.0
 | Chart            | Repository                                   | Version  | Download/Push               |
 |------------------|----------------------------------------------|----------|-----------------------------|
 | `trivy-operator` | `https://aquasecurity.github.io/helm-charts` | `0.21.0` | Push to Nexus `helm-charts` |
+
+```bash
+nerdctl pull aquasec/trivy-operator:0.29.0
+nerdctl tag aquasec/trivy-operator:0.29.0 rr.alefba2.ir/aquasec/trivy-operator:0.29.0
+nerdctl push rr.alefba2.ir/aquasec/trivy-operator:0.29.0
+
+helm repo add aqua https://aquasecurity.github.io/helm-charts
+helm pull aqua/trivy-operator --version 0.31.0
+helm package trivy-operator-0.31.0.tgz --destination ./helm-charts
+helm push trivy-operator-0.31.0.tgz nexus-repo
+```
 
 ### 7.3. Falco
 
@@ -707,6 +729,23 @@ nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.9.0
 |---------|------------------------------------------|---------|-----------------------------|
 | `falco` | `https://falcosecurity.github.io/charts` | `4.0.0` | Push to Nexus `helm-charts` |
 
+```bash
+nerdctl pull falcosecurity/falco:0.43.0
+nerdctl pull falcosecurity/falcosidekick:2.32.0
+
+nerdctl tag falcosecurity/falco:0.43.0 rr.alefba2.ir/falcosecurity/falco:0.43.0
+nerdctl tag falcosecurity/falcosidekick:2.32.0 rr.alefba2.ir/falcosecurity/falcosidekick:2.32.0
+
+nerdctl push rr.alefba2.ir/falcosecurity/falco:0.43.0
+nerdctl push rr.alefba2.ir/falcosecurity/falcosidekick:2.32.0
+
+helm repo add falcosecurity https://falcosecurity.github.io/charts
+helm pull falcosecurity/falco --version 8.0.0
+helm package falco-8.0.0.tgz --destination ./helm-charts
+helm push falco-8.0.0.tgz nexus-repo
+
+```
+
 ### 7.4. OPA Gatekeeper (Policy & Admission Control)
 
 | Image                        | Version   | Source    | Download Link                                  | Push Command                                                    |
@@ -720,6 +759,18 @@ nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.9.0
 | `gatekeeper` | `https://open-policy-agent.github.io/gatekeeper/charts` | `v3.15.0` | Push to Nexus `helm-charts` |
 
 **نکته:** OPA Gatekeeper برای Policy Enforcement و Admission Control ضروری است. جایگزین ساده‌تر: **Kyverno** (در زیر).
+
+```bash
+nerdctl pull openpolicyagent/gatekeeper:v3.21.0
+nerdctl tag openpolicyagent/gatekeeper:v3.21.0 rr.alefba2.ir/openpolicyagent/gatekeeper:v3.21.0
+nerdctl push rr.alefba2.ir/openpolicyagent/gatekeeper:v3.21.0
+
+helm repo add gatekeeper https://open-policy-agent.github.io/gatekeeper/charts
+helm pull gatekeeper/gatekeeper --version 3.21.0
+helm package gatekeeper-3.21.0.tgz --destination ./helm-charts
+helm push gatekeeper-3.21.0.tgz nexus-repo
+
+```
 
 ### 7.5. Kyverno (جایگزین ساده‌تر برای OPA)
 
@@ -737,6 +788,22 @@ nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.9.0
 **نکته:** Kyverno ساده‌تر از OPA Gatekeeper است و برای Policy Management در Kubernetes توصیه می‌شود. حداقل یکی از این
 دو (OPA یا Kyverno) برای Production ضروری است.
 
+```bash
+nerdctl pull ghcr.io/kyverno/kyverno:v1.17.0
+nerdctl pull ghcr.io/kyverno/kyvernopre:v1.17.0
+
+nerdctl tag ghcr.io/kyverno/kyverno:v1.17.0 rr.alefba2.ir/kyverno/kyverno:v1.17.0
+nerdctl tag ghcr.io/kyverno/kyvernopre:v1.17.0 rr.alefba2.ir/kyverno/kyvernopre:v1.17.0
+
+nerdctl push rr.alefba2.ir/kyverno/kyverno:v1.17.0
+nerdctl push rr.alefba2.ir/kyverno/kyvernopre:v1.17.0
+
+helm repo add kyverno https://kyverno.github.io/kyverno/
+helm pull kyverno/kyverno --version v3.3.0
+helm package kyverno-v3.3.0.tgz --destination ./helm-charts
+helm push kyverno-v3.3.0.tgz nexus-repo
+```
+
 ---
 
 ## Phase 8: Infrastructure Tools
@@ -753,6 +820,17 @@ nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.9.0
 |--------|-------------------------------------------------------|---------|-----------------------------|
 | `jira` | `https://atlassian.github.io/data-center-helm-charts` | `2.0.0` | Push to Nexus `helm-charts` |
 
+```bash
+nerdctl pull atlassian/jira-software:9.12.0
+nerdctl tag atlassian/jira-software:9.12.0 rr.alefba2.ir/atlassian/jira-software:9.12.0
+nerdctl push rr.alefba2.ir/atlassian/jira-software:9.12.0
+
+helm repo add atlassian https://atlassian.github.io/data-center-helm-charts
+helm pull atlassian/jira --version 2.0.0
+helm package jira-2.0.0.tgz --destination ./helm-charts
+helm push jira-2.0.0.tgz nexus-repo
+```
+
 ### 8.2. Confluence Data Center
 
 | Image                  | Version | Source    | Download Link                          | Push Command                                            |
@@ -764,6 +842,18 @@ nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.9.0
 | Chart        | Repository                                            | Version | Download/Push               |
 |--------------|-------------------------------------------------------|---------|-----------------------------|
 | `confluence` | `https://atlassian.github.io/data-center-helm-charts` | `2.0.0` | Push to Nexus `helm-charts` |
+
+```bash
+nerdctl pull atlassian/confluence:8.7.2
+nerdctl tag atlassian/confluence:8.7.2 rr.alefba2.ir/atlassian/confluence:8.7.2
+nerdctl push rr.alefba2.ir/atlassian/confluence:8.7.2
+
+helm repo add atlassian https://atlassian.github.io/data-center-helm-charts
+helm pull atlassian/confluence --version 2.0.0
+helm package confluence-2.0.0.tgz --destination ./helm-charts
+helm push confluence-2.0.0.tgz nexus-repo
+
+```
 
 ### 8.3. GitLab
 
@@ -778,6 +868,23 @@ nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.9.0
 |----------|----------------------------|---------|-----------------------------|
 | `gitlab` | `https://charts.gitlab.io` | `7.7.0` | Push to Nexus `helm-charts` |
 
+```bash
+nerdctl pull gitlab/gitlab-ce:17.0.0-ce.0
+nerdctl pull gitlab/gitlab-runner:v17.0.0
+
+nerdctl tag gitlab/gitlab-ce:17.0.0-ce.0 rr.alefba2.ir/gitlab/gitlab-ce:17.0.0-ce.0
+nerdctl tag gitlab/gitlab-runner:v17.0.0 rr.alefba2.ir/gitlab/gitlab-runner:v17.0.0
+
+nerdctl push rr.alefba2.ir/gitlab/gitlab-ce:17.0.0-ce.0
+nerdctl push rr.alefba2.ir/gitlab/gitlab-runner:v17.0.0
+
+helm repo add gitlab https://charts.gitlab.io
+helm pull gitlab/gitlab --version 7.7.0
+helm package gitlab-7.7.0.tgz --destination ./helm-charts
+helm push gitlab-7.7.0.tgz nexus-repo
+
+```
+
 ### 8.4. Jenkins
 
 | Image             | Version       | Source    | Download Link                           | Push Command                                             |
@@ -789,6 +896,18 @@ nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.9.0
 | Chart     | Repository                  | Version | Download/Push               |
 |-----------|-----------------------------|---------|-----------------------------|
 | `jenkins` | `https://charts.jenkins.io` | `5.3.0` | Push to Nexus `helm-charts` |
+
+```bash
+nerdctl pull jenkins/jenkins:2.452-jdk17
+nerdctl tag jenkins/jenkins:2.452-jdk17 rr.alefba2.ir/jenkins/jenkins:2.452-jdk17
+nerdctl push rr.alefba2.ir/jenkins/jenkins:2.452-jdk17
+
+helm repo add jenkins https://charts.jenkins.io
+helm pull jenkins/jenkins --version 5.3.0
+helm package jenkins-5.3.0.tgz --destination ./helm-charts
+helm push jenkins-5.3.0.tgz nexus-repo
+
+```
 
 ### 8.5. Nextcloud
 
@@ -802,11 +921,29 @@ nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.9.0
 |-------------|-------------------------------------|---------|-----------------------------|
 | `nextcloud` | `https://nextcloud.github.io/helm/` | `2.1.0` | Push to Nexus `helm-charts` |
 
+```bash
+nerdctl pull nextcloud:28.0.4-apache
+nerdctl tag nextcloud:28.0.4-apache rr.alefba2.ir/library/nextcloud:28.0.4-apache
+nerdctl push rr.alefba2.ir/library/nextcloud:28.0.4-apache
+
+helm repo add nextcloud https://nextcloud.github.io/helm/
+helm pull nextcloud/nextcloud --version 2.1.0
+helm package nextcloud-2.1.0.tgz --destination ./helm-charts
+helm push nextcloud-2.1.0.tgz nexus-repo
+
+```
+
 ### 8.6. Mayan EDMS
 
-| Image                 | Version | Source    | Download Link                         | Push Command                                           |
-|-----------------------|---------|-----------|---------------------------------------|--------------------------------------------------------|
-| `mayanedms/mayanedms` | `5.2.0` | docker.io | `docker.io/mayanedms/mayanedms:5.2.0` | `nerdctl push rr.alefba2.ir/mayanedms/mayanedms:5.2.0` |
+| Image                 | Version | Source    | Download Link                          | Push Command                                            |
+|-----------------------|---------|-----------|----------------------------------------|---------------------------------------------------------|
+| `mayanedms/mayanedms` | `5.2.0` | docker.io | `docker.io/mayanedms/mayanedms:v4.9.8` | `nerdctl push rr.alefba2.ir/mayanedms/mayanedms:v4.9.8` |
+
+```bash
+nerdctl pull mayanedms/mayanedms:v4.9.8
+nerdctl tag mayanedms/mayanedms:v4.9.8 rr.alefba2.ir/mayanedms/mayanedms:v4.9.8
+nerdctl push rr.alefba2.ir/mayanedms/mayanedms:v4.9.8
+```
 
 ---
 
@@ -820,6 +957,20 @@ nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.9.0
 | `eclipse-temurin` | `21-jre-alpine` | docker.io | `docker.io/library/eclipse-temurin:21-jre-alpine` | `nerdctl push rr.alefba2.ir/library/eclipse-temurin:21-jre-alpine` |
 | `distroless/java` | `21-nonroot`    | gcr.io    | `gcr.io/distroless/java21:nonroot`                | `nerdctl push rr.alefba2.ir/distroless/java21:nonroot`             |
 
+```bash
+nerdctl pull eclipse-temurin:21-jdk-alpine
+nerdctl pull eclipse-temurin:21-jre-alpine
+nerdctl pull gcr.io/distroless/java21:nonroot
+
+nerdctl tag eclipse-temurin:21-jdk-alpine rr.alefba2.ir/library/eclipse-temurin:21-jdk-alpine
+nerdctl tag eclipse-temurin:21-jre-alpine rr.alefba2.ir/library/eclipse-temurin:21-jre-alpine
+nerdctl tag gcr.io/distroless/java21:nonroot rr.alefba2.ir/distroless/java21:nonroot
+
+nerdctl push rr.alefba2.ir/library/eclipse-temurin:21-jdk-alpine
+nerdctl push rr.alefba2.ir/library/eclipse-temurin:21-jre-alpine
+nerdctl push rr.alefba2.ir/distroless/java21:nonroot
+```
+
 ### 9.2. Node.js Base Images (برای Puppeteer Service)
 
 | Image  | Version     | Source    | Download Link                      | Push Command                                        |
@@ -827,11 +978,28 @@ nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.9.0
 | `node` | `20-alpine` | docker.io | `docker.io/library/node:20-alpine` | `nerdctl push rr.alefba2.ir/library/node:20-alpine` |
 | `node` | `20-slim`   | docker.io | `docker.io/library/node:20-slim`   | `nerdctl push rr.alefba2.ir/library/node:20-slim`   |
 
+```bash
+nerdctl pull node:20-alpine
+nerdctl pull node:20-slim
+
+nerdctl tag node:20-alpine rr.alefba2.ir/library/node:20-alpine
+nerdctl tag node:20-slim rr.alefba2.ir/library/node:20-slim
+
+nerdctl push rr.alefba2.ir/library/node:20-alpine
+nerdctl push rr.alefba2.ir/library/node:20-slim
+```
+
 ### 9.3. Nginx (برای Frontend)
 
 | Image   | Version       | Source    | Download Link                         | Push Command                                           |
 |---------|---------------|-----------|---------------------------------------|--------------------------------------------------------|
 | `nginx` | `1.27-alpine` | docker.io | `docker.io/library/nginx:1.27-alpine` | `nerdctl push rr.alefba2.ir/library/nginx:1.27-alpine` |
+
+```bash
+nerdctl pull nginx:1.27-alpine
+nerdctl tag nginx:1.27-alpine rr.alefba2.ir/library/nginx:1.27-alpine
+nerdctl push rr.alefba2.ir/library/nginx:1.27-alpine
+```
 
 ### 9.4. Base Images اضافی (برای Utility)
 
@@ -842,6 +1010,17 @@ nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.9.0
 
 **نکته:** این base images برای debugging و utility containers مفید هستند.
 
+```bash
+nerdctl pull busybox:1.36
+nerdctl pull alpine:3.19
+
+nerdctl tag busybox:1.36 rr.alefba2.ir/library/busybox:1.36
+nerdctl tag alpine:3.19 rr.alefba2.ir/library/alpine:3.19
+
+nerdctl push rr.alefba2.ir/library/busybox:1.36
+nerdctl push rr.alefba2.ir/library/alpine:3.19
+```
+
 ---
 
 ## Phase 10: CI/CD Tools
@@ -850,7 +1029,7 @@ nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.9.0
 
 | Image                            | Version      | Source    | Download Link                                   | Push Command                                                       |
 |----------------------------------|--------------|-----------|-------------------------------------------------|--------------------------------------------------------------------|
-| `argoproj/argocd`                | `v2.10.4`    | quay.io   | `quay.io/argoproj/argocd:v2.10.4`               | `nerdctl push rr.alefba2.ir/argoproj/argocd:v2.10.4`               |
+| `argoproj/argocd`                | `v2.10.4`    | quay.io   | `quay.io/argoproj/argocd:v3.0.23`               | `nerdctl push rr.alefba2.ir/argoproj/argocd:v2.10.4`               |
 | `argoproj/argocd-repo-server`    | `v2.10.4`    | quay.io   | `quay.io/argoproj/argocd-repo-server:v2.10.4`   | `nerdctl push rr.alefba2.ir/argoproj/argocd-repo-server:v2.10.4`   |
 | `argoproj/argocd-applicationset` | `v0.9.0`     | quay.io   | `quay.io/argoproj/argocd-applicationset:v0.9.0` | `nerdctl push rr.alefba2.ir/argoproj/argocd-applicationset:v0.9.0` |
 | `argoproj/argocd-image-updater`  | `v0.12.3`    | quay.io   | `quay.io/argoproj/argocd-image-updater:v0.12.3` | `nerdctl push rr.alefba2.ir/argoproj/argocd-image-updater:v0.12.3` |
@@ -864,11 +1043,49 @@ nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.9.0
 |-----------|----------------------------------------|---------|-----------------------------|
 | `argo-cd` | `https://argoproj.github.io/argo-helm` | `7.6.0` | Push to Nexus `helm-charts` |
 
+```bash
+nerdctl pull quay.io/argoproj/argocd:v3.0.23
+
+nerdctl pull quay.io/argoproj/argocd-repo-server:v2.10.4
+
+nerdctl pull quay.io/argoproj/argocd-applicationset:v0.9.0
+
+nerdctl pull quay.io/argoproj/argocd-image-updater:v0.12.3
+nerdctl pull quay.io/argoproj/argocd-notifications:v2.10.4
+
+nerdctl pull quay.io/argoproj/argocd-rollouts:v2.10.4
+
+nerdctl tag quay.io/argoproj/argocd:v3.0.23 rr.alefba2.ir/argoproj/argocd:v2.10.4
+nerdctl tag quay.io/argoproj/argocd-repo-server:v2.10.4 rr.alefba2.ir/argoproj/argocd-repo-server:v2.10.4
+nerdctl tag quay.io/argoproj/argocd-applicationset:v0.9.0 rr.alefba2.ir/argoproj/argocd-applicationset:v0.9.0
+nerdctl tag quay.io/argoproj/argocd-image-updater:v0.12.3 rr.alefba2.ir/argoproj/argocd-image-updater:v0.12.3
+nerdctl tag quay.io/argoproj/argocd-notifications:v2.10.4 rr.alefba2.ir/argoproj/argocd-notifications:v2.10.4
+nerdctl tag quay.io/argoproj/argocd-rollouts:v2.10.4 rr.alefba2.ir/argoproj/argocd-rollouts:v2.10.4
+
+nerdctl push rr.alefba2.ir/argoproj/argocd:v2.10.4
+nerdctl push rr.alefba2.ir/argoproj/argocd-repo-server:v2.10.4
+nerdctl push rr.alefba2.ir/argoproj/argocd-applicationset:v0.9.0
+nerdctl push rr.alefba2.ir/argoproj/argocd-image-updater:v0.12.3
+nerdctl push rr.alefba2.ir/argoproj/argocd-notifications:v2.10.4
+nerdctl push rr.alefba2.ir/argoproj/argocd-rollouts:v2.10.4
+
+helm repo add argo https://argoproj.github.io/argo-helm
+helm pull argo/argo-cd --version 7.6.0
+helm package argo-cd-7.6.0.tgz --destination ./helm-charts
+helm push argo-cd-7.6.0.tgz nexus-repo
+```
+
 ### 10.2. Spring Boot Admin
 
-| Image                           | Version  | Source    | Download Link                                    | Push Command                                                      |
-|---------------------------------|----------|-----------|--------------------------------------------------|-------------------------------------------------------------------|
-| `codecentric/spring-boot-admin` | `2.11.0` | docker.io | `docker.io/codecentric/spring-boot-admin:2.11.0` | `nerdctl push rr.alefba2.ir/codecentric/spring-boot-admin:2.11.0` |
+| Image                           | Version  | Source    | Download Link                                   | Push Command                                                     |
+|---------------------------------|----------|-----------|-------------------------------------------------|------------------------------------------------------------------|
+| `codecentric/spring-boot-admin` | `2.11.0` | docker.io | `docker.io/codecentric/spring-boot-admin:2.6.7` | `nerdctl push rr.alefba2.ir/codecentric/spring-boot-admin:2.6.7` |
+
+```bash
+nerdctl pull codecentric/spring-boot-admin:2.6.7
+nerdctl tag codecentric/spring-boot-admin:2.6.7 rr.alefba2.ir/codecentric/spring-boot-admin:2.6.7
+nerdctl push rr.alefba2.ir/codecentric/spring-boot-admin:2.6.7
+```
 
 ---
 
@@ -893,12 +1110,48 @@ nerdctl push rr.alefba2.ir/danielqsj/kafka-exporter:v1.9.0
 |----------|----------------------------------------------|---------|-----------------------------|
 | `velero` | `https://vmware-tanzu.github.io/helm-charts` | `6.0.0` | Push to Nexus `helm-charts` |
 
+```bash
+nerdctl pull velero/velero:v1.13.0
+nerdctl pull velero/velero-plugin-for-aws:v1.9.0
+nerdctl pull velero/velero-plugin-for-gcp:v1.9.0
+nerdctl pull velero/velero-plugin-for-csi:v0.7.0
+nerdctl pull velero/velero-plugin-for-local:v0.1.0 ###TODO: This is not found
+
+nerdctl tag velero/velero:v1.13.0 rr.alefba2.ir/velero/velero:v1.13.0
+nerdctl tag velero/velero-plugin-for-aws:v1.9.0 rr.alefba2.ir/velero/velero-plugin-for-aws:v1.9.0
+nerdctl tag velero/velero-plugin-for-gcp:v1.9.0 rr.alefba2.ir/velero/velero-plugin-for-gcp:v1.9.0
+nerdctl tag velero/velero-plugin-for-csi:v0.7.0 rr.alefba2.ir/velero/velero-plugin-for-csi:v0.7.0
+nerdctl tag velero/velero-plugin-for-local:v0.1.0 rr.alefba2.ir/velero/velero-plugin-for-local:v0.1.0
+
+nerdctl push rr.alefba2.ir/velero/velero:v1.13.0
+nerdctl push rr.alefba2.ir/velero/velero-plugin-for-aws:v1.9.0
+nerdctl push rr.alefba2.ir/velero/velero-plugin-for-gcp:v1.9.0
+nerdctl push rr.alefba2.ir/velero/velero-plugin-for-csi:v0.7.0
+nerdctl push rr.alefba2.ir/velero/velero-plugin-for-local:v0.1.0
+
+helm repo add vmware-tanzu https://vmware-tanzu.github.io/helm-charts
+helm pull vmware-tanzu/velero --version 6.0.0
+helm package velero-6.0.0.tgz --destination ./helm-charts
+helm push velero-6.0.0.tgz nexus-repo
+```
+
 ### 11.2. PostgreSQL (برای Mayan EDMS و برخی سرویس‌ها)
 
 | Image      | Version     | Source    | Download Link                          | Push Command                                            |
 |------------|-------------|-----------|----------------------------------------|---------------------------------------------------------|
 | `postgres` | `16-alpine` | docker.io | `docker.io/library/postgres:16-alpine` | `nerdctl push rr.alefba2.ir/library/postgres:16-alpine` |
 | `postgres` | `15-alpine` | docker.io | `docker.io/library/postgres:15-alpine` | `nerdctl push rr.alefba2.ir/library/postgres:15-alpine` |
+
+```bash
+nerdctl pull postgres:16-alpine
+nerdctl pull postgres:15-alpine
+
+nerdctl tag postgres:16-alpine rr.alefba2.ir/library/postgres:16-alpine
+nerdctl tag postgres:15-alpine rr.alefba2.ir/library/postgres:15-alpine
+
+nerdctl push rr.alefba2.ir/library/postgres:16-alpine
+nerdctl push rr.alefba2.ir/library/postgres:15-alpine
+```
 
 ---
 
@@ -1116,7 +1369,7 @@ pull_tag_push "docker.io/gitlab/gitlab-ce:17.0.0-ce.0" "$REGISTRY/gitlab/gitlab-
 pull_tag_push "docker.io/gitlab/gitlab-runner:v17.0.0" "$REGISTRY/gitlab/gitlab-runner:v17.0.0"
 pull_tag_push "docker.io/jenkins/jenkins:2.452-jdk17" "$REGISTRY/jenkins/jenkins:2.452-jdk17"
 pull_tag_push "docker.io/library/nextcloud:28.0.4-apache" "$REGISTRY/library/nextcloud:28.0.4-apache"
-pull_tag_push "docker.io/mayanedms/mayanedms:5.2.0" "$REGISTRY/mayanedms/mayanedms:5.2.0"
+pull_tag_push "docker.io/mayanedms/mayanedms:v4.9.8" "$REGISTRY/mayanedms/mayanedms:v4.9.8"
 
 # Phase 9: Base Images
 pull_tag_push "docker.io/library/eclipse-temurin:21-jdk-alpine" "$REGISTRY/library/eclipse-temurin:21-jdk-alpine"
@@ -1132,7 +1385,7 @@ pull_tag_push "docker.io/library/debian:12-slim" "$REGISTRY/library/debian:12-sl
 pull_tag_push "docker.io/alpine/helm:3.15.3" "$REGISTRY/alpine/helm:3.15.3"
 
 # Phase 10: CI/CD
-pull_tag_push "quay.io/argoproj/argocd:v2.10.4" "$REGISTRY/argoproj/argocd:v2.10.4"
+pull_tag_push "quay.io/argoproj/argocd:v3.0.23" "$REGISTRY/argoproj/argocd:v2.10.4"
 pull_tag_push "quay.io/argoproj/argocd-repo-server:v2.10.4" "$REGISTRY/argoproj/argocd-repo-server:v2.10.4"
 pull_tag_push "quay.io/argoproj/argocd-applicationset:v0.9.0" "$REGISTRY/argoproj/argocd-applicationset:v0.9.0"
 pull_tag_push "quay.io/argoproj/argocd-image-updater:v0.12.3" "$REGISTRY/argoproj/argocd-image-updater:v0.12.3"
@@ -1140,7 +1393,7 @@ pull_tag_push "quay.io/argoproj/argocd-notifications:v2.10.4" "$REGISTRY/argopro
 pull_tag_push "quay.io/argoproj/argocd-rollouts:v2.10.4" "$REGISTRY/argoproj/argocd-rollouts:v2.10.4"
 pull_tag_push "quay.io/argoproj/notifications-controller:v1.5.0" "$REGISTRY/argoproj/notifications-controller:v1.5.0"
 pull_tag_push "quay.io/argoproj/notifications-bot:v1.5.0" "$REGISTRY/argoproj/notifications-bot:v1.5.0"
-pull_tag_push "docker.io/codecentric/spring-boot-admin:2.11.0" "$REGISTRY/codecentric/spring-boot-admin:2.11.0"
+pull_tag_push "docker.io/codecentric/spring-boot-admin:2.6.7" "$REGISTRY/codecentric/spring-boot-admin:2.6.7"
 
 # Phase 11: Backup
 pull_tag_push "docker.io/velero/velero:v1.13.0" "$REGISTRY/velero/velero:v1.13.0"
@@ -1412,7 +1665,7 @@ echo "✓ All Helm charts pushed successfully!"
 | 59 | `gitlab/gitlab-runner`    | `v17.0.0`       | docker.io       | `rr.alefba2.ir/gitlab/gitlab-runner:v17.0.0`    | ~200 MB       |
 | 60 | `jenkins/jenkins`         | `2.452-jdk17`   | docker.io       | `rr.alefba2.ir/jenkins/jenkins:2.452-jdk17`     | ~500 MB       |
 | 61 | `nextcloud`               | `28.0.4-apache` | docker.io       | `rr.alefba2.ir/library/nextcloud:28.0.4-apache` | ~300 MB       |
-| 62 | `mayanedms/mayanedms`     | `5.2.0`         | docker.io       | `rr.alefba2.ir/mayanedms/mayanedms:5.2.0`       | ~500 MB       |
+| 62 | `mayanedms/mayanedms`     | `5.2.0`         | docker.io       | `rr.alefba2.ir/mayanedms/mayanedms:v4.9.8`      | ~500 MB       |
 
 ### Phase 9: Base Images
 
@@ -1437,7 +1690,7 @@ echo "✓ All Helm charts pushed successfully!"
 | 74  | `argoproj/argocd-image-updater`   | `v0.12.3` | quay.io         | `rr.alefba2.ir/argoproj/argocd-image-updater:v0.12.3`    | ~80 MB        |
 | 75  | `argoproj/argocd-notifications`   | `v2.10.4` | quay.io         | `rr.alefba2.ir/argoproj/argocd-notifications:v2.10.4`    | ~100 MB       |
 | 76  | `argoproj/argocd-rollouts`        | `v2.10.4` | quay.io         | `rr.alefba2.ir/argoproj/argocd-rollouts:v2.10.4`         | ~150 MB       |
-| 77  | `spring-boot-admin`               | `2.11.0`  | docker.io       | `rr.alefba2.ir/codecentric/spring-boot-admin:2.11.0`     | ~200 MB       |
+| 77  | `spring-boot-admin`               | `2.11.0`  | docker.io       | `rr.alefba2.ir/codecentric/spring-boot-admin:2.6.7`      | ~200 MB       |
 | 77a | `argocd-notifications-controller` | `v1.5.0`  | quay.io         | `rr.alefba2.ir/argoproj/notifications-controller:v1.5.0` | ~100 MB       |
 | 77b | `argocd-notifications-bot`        | `v1.5.0`  | quay.io         | `rr.alefba2.ir/argoproj/notifications-bot:v1.5.0`        | ~50 MB        |
 
