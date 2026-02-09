@@ -319,12 +319,15 @@ nerdctl push rr.alefba2.ir/k8s/csi-node-driver-registrar:v2.14.0
 
 ### 3.4. cert-manager
 
+> **نکته نسخه:** در حال حاضر نسخهٔ پایدار و موجود در رجیستری برای این استک، `v1.14.4` است (همخوان با Helm chart در همین
+> فایل). نسخهٔ `v1.18.0` هنوز در quay.io منتشر نشده و `docker pull` برای آن خطای `not found` می‌دهد.
+
 | Image                                  | Version   | Source  | Download Link                                      | Push Command                                                          |
 |----------------------------------------|-----------|---------|----------------------------------------------------|-----------------------------------------------------------------------|
-| `cert-manager/cert-manager-controller` | `v1.18.0` | quay.io | `quay.io/jetstack/cert-manager-controller:v1.18.0` | `nerdctl push rr.alefba2.ir/jetstack/cert-manager-controller:v1.18.0` |
-| `cert-manager/cert-manager-webhook`    | `v1.18.0` | quay.io | `quay.io/jetstack/cert-manager-webhook:v1.18.0`    | `nerdctl push rr.alefba2.ir/jetstack/cert-manager-webhook:v1.18.0`    |
-| `cert-manager/cert-manager-cainjector` | `v1.18.0` | quay.io | `quay.io/jetstack/cert-manager-cainjector:v1.18.0` | `nerdctl push rr.alefba2.ir/jetstack/cert-manager-cainjector:v1.18.0` |
-| `cert-manager/cert-manager-ctl`        | `v1.18.0` | quay.io | `quay.io/jetstack/cert-manager-ctl:v1.18.0`        | `nerdctl push rr.alefba2.ir/jetstack/cert-manager-ctl:v1.18.0`        |
+| `cert-manager/cert-manager-controller` | `v1.14.4` | quay.io | `quay.io/jetstack/cert-manager-controller:v1.14.4` | `nerdctl push rr.alefba2.ir/jetstack/cert-manager-controller:v1.14.4` |
+| `cert-manager/cert-manager-webhook`    | `v1.14.4` | quay.io | `quay.io/jetstack/cert-manager-webhook:v1.14.4`    | `nerdctl push rr.alefba2.ir/jetstack/cert-manager-webhook:v1.14.4`    |
+| `cert-manager/cert-manager-cainjector` | `v1.14.4` | quay.io | `quay.io/jetstack/cert-manager-cainjector:v1.14.4` | `nerdctl push rr.alefba2.ir/jetstack/cert-manager-cainjector:v1.14.4` |
+| `cert-manager/cert-manager-ctl`        | `v1.14.4` | quay.io | `quay.io/jetstack/cert-manager-ctl:v1.14.4`        | `nerdctl push rr.alefba2.ir/jetstack/cert-manager-ctl:v1.14.4`        |
 
 **Helm Chart:**
 
@@ -336,20 +339,20 @@ nerdctl push rr.alefba2.ir/k8s/csi-node-driver-registrar:v2.14.0
 
 ```bash
 # روی سرور هلند با اینترنت آزاد (Download Source)
-nerdctl pull quay.io/jetstack/cert-manager-controller:v1.18.0
-nerdctl pull quay.io/jetstack/cert-manager-webhook:v1.18.0
-nerdctl pull quay.io/jetstack/cert-manager-cainjector:v1.18.0
-nerdctl pull quay.io/jetstack/cert-manager-ctl:v1.18.0
+nerdctl pull quay.io/jetstack/cert-manager-controller:v1.14.4
+nerdctl pull quay.io/jetstack/cert-manager-webhook:v1.14.4
+nerdctl pull quay.io/jetstack/cert-manager-cainjector:v1.14.4
+nerdctl pull quay.io/jetstack/cert-manager-ctl:v1.14.4
 
-nerdctl tag quay.io/jetstack/cert-manager-controller:v1.18.0 rr.alefba2.ir/jetstack/cert-manager-controller:v1.18.0
-nerdctl tag quay.io/jetstack/cert-manager-webhook:v1.18.0 rr.alefba2.ir/jetstack/cert-manager-webhook:v1.18.0
-nerdctl tag quay.io/jetstack/cert-manager-cainjector:v1.18.0 rr.alefba2.ir/jetstack/cert-manager-cainjector:v1.18.0
-nerdctl tag quay.io/jetstack/cert-manager-ctl:v1.18.0 rr.alefba2.ir/jetstack/cert-manager-ctl:v1.18.0
+nerdctl tag quay.io/jetstack/cert-manager-controller:v1.14.4 rr.alefba2.ir/jetstack/cert-manager-controller:v1.14.4
+nerdctl tag quay.io/jetstack/cert-manager-webhook:v1.14.4 rr.alefba2.ir/jetstack/cert-manager-webhook:v1.14.4
+nerdctl tag quay.io/jetstack/cert-manager-cainjector:v1.14.4 rr.alefba2.ir/jetstack/cert-manager-cainjector:v1.14.4
+nerdctl tag quay.io/jetstack/cert-manager-ctl:v1.14.4 rr.alefba2.ir/jetstack/cert-manager-ctl:v1.14.4
 
-nerdctl push rr.alefba2.ir/jetstack/cert-manager-controller:v1.18.0
-nerdctl push rr.alefba2.ir/jetstack/cert-manager-webhook:v1.18.0
-nerdctl push rr.alefba2.ir/jetstack/cert-manager-cainjector:v1.18.0
-nerdctl push rr.alefba2.ir/jetstack/cert-manager-ctl:v1.18.0
+nerdctl push rr.alefba2.ir/jetstack/cert-manager-controller:v1.14.4
+nerdctl push rr.alefba2.ir/jetstack/cert-manager-webhook:v1.14.4
+nerdctl push rr.alefba2.ir/jetstack/cert-manager-cainjector:v1.14.4
+nerdctl push rr.alefba2.ir/jetstack/cert-manager-ctl:v1.14.4
 
 # Helm Chart
 helm repo add jetstack https://charts.jetstack.io
@@ -695,25 +698,29 @@ helm push keycloak-26.5.2.tgz nexus-repo
 
 ### 7.2. Trivy Operator
 
+> **نکته نسخه و رجیستری:** ایمیج Trivy Operator در نسخه‌های جدید به GitHub Container Registry منتقل شده است و همهٔ تگ‌ها
+> روی Docker Hub (`docker.io/aquasec/trivy-operator`) منتشر نمی‌شوند. برای همسانی با اسکریپت Helm در همین فایل، از نسخهٔ
+> پایدار `0.31.0` روی Docker Hub استفاده می‌کنیم.
+
 | Image                    | Version  | Source    | Download Link                             | Push Command                                               |
 |--------------------------|----------|-----------|-------------------------------------------|------------------------------------------------------------|
-| `aquasec/trivy-operator` | `0.38.0` | docker.io | `docker.io/aquasec/trivy-operator:0.38.0` | `nerdctl push rr.alefba2.ir/aquasec/trivy-operator:0.38.0` |
+| `aquasec/trivy-operator` | `0.31.0` | docker.io | `docker.io/aquasec/trivy-operator:0.31.0` | `nerdctl push rr.alefba2.ir/aquasec/trivy-operator:0.31.0` |
 
 **Helm Chart:**
 
 | Chart            | Repository                                   | Version  | Download/Push               |
 |------------------|----------------------------------------------|----------|-----------------------------|
-| `trivy-operator` | `https://aquasecurity.github.io/helm-charts` | `0.38.0` | Push to Nexus `helm-charts` |
+| `trivy-operator` | `https://aquasecurity.github.io/helm-charts` | `0.31.0` | Push to Nexus `helm-charts` |
 
 ```bash
-nerdctl pull aquasec/trivy-operator:0.38.0
-nerdctl tag aquasec/trivy-operator:0.38.0 rr.alefba2.ir/aquasec/trivy-operator:0.38.0
-nerdctl push rr.alefba2.ir/aquasec/trivy-operator:0.38.0
+nerdctl pull aquasec/trivy-operator:0.31.0
+nerdctl tag aquasec/trivy-operator:0.31.0 rr.alefba2.ir/aquasec/trivy-operator:0.31.0
+nerdctl push rr.alefba2.ir/aquasec/trivy-operator:0.31.0
 
 helm repo add aqua https://aquasecurity.github.io/helm-charts
-helm pull aqua/trivy-operator --version 0.38.0
-helm package trivy-operator-0.38.0.tgz --destination ./helm-charts
-helm push trivy-operator-0.38.0.tgz nexus-repo
+helm pull aqua/trivy-operator --version 0.31.0
+helm package trivy-operator-0.31.0.tgz --destination ./helm-charts
+helm push trivy-operator-0.31.0.tgz nexus-repo
 ```
 
 ### 7.3. Falco
@@ -1065,19 +1072,19 @@ nerdctl push rr.alefba2.ir/library/nginx:1.29-alpine
 
 | Image     | Version | Source    | Download Link                    | Push Command                                      |
 |-----------|---------|-----------|----------------------------------|---------------------------------------------------|
-| `busybox` | `1.39`  | docker.io | `docker.io/library/busybox:1.39` | `nerdctl push rr.alefba2.ir/library/busybox:1.39` |
+| `busybox` | `1.36`  | docker.io | `docker.io/library/busybox:1.36` | `nerdctl push rr.alefba2.ir/library/busybox:1.36` |
 | `alpine`  | `3.22`  | docker.io | `docker.io/library/alpine:3.22`  | `nerdctl push rr.alefba2.ir/library/alpine:3.22`  |
 
 **نکته:** این base images برای debugging و utility containers مفید هستند.
 
 ```bash
-nerdctl pull busybox:1.39
+nerdctl pull busybox:1.36
 nerdctl pull alpine:3.22
 
-nerdctl tag busybox:1.39 rr.alefba2.ir/library/busybox:1.39
+nerdctl tag busybox:1.36 rr.alefba2.ir/library/busybox:1.36
 nerdctl tag alpine:3.22 rr.alefba2.ir/library/alpine:3.22
 
-nerdctl push rr.alefba2.ir/library/busybox:1.39
+nerdctl push rr.alefba2.ir/library/busybox:1.36
 nerdctl push rr.alefba2.ir/library/alpine:3.22
 ```
 
@@ -1087,15 +1094,21 @@ nerdctl push rr.alefba2.ir/library/alpine:3.22
 
 ### 10.1. ArgoCD
 
-| Image                            | Version      | Source    | Download Link                                    | Push Command                                                        |
-|----------------------------------|--------------|-----------|--------------------------------------------------|---------------------------------------------------------------------|
-| `argoproj/argocd`                | `v3.8.0`     | quay.io   | `quay.io/argoproj/argocd:v3.8.0`                 | `nerdctl push rr.alefba2.ir/argoproj/argocd:v3.8.0`                 |
-| `argoproj/argocd-repo-server`    | `v3.8.0`     | quay.io   | `quay.io/argoproj/argocd-repo-server:v3.8.0`     | `nerdctl push rr.alefba2.ir/argoproj/argocd-repo-server:v3.8.0`     |
-| `argoproj/argocd-applicationset` | `v0.18.0`    | quay.io   | `quay.io/argoproj/argocd-applicationset:v0.18.0` | `nerdctl push rr.alefba2.ir/argoproj/argocd-applicationset:v0.18.0` |
-| `argoproj/argocd-image-updater`  | `v0.18.0`    | quay.io   | `quay.io/argoproj/argocd-image-updater:v0.18.0`  | `nerdctl push rr.alefba2.ir/argoproj/argocd-image-updater:v0.18.0`  |
-| `argoproj/argocd-notifications`  | `v3.8.0`     | quay.io   | `quay.io/argoproj/argocd-notifications:v3.8.0`   | `nerdctl push rr.alefba2.ir/argoproj/argocd-notifications:v3.8.0`   |
-| `argoproj/argocd-rollouts`       | `v2.18.0`    | quay.io   | `quay.io/argoproj/argocd-rollouts:v2.18.0`       | `nerdctl push rr.alefba2.ir/argoproj/argocd-rollouts:v2.18.0`       |
-| `redis`                          | `7.2-alpine` | docker.io | `docker.io/library/redis:7.2-alpine`             | (قبلاً push شده)                                                    |
+| Image                            | Version          | Source    | Download Link                                               | Push Command                                                                   |
+|----------------------------------|------------------|-----------|-------------------------------------------------------------|--------------------------------------------------------------------------------|
+| `argoproj/argocd`                | `SET_AT_INSTALL` | quay.io   | `quay.io/argoproj/argocd:<ARGOCD_TAG>`                      | `nerdctl push rr.alefba2.ir/argoproj/argocd:<ARGOCD_TAG>`                      |
+| `argoproj/argocd-repo-server`    | `SET_AT_INSTALL` | quay.io   | `quay.io/argoproj/argocd-repo-server:<ARGOCD_TAG>`          | `nerdctl push rr.alefba2.ir/argoproj/argocd-repo-server:<ARGOCD_TAG>`          |
+| `argoproj/argocd-applicationset` | `SET_AT_INSTALL` | quay.io   | `quay.io/argoproj/argocd-applicationset:<APPSET_TAG>`       | `nerdctl push rr.alefba2.ir/argoproj/argocd-applicationset:<APPSET_TAG>`       |
+| `argoproj/argocd-image-updater`  | `SET_AT_INSTALL` | quay.io   | `quay.io/argoproj/argocd-image-updater:<IMAGE_UPDATER_TAG>` | `nerdctl push rr.alefba2.ir/argoproj/argocd-image-updater:<IMAGE_UPDATER_TAG>` |
+| `argoproj/argocd-notifications`  | *(استفاده نشود)* | quay.io   | –                                                           | –                                                                              |
+| `argoproj/argocd-rollouts`       | `SET_AT_INSTALL` | quay.io   | `quay.io/argoproj/argocd-rollouts:<ROLLOUTS_TAG>`           | `nerdctl push rr.alefba2.ir/argoproj/argocd-rollouts:<ROLLOUTS_TAG>`           |
+| `redis`                          | `7.2-alpine`     | docker.io | `docker.io/library/redis:7.2-alpine`                        | (قبلاً push شده)                                                               |
+
+> **هشدار:** نسخه‌های مثال `v3.8.0`، `v0.18.0` و `v2.18.0` برای کامپوننت‌های ArgoCD در quay.io هنوز منتشر نشده‌اند و
+`docker pull` برای آن‌ها خطای `not found` یا `401 UNAUTHORIZED` برمی‌گرداند. برای هر کلاستر، مطابق مستندات رسمی ArgoCD و
+> نسخهٔ Helm chart مورد استفاده، تگ‌های واقعی (`<ARGOCD_TAG>`، `<APPSET_TAG>`، `<IMAGE_UPDATER_TAG>`، `<ROLLOUTS_TAG>`) را
+> انتخاب و در این جدول و اسکریپت‌ها جایگزین کن. ایمیج قدیمی `argocd-notifications` دیگر استفاده نمی‌شود و کنترلر/بات
+> نوتیفیکیشن در پایین اسکریپت اضافه شده‌اند.
 
 **Helm Chart:**
 
@@ -1149,12 +1162,16 @@ nerdctl push rr.alefba2.ir/codecentric/spring-boot-admin:2.6.7
 
 ### 11.1. Velero
 
+> **نکته نسخه:** نسخهٔ `v1.18.2` و پلاگین `v0.10.0` در حال حاضر در Docker Hub موجود نیستند و `docker pull` برای آن‌ها
+> خطای `not found` می‌دهد. برای همخوانی با نسخهٔ Helm chart (`6.3.0`) و وضعیت فعلی Velero، از نسخهٔ پایدار `v1.13.0` و
+> پلاگین‌های متناظر استفاده می‌کنیم.
+
 | Image                            | Version   | Source    | Download Link                                     | Push Command                                                       |
 |----------------------------------|-----------|-----------|---------------------------------------------------|--------------------------------------------------------------------|
-| `velero/velero`                  | `v1.18.2` | docker.io | `docker.io/velero/velero:v1.18.2`                 | `nerdctl push rr.alefba2.ir/velero/velero:v1.18.2`                 |
+| `velero/velero`                  | `v1.13.0` | docker.io | `docker.io/velero/velero:v1.13.0`                 | `nerdctl push rr.alefba2.ir/velero/velero:v1.13.0`                 |
 | `velero/velero-plugin-for-aws`   | `v1.13.0` | docker.io | `docker.io/velero/velero-plugin-for-aws:v1.13.0`  | `nerdctl push rr.alefba2.ir/velero/velero-plugin-for-aws:v1.13.0`  |
 | `velero/velero-plugin-for-gcp`   | `v1.13.0` | docker.io | `docker.io/velero/velero-plugin-for-gcp:v1.13.0`  | `nerdctl push rr.alefba2.ir/velero/velero-plugin-for-gcp:v1.13.0`  |
-| `velero/velero-plugin-for-csi`   | `v0.10.0` | docker.io | `docker.io/velero/velero-plugin-for-csi:v0.10.0`  | `nerdctl push rr.alefba2.ir/velero/velero-plugin-for-csi:v0.10.0`  |
+| `velero/velero-plugin-for-csi`   | `v0.7.0`  | docker.io | `docker.io/velero/velero-plugin-for-csi:v0.7.0`   | `nerdctl push rr.alefba2.ir/velero/velero-plugin-for-csi:v0.7.0`   |
 | `velero/velero-plugin-for-local` | `v0.1.0`  | docker.io | `docker.io/velero/velero-plugin-for-local:v0.1.0` | `nerdctl push rr.alefba2.ir/velero/velero-plugin-for-local:v0.1.0` |
 
 **نکته:** Velero plugins بسته به storage backend شما انتخاب می‌شوند. `velero-plugin-for-csi` برای CSI snapshots ضروری
@@ -1167,21 +1184,21 @@ nerdctl push rr.alefba2.ir/codecentric/spring-boot-admin:2.6.7
 | `velero` | `https://vmware-tanzu.github.io/helm-charts` | `6.3.0` | Push to Nexus `helm-charts` |
 
 ```bash
-nerdctl pull velero/velero:v1.18.2
+nerdctl pull velero/velero:v1.13.0
 nerdctl pull velero/velero-plugin-for-aws:v1.13.0
 nerdctl pull velero/velero-plugin-for-gcp:v1.13.0
-nerdctl pull velero/velero-plugin-for-csi:v0.10.0
+nerdctl pull velero/velero-plugin-for-csi:v0.7.0
 # Note: velero-plugin-for-local may not be available in Docker Hub, check GitHub releases if needed
 
-nerdctl tag velero/velero:v1.18.2 rr.alefba2.ir/velero/velero:v1.18.2
+nerdctl tag velero/velero:v1.13.0 rr.alefba2.ir/velero/velero:v1.13.0
 nerdctl tag velero/velero-plugin-for-aws:v1.13.0 rr.alefba2.ir/velero/velero-plugin-for-aws:v1.13.0
 nerdctl tag velero/velero-plugin-for-gcp:v1.13.0 rr.alefba2.ir/velero/velero-plugin-for-gcp:v1.13.0
-nerdctl tag velero/velero-plugin-for-csi:v0.10.0 rr.alefba2.ir/velero/velero-plugin-for-csi:v0.10.0
+nerdctl tag velero/velero-plugin-for-csi:v0.7.0 rr.alefba2.ir/velero/velero-plugin-for-csi:v0.7.0
 
-nerdctl push rr.alefba2.ir/velero/velero:v1.18.2
+nerdctl push rr.alefba2.ir/velero/velero:v1.13.0
 nerdctl push rr.alefba2.ir/velero/velero-plugin-for-aws:v1.13.0
 nerdctl push rr.alefba2.ir/velero/velero-plugin-for-gcp:v1.13.0
-nerdctl push rr.alefba2.ir/velero/velero-plugin-for-csi:v0.10.0
+nerdctl push rr.alefba2.ir/velero/velero-plugin-for-csi:v0.7.0
 
 helm repo add vmware-tanzu https://vmware-tanzu.github.io/helm-charts
 helm pull vmware-tanzu/velero --version 6.3.0
@@ -1368,11 +1385,11 @@ pull_tag_push "quay.io/calico/node-driver-registrar:v3.35.0" "$REGISTRY/quay/cal
 pull_tag_push "registry.k8s.io/metrics-server/metrics-server:v0.8.0" "$REGISTRY/k8s/metrics-server:v0.8.0"
 pull_tag_push "registry.k8s.io/ingress-nginx/controller:v1.12.0" "$REGISTRY/ingress-nginx/controller:v1.12.0"
 pull_tag_push "registry.k8s.io/ingress-nginx/kube-webhook-certgen:v20250101-8b53cabe0" "$REGISTRY/ingress-nginx/kube-webhook-certgen:v20250101-8b53cabe0"
-pull_tag_push "quay.io/jetstack/cert-manager-controller:v1.18.0" "$REGISTRY/jetstack/cert-manager-controller:v1.18.0"
-pull_tag_push "quay.io/jetstack/cert-manager-webhook:v1.18.0" "$REGISTRY/jetstack/cert-manager-webhook:v1.18.0"
-pull_tag_push "quay.io/jetstack/cert-manager-cainjector:v1.18.0" "$REGISTRY/jetstack/cert-manager-cainjector:v1.18.0"
-pull_tag_push "quay.io/jetstack/cert-manager-ctl:v1.18.0" "$REGISTRY/jetstack/cert-manager-ctl:v1.18.0"
-pull_tag_push "quay.io/jetstack/cert-manager-acmesolver:v1.18.0" "$REGISTRY/jetstack/cert-manager-acmesolver:v1.18.0"
+pull_tag_push "quay.io/jetstack/cert-manager-controller:v1.14.4" "$REGISTRY/jetstack/cert-manager-controller:v1.14.4"
+pull_tag_push "quay.io/jetstack/cert-manager-webhook:v1.14.4" "$REGISTRY/jetstack/cert-manager-webhook:v1.14.4"
+pull_tag_push "quay.io/jetstack/cert-manager-cainjector:v1.14.4" "$REGISTRY/jetstack/cert-manager-cainjector:v1.14.4"
+pull_tag_push "quay.io/jetstack/cert-manager-ctl:v1.14.4" "$REGISTRY/jetstack/cert-manager-ctl:v1.14.4"
+pull_tag_push "quay.io/jetstack/cert-manager-acmesolver:v1.14.4" "$REGISTRY/jetstack/cert-manager-acmesolver:v1.14.4"
 # CSI Drivers (برای StorageClass)
 pull_tag_push "registry.k8s.io/sig-storage/snapshot-controller:v6.3.2" "$REGISTRY/k8s/snapshot-controller:v6.3.2"
 pull_tag_push "registry.k8s.io/sig-storage/csi-provisioner:v4.0.0" "$REGISTRY/k8s/csi-provisioner:v4.0.0"
@@ -1407,7 +1424,7 @@ pull_tag_push "docker.io/redpandadata/console:v2.5.0" "$REGISTRY/redpandadata/co
 
 # Phase 7: Security
 pull_tag_push "quay.io/keycloak/keycloak:25.0.4" "$REGISTRY/keycloak/keycloak:25.0.4"
-pull_tag_push "docker.io/aquasec/trivy-operator:0.38.0" "$REGISTRY/aquasec/trivy-operator:0.38.0"
+pull_tag_push "docker.io/aquasec/trivy-operator:0.31.0" "$REGISTRY/aquasec/trivy-operator:0.31.0"
 pull_tag_push "docker.io/falcosecurity/falco:0.40.0" "$REGISTRY/falcosecurity/falco:0.40.0"
 pull_tag_push "docker.io/falcosecurity/falcosidekick:2.6.0" "$REGISTRY/falcosecurity/falcosidekick:2.6.0"
 # OPA Gatekeeper یا Kyverno (انتخاب یکی)
@@ -1419,9 +1436,11 @@ pull_tag_push "ghcr.io/zaproxy/zaproxy:stable" "$REGISTRY/zaproxy/zaproxy:stable
 
 # Phase 8: Infrastructure Tools
 pull_tag_push "docker.io/atlassian/jira-software:9.28.0" "$REGISTRY/atlassian/jira-software:9.28.0"
-pull_tag_push "docker.io/atlassian/confluence:9.3.0" "$REGISTRY/atlassian/confluence:9.3.0"
-pull_tag_push "docker.io/gitlab/gitlab-ce:19.0.0-ce.0" "$REGISTRY/gitlab/gitlab-ce:19.0.0-ce.0"
-pull_tag_push "docker.io/gitlab/gitlab-runner:v19.0.0" "$REGISTRY/gitlab/gitlab-runner:v19.0.0"
+# NOTE: نسخهٔ Confluence را باید در زمان نصب از Docker Hub انتخاب کنی (بخش 8.2 را ببین).
+# pull_tag_push "docker.io/atlassian/confluence:9.3.0" "$REGISTRY/atlassian/confluence:9.3.0"
+# NOTE: نسخه‌های GitLab CE/Runner در این اسکریپت به‌صورت placeholder هستند و باید بر اساس نسخهٔ LTS واقعی تنظیم شوند.
+# pull_tag_push "docker.io/gitlab/gitlab-ce:19.0.0-ce.0" "$REGISTRY/gitlab/gitlab-ce:19.0.0-ce.0"
+# pull_tag_push "docker.io/gitlab/gitlab-runner:v19.0.0" "$REGISTRY/gitlab/gitlab-runner:v19.0.0"
 pull_tag_push "docker.io/jenkins/jenkins:2.480-jdk17" "$REGISTRY/jenkins/jenkins:2.480-jdk17"
 pull_tag_push "docker.io/library/nextcloud:30.0.0-apache" "$REGISTRY/library/nextcloud:30.0.0-apache"
 pull_tag_push "docker.io/mayanedms/mayanedms:v4.9.8" "$REGISTRY/mayanedms/mayanedms:v4.9.8"
@@ -1433,28 +1452,29 @@ pull_tag_push "gcr.io/distroless/java21:nonroot" "$REGISTRY/distroless/java21:no
 pull_tag_push "docker.io/library/node:20-alpine" "$REGISTRY/library/node:20-alpine"
 pull_tag_push "docker.io/library/node:20-slim" "$REGISTRY/library/node:20-slim"
 pull_tag_push "docker.io/library/nginx:1.29-alpine" "$REGISTRY/library/nginx:1.29-alpine"
-pull_tag_push "docker.io/library/busybox:1.39" "$REGISTRY/library/busybox:1.39"
+pull_tag_push "docker.io/library/busybox:1.36" "$REGISTRY/library/busybox:1.36"
 pull_tag_push "docker.io/library/alpine:3.22" "$REGISTRY/library/alpine:3.22"
 pull_tag_push "docker.io/library/ubuntu:22.04" "$REGISTRY/library/ubuntu:22.04"
 pull_tag_push "docker.io/library/debian:12-slim" "$REGISTRY/library/debian:12-slim"
 pull_tag_push "docker.io/alpine/helm:3.15.3" "$REGISTRY/alpine/helm:3.15.3"
 
 # Phase 10: CI/CD
-pull_tag_push "quay.io/argoproj/argocd:v3.8.0" "$REGISTRY/argoproj/argocd:v3.8.0"
-pull_tag_push "quay.io/argoproj/argocd-repo-server:v3.8.0" "$REGISTRY/argoproj/argocd-repo-server:v3.8.0"
-pull_tag_push "quay.io/argoproj/argocd-applicationset:v0.18.0" "$REGISTRY/argoproj/argocd-applicationset:v0.18.0"
-pull_tag_push "quay.io/argoproj/argocd-image-updater:v0.18.0" "$REGISTRY/argoproj/argocd-image-updater:v0.18.0"
-pull_tag_push "quay.io/argoproj/argocd-notifications:v3.8.0" "$REGISTRY/argoproj/argocd-notifications:v3.8.0"
-pull_tag_push "quay.io/argoproj/argocd-rollouts:v2.18.0" "$REGISTRY/argoproj/argocd-rollouts:v2.18.0"
+# NOTE: نسخه‌های ArgoCD باید در زمان نصب بر اساس مستندات رسمی انتخاب شوند (بخش 10.1 را ببین).
+# pull_tag_push "quay.io/argoproj/argocd:v3.8.0" "$REGISTRY/argoproj/argocd:v3.8.0"
+# pull_tag_push "quay.io/argoproj/argocd-repo-server:v3.8.0" "$REGISTRY/argoproj/argocd-repo-server:v3.8.0"
+# pull_tag_push "quay.io/argoproj/argocd-applicationset:v0.18.0" "$REGISTRY/argoproj/argocd-applicationset:v0.18.0"
+# pull_tag_push "quay.io/argoproj/argocd-image-updater:v0.18.0" "$REGISTRY/argoproj/argocd-image-updater:v0.18.0"
+# pull_tag_push "quay.io/argoproj/argocd-notifications:v3.8.0" "$REGISTRY/argoproj/argocd-notifications:v3.8.0"
+# pull_tag_push "quay.io/argoproj/argocd-rollouts:v2.18.0" "$REGISTRY/argoproj/argocd-rollouts:v2.18.0"
 pull_tag_push "quay.io/argoproj/notifications-controller:v1.5.0" "$REGISTRY/argoproj/notifications-controller:v1.5.0"
 pull_tag_push "quay.io/argoproj/notifications-bot:v1.5.0" "$REGISTRY/argoproj/notifications-bot:v1.5.0"
 pull_tag_push "docker.io/codecentric/spring-boot-admin:2.6.7" "$REGISTRY/codecentric/spring-boot-admin:2.6.7"
 
 # Phase 11: Backup
-pull_tag_push "docker.io/velero/velero:v1.18.2" "$REGISTRY/velero/velero:v1.18.2"
+pull_tag_push "docker.io/velero/velero:v1.13.0" "$REGISTRY/velero/velero:v1.13.0"
 pull_tag_push "docker.io/velero/velero-plugin-for-aws:v1.13.0" "$REGISTRY/velero/velero-plugin-for-aws:v1.13.0"
 pull_tag_push "docker.io/velero/velero-plugin-for-gcp:v1.13.0" "$REGISTRY/velero/velero-plugin-for-gcp:v1.13.0"
-pull_tag_push "docker.io/velero/velero-plugin-for-csi:v0.10.0" "$REGISTRY/velero/velero-plugin-for-csi:v0.10.0"
+pull_tag_push "docker.io/velero/velero-plugin-for-csi:v0.7.0" "$REGISTRY/velero/velero-plugin-for-csi:v0.7.0"
 # Kubernetes Control Plane - Additional versions for upgrade scenarios
 pull_tag_push "registry.k8s.io/kube-apiserver:v1.32.2" "$REGISTRY/k8s/kube-apiserver:v1.32.2"
 pull_tag_push "registry.k8s.io/kube-controller-manager:v1.32.2" "$REGISTRY/k8s/kube-controller-manager:v1.32.2"
