@@ -374,6 +374,13 @@ Example:
 | monitoring    | Monitoring     | 192.168.10.155 |
 | registry      | Registry+Nexus | 192.168.10.160 |
 
+192.168.10.151 k8s-cp-01     
+192.168.10.152 k8s-worker-01
+192.168.10.153 k8s-worker-02
+192.168.10.154 k8s-collab-01
+192.168.10.155 monitoring    
+192.168.10.160 registry
+
 ---
 
 ### 15.2 Hostname & DNS Rules

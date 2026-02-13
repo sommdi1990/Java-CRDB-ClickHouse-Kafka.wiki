@@ -139,45 +139,81 @@ sudo kubeadm init \
 | `calico/typha`                 | `v3.35.0` | quay.io | `quay.io/calico/typha:v3.35.0`                 | `nerdctl push rr.alefba2.ir/quay/calico/typha:v3.35.0`                 |
 | `calico/apiserver`             | `v3.35.0` | quay.io | `quay.io/calico/apiserver:v3.35.0`             | `nerdctl push rr.alefba2.ir/quay/calico/apiserver:v3.35.0`             |
 | `calico/node-driver-registrar` | `v3.35.0` | quay.io | `quay.io/calico/node-driver-registrar:v3.35.0` | `nerdctl push rr.alefba2.ir/quay/calico/node-driver-registrar:v3.35.0` |
-| `tigera/operator`              | `v1.45.0` | quay.io | `quay.io/tigera/operator:v1.45.0`              | `nerdctl push rr.alefba2.ir/tigera/operator:v1.45.0`                   |
+| `tigera/operator`              | `v1.45.0` | quay.io | `quay.io/tigera/operator:v1.40.3`              | `nerdctl push rr.alefba2.ir/tigera/operator:v1.40.3`                   |
 
 **دستورات:**
 
 ```bash
 # روی سرور هلند با اینترنت آزاد (Download Source)
-nerdctl pull quay.io/tigera/operator:v1.45.0
-nerdctl pull quay.io/calico/node:v3.35.0
-nerdctl pull quay.io/calico/cni:v3.35.0
-nerdctl pull quay.io/calico/kube-controllers:v3.35.0
-nerdctl pull quay.io/calico/pod2daemon-flexvol:v3.35.0
-nerdctl pull quay.io/calico/csi:v3.35.0
-nerdctl pull quay.io/calico/typha:v3.35.0
-nerdctl pull quay.io/calico/node-driver-registrar:v3.35.0
-nerdctl pull quay.io/calico/apiserver:v3.35.0
+nerdctl pull quay.io/tigera/operator:v1.40.3
+nerdctl pull quay.io/calico/node:v3.31.3
+nerdctl pull quay.io/calico/cni:v3.31.3
+nerdctl pull quay.io/calico/kube-controllers:v3.31.3
+nerdctl pull quay.io/calico/pod2daemon-flexvol:v3.31.3
+nerdctl pull quay.io/calico/csi:v3.31.3
+nerdctl pull quay.io/calico/typha:v3.31.3
+nerdctl pull quay.io/calico/node-driver-registrar:v3.31.3
+nerdctl pull quay.io/calico/apiserver:v3.31.3
+nerdctl pull quay.io/calico/goldmane:v3.31.3
+nerdctl pull quay.io/calico/whisker:v3.31.3
+nerdctl pull quay.io/calico/whisker-backend:v3.31.3
 
 
 # Tag برای registry محلی (سرور ایران)
-nerdctl tag quay.io/tigera/operator:v1.45.0 rr.alefba2.ir/tigera/operator:v1.45.0
-nerdctl tag quay.io/calico/node:v3.35.0 rr.alefba2.ir/quay/calico/node:v3.35.0
-nerdctl tag quay.io/calico/cni:v3.35.0 rr.alefba2.ir/quay/calico/cni:v3.35.0
-nerdctl tag quay.io/calico/kube-controllers:v3.35.0 rr.alefba2.ir/quay/calico/kube-controllers:v3.35.0
-nerdctl tag quay.io/calico/pod2daemon-flexvol:v3.35.0 rr.alefba2.ir/quay/calico/pod2daemon-flexvol:v3.35.0
-nerdctl tag quay.io/calico/csi:v3.35.0 rr.alefba2.ir/quay/calico/csi:v3.35.0
-nerdctl tag quay.io/calico/typha:v3.35.0 rr.alefba2.ir/quay/calico/typha:v3.35.0
-nerdctl tag quay.io/calico/node-driver-registrar:v3.35.0 rr.alefba2.ir/quay/calico/node-driver-registrar:v3.35.0
-nerdctl tag quay.io/calico/apiserver:v3.35.0 rr.alefba2.ir/quay/calico/apiserver:v3.35.0
+nerdctl tag quay.io/tigera/operator:v1.40.3 rr.alefba2.ir/tigera/operator:v1.40.3
+nerdctl tag quay.io/calico/node:v3.31.3 rr.alefba2.ir/quay/calico/node:v3.31.3
+nerdctl tag quay.io/calico/cni:v3.31.3 rr.alefba2.ir/quay/calico/cni:v3.31.3
+nerdctl tag quay.io/calico/kube-controllers:v3.31.3 rr.alefba2.ir/quay/calico/kube-controllers:v3.31.3
+nerdctl tag quay.io/calico/pod2daemon-flexvol:v3.31.3 rr.alefba2.ir/quay/calico/pod2daemon-flexvol:v3.31.3
+nerdctl tag quay.io/calico/csi:v3.31.3 rr.alefba2.ir/quay/calico/csi:v3.31.3
+nerdctl tag quay.io/calico/typha:v3.31.3 rr.alefba2.ir/quay/calico/typha:v3.31.3
+nerdctl tag quay.io/calico/node-driver-registrar:v3.31.3 rr.alefba2.ir/quay/calico/node-driver-registrar:v3.31.3
+nerdctl tag quay.io/calico/apiserver:v3.31.3 rr.alefba2.ir/quay/calico/apiserver:v3.31.3
+nerdctl tag quay.io/calico/goldmane:v3.31.3 rr.alefba2.ir/quay/calico/goldmane:v3.31.3
+nerdctl tag quay.io/calico/whisker:v3.31.3 rr.alefba2.ir/quay/calico/whisker:v3.31.3
+docker tag quay.io/calico/whisker-backend:v3.31.3 rr.alefba2.ir/quay/calico/whisker-backend:v3.31.3
 
 # Push به registry سرور ایران
-nerdctl login rr.alefba2.ir -u admin -p '<pass>'
-nerdctl push rr.alefba2.ir/tigera/operator:v1.45.0
-nerdctl push rr.alefba2.ir/quay/calico/node:v3.35.0
-nerdctl push rr.alefba2.ir/quay/calico/cni:v3.35.0
-nerdctl push rr.alefba2.ir/quay/calico/kube-controllers:v3.35.0
-nerdctl push rr.alefba2.ir/quay/calico/pod2daemon-flexvol:v3.35.0
-nerdctl push rr.alefba2.ir/quay/calico/csi:v3.35.0
-nerdctl push rr.alefba2.ir/quay/calico/typha:v3.35.0
-nerdctl push rr.alefba2.ir/quay/calico/node-driver-registrar:v3.35.0
-nerdctl push rr.alefba2.ir/quay/calico/apiserver:v3.35.0
+nerdctl push rr.alefba2.ir/tigera/operator:v1.40.3
+nerdctl push rr.alefba2.ir/quay/calico/node:v3.31.3
+nerdctl push rr.alefba2.ir/quay/calico/cni:v3.31.3
+nerdctl push rr.alefba2.ir/quay/calico/kube-controllers:v3.31.3
+nerdctl push rr.alefba2.ir/quay/calico/pod2daemon-flexvol:v3.31.3
+nerdctl push rr.alefba2.ir/quay/calico/csi:v3.31.3
+nerdctl push rr.alefba2.ir/quay/calico/typha:v3.31.3
+nerdctl push rr.alefba2.ir/quay/calico/node-driver-registrar:v3.31.3
+nerdctl push rr.alefba2.ir/quay/calico/apiserver:v3.31.3
+nerdctl push rr.alefba2.ir/quay/calico/goldmane:v3.31.3
+nerdctl push rr.alefba2.ir/quay/calico/whisker:v3.31.3
+docker push rr.alefba2.ir/quay/calico/whisker-backend:v3.31.3
+
+# Tag برای registry محلی (سرور ایران)
+nerdctl tag quay.io/tigera/operator:v1.40.3 rr.alefba2.ir/tigera/operator:v1.40.3
+nerdctl tag quay.io/calico/node:v3.31.3 rr.alefba2.ir/calico/node:v3.31.3
+nerdctl tag quay.io/calico/cni:v3.31.3 rr.alefba2.ir/calico/cni:v3.31.3
+nerdctl tag quay.io/calico/kube-controllers:v3.31.3 rr.alefba2.ir/calico/kube-controllers:v3.31.3
+nerdctl tag quay.io/calico/pod2daemon-flexvol:v3.31.3 rr.alefba2.ir/calico/pod2daemon-flexvol:v3.31.3
+nerdctl tag quay.io/calico/csi:v3.31.3 rr.alefba2.ir/calico/csi:v3.31.3
+nerdctl tag quay.io/calico/typha:v3.31.3 rr.alefba2.ir/calico/typha:v3.31.3
+nerdctl tag quay.io/calico/node-driver-registrar:v3.31.3 rr.alefba2.ir/calico/node-driver-registrar:v3.31.3
+nerdctl tag quay.io/calico/apiserver:v3.31.3 rr.alefba2.ir/calico/apiserver:v3.31.3
+nerdctl tag quay.io/calico/goldmane:v3.31.3 rr.alefba2.ir/calico/goldmane:v3.31.3
+nerdctl tag quay.io/calico/whisker:v3.31.3 rr.alefba2.ir/calico/whisker:v3.31.3
+docker tag quay.io/calico/whisker-backend:v3.31.3 rr.alefba2.ir/calico/whisker-backend:v3.31.3
+
+# Push به registry سرور ایران
+nerdctl push rr.alefba2.ir/tigera/operator:v1.40.3
+nerdctl push rr.alefba2.ir/calico/node:v3.31.3
+nerdctl push rr.alefba2.ir/calico/cni:v3.31.3
+nerdctl push rr.alefba2.ir/calico/kube-controllers:v3.31.3
+nerdctl push rr.alefba2.ir/calico/pod2daemon-flexvol:v3.31.3
+nerdctl push rr.alefba2.ir/calico/csi:v3.31.3
+nerdctl push rr.alefba2.ir/calico/typha:v3.31.3
+nerdctl push rr.alefba2.ir/calico/node-driver-registrar:v3.31.3
+nerdctl push rr.alefba2.ir/calico/apiserver:v3.31.3
+nerdctl push rr.alefba2.ir/calico/goldmane:v3.31.3
+nerdctl push rr.alefba2.ir/calico/whisker:v3.31.3
+docker push rr.alefba2.ir/calico/whisker-backend:v3.31.3
 
 ```
 
@@ -1371,7 +1407,7 @@ pull_tag_push "registry.k8s.io/coredns/coredns:v1.11.3" "$REGISTRY/k8s/coredns:v
 pull_tag_push "registry.k8s.io/pause:3.10.1" "$REGISTRY/k8s/pause:3.10.1"
 
 # Phase 2: Calico
-pull_tag_push "quay.io/tigera/operator:v1.45.0" "$REGISTRY/tigera/operator:v1.45.0"
+pull_tag_push "quay.io/tigera/operator:v1.40.3" "$REGISTRY/tigera/operator:v1.40.3"
 pull_tag_push "quay.io/calico/node:v3.35.0" "$REGISTRY/quay/calico/node:v3.35.0"
 pull_tag_push "quay.io/calico/cni:v3.35.0" "$REGISTRY/quay/calico/cni:v3.35.0"
 pull_tag_push "quay.io/calico/kube-controllers:v3.35.0" "$REGISTRY/quay/calico/kube-controllers:v3.35.0"
@@ -1664,7 +1700,7 @@ echo "✓ All Helm charts pushed successfully!"
 | 14 | `calico/csi`                | `v3.35.0` | quay.io         | `rr.alefba2.ir/quay/calico/csi:v3.35.0`                | ~50 MB        |
 | 15 | `calico/typha`              | `v3.35.0` | quay.io         | `rr.alefba2.ir/quay/calico/typha:v3.35.0`              | ~100 MB       |
 | 16 | `calico/apiserver`          | `v3.35.0` | quay.io         | `rr.alefba2.ir/quay/calico/apiserver:v3.35.0`          | ~80 MB        |
-| 17 | `tigera/operator`           | `v1.45.0` | quay.io         | `rr.alefba2.ir/tigera/operator:v1.45.0`                | ~100 MB       |
+| 17 | `tigera/operator`           | `v1.45.0` | quay.io         | `rr.alefba2.ir/tigera/operator:v1.40.3`                | ~100 MB       |
 
 ### Phase 3: Core Add-ons
 

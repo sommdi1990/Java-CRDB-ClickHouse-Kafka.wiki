@@ -39,6 +39,25 @@
 - **احراز هویت Registry**: `admin:<pass>`
 - **احراز هویت Nexus**: `k8s-reader:<Token>`
 
+### Baseline نسخه‌ها (بر اساس موجودی Registry در تاریخ 2026-02-10)
+
+> این راهنما طوری version-pinning شده که **با موجودی فعلی رجیستری شما** هم‌خوان باشد. اگر بعداً موجودی تغییر کرد،
+> این بخش را هم به‌روزرسانی کنید.
+
+- **Kubernetes images (kubeadm)**: `v1.29.7` (repo: `rr.alefba2.ir/k8s`)
+- **pause**: `rr.alefba2.ir/k8s/pause:3.10`
+- **Calico/Tigera**: `tigera/operator:v1.40.3` + `quay/calico/*:v3.31.3` (در موجودی شما موجود است)
+- **Ingress NGINX**: `rr.alefba2.ir/ingress-nginx/controller:v1.10.1`
+- **Metrics Server**: `rr.alefba2.ir/k8s/metrics-server:v0.8.1`
+- **CockroachDB**: `rr.alefba2.ir/cockroachdb/cockroach:v24.3.25`
+- **Redis**: `rr.alefba2.ir/library/redis:8.4.0`
+- **ClickHouse**: `rr.alefba2.ir/clickhouse/clickhouse-operator:0.26.0` +
+  `rr.alefba2.ir/clickhouse/clickhouse-server:25.12.5`
+- **Redpanda**: `rr.alefba2.ir/redpandadata/redpanda:v25.3.6`
+- **Strimzi**: `rr.alefba2.ir/strimzi/operator:0.50.0` + `rr.alefba2.ir/strimzi/kafka:0.50.0-kafka-4.1.1`
+- **Keycloak**: `rr.alefba2.ir/keycloak/keycloak:26.5.2`
+- **Velero**: `rr.alefba2.ir/velero/velero:v1.17.2` + `rr.alefba2.ir/velero/velero-plugin-for-aws:v1.13.0`
+
 ### راهنمای خواندن دستورات
 
 در تمام دستورات، مشخص شده که:
@@ -140,7 +159,7 @@ helm search repo my-nexus
 
 - **VMware ESXi 8.0**: مجازی‌سازی
 - **Rocky Linux 10**: سیستم عامل پایه
-- **Kubernetes**: نسخه 1.28+ (آخرین نسخه stable)
+- **Kubernetes**: نسخه `v1.29.7` (پیشنهادی بر اساس موجودی رجیستری)
 - **Container Runtime**: containerd یا CRI-O
 - **CNI Plugin**: Calico یا Flannel
 - **Helm**: نسخه 3.12+
@@ -490,6 +509,9 @@ firewall-cmd --reload
 
 ```bash
 # روی همه Nodes
+proxychains sudo dnf update -y
+sudo reboot
+
 sudo swapoff -a
 sudo sed -i '/ swap / s/^\(.*\)$/#\1/g' /etc/fstab
 ```
@@ -536,17 +558,64 @@ sudo firewall-cmd --reload
 ```bash
 # روی همه Kubernetes Nodes (k8s-cp-01, k8s-worker-01, k8s-worker-02, k8s-collab-01)
 # اضافه کردن Docker repository
-sudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
-sudo dnf install -y containerd.io
+#sudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+#sudo dnf install -y containerd.io
+
+sudo dnf remove containerd -y
+curl -LO https://github.com/containerd/containerd/releases/download/v1.7.30/containerd-1.7.30-linux-amd64.tar.gz
+sudo tar -C /usr/local -xzf containerd-1.7.30-linux-amd64.tar.gz
+sudo nano /etc/systemd/system/containerd.service
+
+[Unit]
+Description=containerd container runtime
+Documentation=https://containerd.io
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/containerd
+Type=notify
+Delegate=yes
+KillMode=process
+Restart=always
+RestartSec=5
+LimitNOFILE=1048576
+LimitNPROC=infinity
+LimitCORE=infinity
+
+[Install]
+WantedBy=multi-user.target
+
 
 sudo mkdir -p /etc/containerd
-containerd config default | sudo tee /etc/containerd/config.toml
+sudo containerd config default | sudo tee /etc/containerd/config.toml
+
+sudo systemctl daemon-reload
+sudo systemctl enable --now containerd
+sudo systemctl status containerd
+sudo crictl info
+
+
+# ⚠ اگر کلاستر شما air-gapped است، این repo باید از طریق Nexus/YUM mirror داخلی تامین شود.
+
+#sudo mkdir -p /etc/containerd
+#containerd config default | sudo tee /etc/containerd/config.toml
 
 # تنظیم SystemdCgroup
 sudo sed -i 's/SystemdCgroup = false/SystemdCgroup = true/' /etc/containerd/config.toml
 
 sudo systemctl restart containerd
 sudo systemctl enable containerd
+
+
+# Download the latest stable runc binary (v1.1.12)
+wget https://github.com/opencontainers/runc/releases/download/v1.1.12/runc.amd64
+
+# Install it to /usr/local/sbin
+sudo install -m 755 runc.amd64 /usr/local/sbin/runc
+
+# Verify installation
+which runc
+runc --version
 ```
 
 ### 4.3. نصب kubeadm, kubelet, kubectl
@@ -565,8 +634,9 @@ gpgcheck=1
 gpgkey=https://pkgs.k8s.io/core:/stable:/v1.29/rpm/repodata/repomd.xml.key
 EOF
 
-sudo dnf install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
+proxychains sudo dnf install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
 sudo systemctl enable --now kubelet
+
 ```
 
 ### 4.4. Initialize Control Plane Node
@@ -673,7 +743,11 @@ kubectl get nodes
 helm install calico my-nexus/tigera-operator \
   --namespace tigera-operator \
   --create-namespace \
-  --set installation.registry=rr.alefba2.ir
+  --set installation.registry=rr.alefba2.ir \
+  --set installation.imagePath=quay \
+  --set installation.imagePrefix=calico \
+  --set installation.calicoNetwork.ipPools[0].cidr=192.168.0.0/16
+
 
 # یا اگر chart در Nexus نیست، از منبع اصلی pull کنید و به Nexus push کنید
 # (به Complete-Images-Manifests-Helm-Charts-List مراجعه کنید)
@@ -684,13 +758,17 @@ helm install calico my-nexus/tigera-operator \
 ```bash
 # روی Control Plane Node (k8s-cp-01)
 # دانلود manifest از Nexus
-curl -u k8s-reader:'<Token>' \
+curl -u k8s-reader \
   https://mn.alefba2.ir/repository/k8s-manifests/networking/calico/tigera-operator.yaml \
   -o tigera-operator.yaml
 
-curl -u k8s-reader:'<Token>' \
+curl -u k8s-reader \
   https://mn.alefba2.ir/repository/k8s-manifests/networking/calico/custom-resources.yaml \
   -o custom-resources.yaml
+  
+curl -u k8s-reader \
+  https://mn.alefba2.ir/repository/k8s-manifests/networking/calico/operator-crds.yaml \
+  -o operator-crds.yaml
 
 # ویرایش manifests برای استفاده از registry محلی
 # (اگر image references در manifest هستند، باید به rr.alefba2.ir تغییر یابند)
@@ -782,6 +860,9 @@ rm -rf linux-amd64 helm.tar.gz
 helm version
 ```
 
+**⚠ نکته air-gapped:** اگر اینترنت ندارید، فایل `helm-v3.15.3-linux-amd64.tar.gz` را در Nexus (raw repository) نگه دارید
+و از همانجا دانلود کنید.
+
 #### 7.1.2. پیکربندی Helm برای استفاده از Nexus
 
 ```bash
@@ -801,12 +882,13 @@ helm repo update
 ```bash
 # روی Control Plane Node (k8s-cp-01)
 # دانلود manifest از Nexus
-curl -u k8s-reader:'<Token>' \
+curl -u k8s-reader \
   https://mn.alefba2.ir/repository/k8s-manifests/core/metrics-server.yaml \
   -o metrics-server.yaml
 
 # بررسی و ویرایش image reference در manifest (اگر نیاز باشد)
-# sed -i 's|registry.k8s.io/metrics-server|rr.alefba2.ir/k8s/metrics-server|g' metrics-server.yaml
+# مثال (پیشنهادی بر اساس موجودی شما):
+# sed -i 's|registry.k8s.io/metrics-server/metrics-server:.*|rr.alefba2.ir/k8s/metrics-server:v0.8.1|g' metrics-server.yaml
 
 # نصب Metrics Server
 kubectl apply -f metrics-server.yaml
@@ -942,7 +1024,7 @@ spec:
     spec:
       containers:
         - name: infrastructure-service
-          image: registry.example.com/infrastructure-service:v1.0.0
+          image: rr.alefba2.ir/my-app/infrastructure-service:v1.0.0
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
@@ -1128,7 +1210,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: registry.example.com/frontend:v1.0.0
+          image: rr.alefba2.ir/my-app/frontend:v1.0.0
           ports:
             - containerPort: 80
               name: http
@@ -1241,7 +1323,7 @@ spec:
     spec:
       containers:
         - name: cockroachdb
-          image: cockroachdb/cockroach:v23.1.0
+          image: rr.alefba2.ir/cockroachdb/cockroach:v24.3.25
           ports:
             - containerPort: 26257
               name: grpc
@@ -1301,12 +1383,20 @@ EOF
 
 ```bash
 # روی Management Node
-helm repo add clickhouse https://clickhouse.com/docs/en/operations/kubernetes/clickhouse-operator
-helm repo update
+# ⚠ air-gapped: chart باید داخل Nexus باشد
+# helm search repo my-nexus | grep -i clickhouse
 
-helm install clickhouse clickhouse/clickhouse-operator \
+# نصب ClickHouse Operator از Nexus + استفاده از images رجیستری محلی
+# (کلیدهای دقیق values ممکن است بسته به chart شما متفاوت باشد؛ در صورت نیاز values.yaml را تنظیم کنید)
+helm install clickhouse-operator my-nexus/clickhouse-operator \
   --namespace production \
-  --set replicaCount=3
+  --create-namespace \
+  --set operator.image.registry=rr.alefba2.ir \
+  --set operator.image.repository=clickhouse/clickhouse-operator \
+  --set operator.image.tag=0.26.0 \
+  --set clickhouse.image.registry=rr.alefba2.ir \
+  --set clickhouse.image.repository=clickhouse/clickhouse-server \
+  --set clickhouse.image.tag=25.12.5
 ```
 
 ### 10.3. Deploy Redis
@@ -1333,7 +1423,7 @@ spec:
     spec:
       containers:
         - name: redis
-          image: redis:7-alpine
+          image: rr.alefba2.ir/library/redis:8.4.0
           ports:
             - containerPort: 6379
               name: redis
@@ -1388,13 +1478,17 @@ EOF
 
 ```bash
 # روی Management Node
-helm repo add redpanda https://charts.redpanda.com
-helm repo update
+# ⚠ air-gapped: chart باید داخل Nexus باشد
+# helm search repo my-nexus | grep -i redpanda
 
-helm install redpanda redpanda/redpanda \
+helm install redpanda my-nexus/redpanda \
   --namespace production \
+  --create-namespace \
   --set statefulset.replicas=3 \
-  --set storage.size=200Gi
+  --set storage.size=200Gi \
+  --set image.registry=rr.alefba2.ir \
+  --set image.repository=redpandadata/redpanda \
+  --set image.tag=v25.3.6
 ```
 
 ### 11.2. Deploy Kafka (جایگزین)
@@ -1404,7 +1498,17 @@ helm install redpanda redpanda/redpanda \
 ```bash
 # روی Master Node
 kubectl create namespace kafka
-kubectl apply -f 'https://strimzi.io/install/latest?namespace=kafka' -n kafka
+
+# ⚠ air-gapped: manifest نصب Strimzi باید از Nexus خوانده شود (نه اینترنت)
+curl -u k8s-reader \
+  https://mn.alefba2.ir/repository/k8s-manifests/messaging/strimzi/strimzi-install.yaml \
+  -o strimzi-install.yaml
+
+# مطمئن شوید image ها به رجیستری محلی اشاره می‌کنند:
+# - rr.alefba2.ir/strimzi/operator:0.50.0
+# - rr.alefba2.ir/strimzi/kafka:0.50.0-kafka-4.1.1
+
+kubectl apply -f strimzi-install.yaml -n kafka
 
 # ایجاد Kafka Cluster
 cat <<EOF | kubectl apply -f -
@@ -1611,13 +1715,20 @@ helm install jenkins my-nexus/jenkins \
 
 ```bash
 # روی Management Node
-helm repo add codecentric https://codecentric.github.io/helm-charts
-helm repo update
+# ⚠ air-gapped: chart باید داخل Nexus باشد (به جای repo اینترنتی)
+# helm search repo my-nexus | grep -i keycloak
 
-helm install keycloak codecentric/keycloak \
+helm install keycloak my-nexus/keycloak \
   --namespace infrastructure \
+  --create-namespace \
   --set replicaCount=2 \
-  --set postgresql.enabled=true
+  --set image.registry=rr.alefba2.ir \
+  --set image.repository=keycloak/keycloak \
+  --set image.tag=26.5.2 \
+  --set postgresql.enabled=true \
+  --set postgresql.image.registry=rr.alefba2.ir \
+  --set postgresql.image.repository=library/postgres \
+  --set postgresql.image.tag=16-alpine
 ```
 
 ### 13.2. تنظیم RBAC
@@ -1948,9 +2059,11 @@ EOF
 
 ```bash
 # روی Management Node
-wget https://github.com/vmware-tanzu/velero/releases/download/v1.12.0/velero-v1.12.0-linux-amd64.tar.gz
-tar -xzf velero-v1.12.0-linux-amd64.tar.gz
-sudo mv velero-v1.12.0-linux-amd64/velero /usr/local/bin/
+# ⚠ air-gapped: فایل باینری velero را در Nexus نگهداری کنید و از همانجا دانلود کنید
+# نسخه پیشنهادی (بر اساس موجودی رجیستری): v1.17.2
+wget https://github.com/vmware-tanzu/velero/releases/download/v1.17.2/velero-v1.17.2-linux-amd64.tar.gz
+tar -xzf velero-v1.17.2-linux-amd64.tar.gz
+sudo mv velero-v1.17.2-linux-amd64/velero /usr/local/bin/
 ```
 
 #### 14.1.2. نصب Velero در Cluster
@@ -1960,7 +2073,8 @@ sudo mv velero-v1.12.0-linux-amd64/velero /usr/local/bin/
 # نیاز به S3-compatible storage
 velero install \
   --provider aws \
-  --plugins velero/velero-plugin-for-aws:v1.8.0 \
+  --image rr.alefba2.ir/velero/velero:v1.17.2 \
+  --plugins rr.alefba2.ir/velero/velero-plugin-for-aws:v1.13.0 \
   --bucket my-backup-bucket \
   --secret-file ./credentials-velero \
   --use-volume-snapshots=false \
@@ -1999,7 +2113,7 @@ spec:
         spec:
           containers:
             - name: backup
-              image: cockroachdb/cockroach:v23.1.0
+              image: rr.alefba2.ir/cockroachdb/cockroach:v24.3.25
               command:
                 - /cockroach/cockroach
                 - dump
@@ -2161,7 +2275,7 @@ env:
 #### 16.2.2. Database Tuning
 
 ```yaml
-# CockroachDB
+# Cockro achDB
 --cache=25%
 --max-sql-memory=25%
 
