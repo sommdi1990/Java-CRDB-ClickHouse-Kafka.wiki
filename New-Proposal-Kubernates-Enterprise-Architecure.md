@@ -1,4 +1,4 @@
-# Kubernetes Enterprise Architecture – alefba4.ir
+# Kubernetes Enterprise Architecture – alefba3.ir
 
 ## Rocky Linux 10 – Revision 3 (Registry & Nexus Infrastructure)
 
@@ -145,22 +145,22 @@ fs.inotify.max_user_watches=524288
 
 - ingress-nginx (DaemonSet)
 - cert-manager
-- wildcard TLS for `*.alefba4.ir`
+- wildcard TLS for `*.alefba3.ir`
 
 ---
 
 ## 8. Domain Strategy
 
-### 8.1. دامنه‌های alefba4.ir (Kubernetes Services)
+### 8.1. دامنه‌های alefba3.ir (Kubernetes Services)
 
 | Service    | Domain                |
 |------------|-----------------------|
-| Jira       | jira.alefba4.ir       |
-| Confluence | confluence.alefba4.ir |
-| Nextcloud  | cloud.alefba4.ir      |
-| Git        | git.alefba4.ir        |
-| Jenkins    | jenkins.alefba4.ir    |
-| Grafana    | grafana.alefba4.ir    |
+| Jira       | jira.alefba3.ir       |
+| Confluence | confluence.alefba3.ir |
+| Nextcloud  | cloud.alefba3.ir      |
+| Git        | git.alefba3.ir        |
+| Jenkins    | jenkins.alefba3.ir    |
+| Grafana    | grafana.alefba3.ir    |
 
 ### 8.2. دامنه‌های alefba2.ir (Registry & Nexus Infrastructure)
 

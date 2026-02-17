@@ -297,14 +297,17 @@ curl -u k8s-reader --upload-file metrics-server.yaml https://mn.alefba2.ir/repos
 
 ```bash
 # روی سرور هلند با اینترنت آزاد (Download Source)
-nerdctl pull registry.k8s.io/ingress-nginx/controller:v1.12.0
-nerdctl pull registry.k8s.io/ingress-nginx/kube-webhook-certgen:v20250101-8b53cabe0
+docker pull registry.k8s.io/ingress-nginx/controller:v1.10.0
+docker pull registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.0
+docker pull k8s.gcr.io/defaultbackend-amd64:1.5
 
-nerdctl tag registry.k8s.io/ingress-nginx/controller:v1.12.0 rr.alefba2.ir/ingress-nginx/controller:v1.12.0
-nerdctl tag registry.k8s.io/ingress-nginx/kube-webhook-certgen:v20250101-8b53cabe0 rr.alefba2.ir/ingress-nginx/kube-webhook-certgen:v20250101-8b53cabe0
+docker tag registry.k8s.io/ingress-nginx/controller:v1.10.0 rr.alefba2.ir/ingress-nginx/controller:v1.10.0
+docker tag registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.0 rr.alefba2.ir/ingress-nginx/kube-webhook-certgen:v1.4.0
+docker tag k8s.gcr.io/defaultbackend-amd64:1.5 rr.alefba2.ir/ingress-nginx/defaultbackend-amd64:1.5
 
-nerdctl push rr.alefba2.ir/ingress-nginx/controller:v1.12.0
-nerdctl push rr.alefba2.ir/ingress-nginx/kube-webhook-certgen:v20250101-8b53cabe0
+docker push rr.alefba2.ir/ingress-nginx/controller:v1.10.0
+docker push rr.alefba2.ir/ingress-nginx/kube-webhook-certgen:v1.4.0
+docker push rr.alefba2.ir/ingress-nginx/defaultbackend-amd64:1.5
 
 # Helm Chart
 helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx

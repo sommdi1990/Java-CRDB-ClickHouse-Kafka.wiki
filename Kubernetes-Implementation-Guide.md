@@ -549,6 +549,54 @@ sudo firewall-cmd --permanent --add-port=10252/tcp
 sudo firewall-cmd --permanent --add-port=10255/tcp
 sudo firewall-cmd --permanent --add-port=30000-32767/tcp
 sudo firewall-cmd --reload
+
+
+sudo nft flush ruleset
+
+sudo nft add table inet k8s
+sudo nft add chain inet k8s input { type filter hook input priority 0 \; policy accept \; }
+sudo nft add chain inet k8s forward { type filter hook forward priority 0 \; policy accept \; }
+sudo nft add chain inet k8s output { type filter hook output priority 0 \; policy accept \; }
+
+sudo nft add rule inet k8s input iif lo accept
+
+sudo nft add rule inet k8s input ct state established,related accept
+sudo nft add rule inet k8s forward ct state established,related accept
+sudo nft add rule inet k8s output ct state established,related accept
+
+sudo nft add rule inet k8s input tcp dport 22 accept
+
+sudo nft add rule inet k8s input tcp dport 9090 accept
+
+sudo nft add rule inet k8s input ip daddr 10.96.0.1 tcp dport 443 accept
+sudo nft add rule inet k8s output ip saddr 10.96.0.1 tcp sport 443 accept
+
+sudo nft add rule inet k8s input udp dport 53 accept
+sudo nft add rule inet k8s output udp sport 53 accept
+
+sudo nft add rule inet k8s input tcp dport 179 accept
+
+sudo nft add rule inet k8s input tcp dport 10250 accept
+
+sudo nft add rule inet k8s input tcp dport 30000-32767 accept
+sudo nft add rule inet k8s input udp dport 30000-32767 accept
+
+sudo nft add rule inet k8s input udp dport 4789 accept
+
+sudo nft add rule inet k8s input tcp dport 5473 accept
+
+sudo nft add rule inet k8s input ip saddr 192.168.10.0/24 accept
+sudo nft add rule inet k8s forward ip saddr 192.168.10.0/24 accept
+sudo nft add rule inet k8s output ip daddr 192.168.10.0/24 accept
+
+sudo nft chain inet k8s input { policy drop \; }
+sudo nft chain inet k8s forward { policy drop \; }
+sudo nft chain inet k8s output { policy accept \; }
+
+sudo nft list ruleset | sudo tee /etc/nftables.conf > /dev/null
+sudo systemctl enable nftables
+sudo systemctl restart nftables
+
 ```
 
 ### 4.2. نصب Container Runtime (containerd)
@@ -785,7 +833,7 @@ kubectl create -f custom-resources.yaml
 kubectl get pods -n calico-system
 # باید همه pods Running باشند
 
-kubectl get pods -n tigera-operator-system
+kubectl get pods -n tigera-operator
 # باید operator running باشد
 
 kubectl get nodes
@@ -824,11 +872,14 @@ helm install ingress-nginx my-nexus/ingress-nginx \
   --namespace ingress-nginx \
   --create-namespace \
   --set controller.image.registry=rr.alefba2.ir \
-  --set controller.image.repository=ingress-nginx/controller \
-  --set controller.image.tag=v1.10.1 \
-  --set controller.service.type=NodePort \
-  --set controller.service.nodePorts.http=30080 \
-  --set controller.service.nodePorts.https=30443
+  --set controller.image.image=ingress-nginx/controller \
+  --set controller.image.tag=v1.10.0 \
+  --set controller.image.digest="" \
+  --set controller.admissionWebhooks.patch.image.registry=rr.alefba2.ir \
+  --set controller.admissionWebhooks.patch.image.image=ingress-nginx/kube-webhook-certgen \
+  --set controller.admissionWebhooks.patch.image.tag=v1.4.0 \
+  --set controller.admissionWebhooks.patch.image.digest="" \
+  --set controller.service.type=NodePort
 
 # یا اگر chart در Nexus نیست، از منبع اصلی pull کنید و به Nexus push کنید
 ```
@@ -920,8 +971,9 @@ helm install prometheus my-nexus/kube-prometheus-stack \
   --set prometheus.service.nodePort=30090 \
   --set grafana.service.type=NodePort \
   --set grafana.service.nodePort=30091 \
-  --set global.imageRegistry=rr.alefba2.ir
-
+  --set global.imageRegistry=rr.alefba2.ir \
+ --set prometheus.image.registry=rr.alefba2.ir \
+ --set grafana.image.registry=rr.alefba2.ir
 # یا تنظیم image registry برای هر component
 # --set prometheus.image.registry=rr.alefba2.ir
 # --set grafana.image.registry=rr.alefba2.ir
@@ -2299,6 +2351,136 @@ max_threads: 8
 - Security را جدی بگیرید
 
 ---
+
+# Debug
+
+```bash
+#قسمت ۱: اطلاعات کلی کلاستر
+
+#این دستورات وضعیت کلی کلاستر را نشان می‌دهند.
+
+# 1.1. وضعیت عمومی کلاستر
+kubectl cluster-info
+kubectl version
+
+# 1.2. وضعیت همه nodeها
+kubectl get nodes -o wide
+kubectl describe nodes | grep -A5 Taints
+
+# 1.3. وضعیت همه podها در همه namespaceها
+kubectl get pods --all-namespaces -o wide
+
+#قسمت ۲: اطلاعات کامل Calico
+
+#این دستورات وضعیت Calico را به طور کامل نشان می‌دهند.
+
+# 2.1. وضعیت کلی Calico (از دید خودش)
+sudo calicoctl node status
+
+# 2.2. اطلاعات کامل BGP (برای یافتن mismatch)
+sudo calicoctl get bgpconfigurations -o yaml
+sudo calicoctl get bgppeers -o yaml
+sudo calicoctl get ippool -o yaml
+
+# 2.3. اطلاعات کامل nodeها از دید Calico (IP، AS Number)
+sudo calicoctl get nodes -o yaml
+
+#قسمت ۳: اطلاعات کامل podهای مشکل‌دار در calico-system
+
+#سه پاد مشکل‌دار فعلی را بررسی می‌کنیم.
+#الف) calico-node روی worker-02
+
+# 3.1. نام دقیق pod calico-node روی worker-02 را پیدا کنید
+kubectl get pods -n calico-system -o wide | grep worker-02 | grep calico-node
+
+# (خروجی این دستور را ببینید و نام پاد را در دستورات زیر جایگزین <pod-name> کنید)
+# مثال: اگر نام پاد calico-node-xxxxx بود، دستورات زیر را با آن نام اجرا کنید.
+
+# 3.2. رویدادهای مربوط به این pod
+kubectl describe pod -n calico-system <pod-name>
+
+# 3.3. لاگ کامل (و لاگ قبلی) این pod
+kubectl logs -n calico-system <pod-name>
+kubectl logs -n calico-system <pod-name> --previous
+
+# 3.4. وضعیت bird داخل کانتینر (اگر pod در حال اجراست)
+kubectl exec -n calico-system <pod-name> -- birdc show status
+kubectl exec -n calico-system <pod-name> -- birdc show protocols
+kubectl exec -n calico-system <pod-name> -- cat /var/log/calico/bird/bird.log
+
+#ب) csi-node-driver روی worker-02
+
+# 3.5. نام دقیق pod csi-node-driver روی worker-02 را پیدا کنید
+kubectl get pods -n calico-system -o wide | grep worker-02 | grep csi-node-driver
+
+# 3.6. رویدادها و لاگ‌های این pod
+kubectl describe pod -n calico-system <csi-pod-name>
+kubectl logs -n calico-system <csi-pod-name> -c calico-csi --previous
+kubectl logs -n calico-system <csi-pod-name> -c csi-node-driver-registrar --previous
+
+#قسمت ۴: اطلاعات کامل Ingress Controller
+
+# 4.1. رویدادهای Deployment و Pod
+kubectl describe deployment -n ingress-nginx ingress-nginx-controller
+kubectl describe pod -n ingress-nginx -l app.kubernetes.io/component=controller
+
+# 4.2. لاگ‌های پاد (حتی اگر در حال اجرا نیست)
+kubectl logs -n ingress-nginx -l app.kubernetes.io/component=controller --tail=100
+kubectl logs -n ingress-nginx -l app.kubernetes.io/component=controller --previous --tail=100
+
+# 4.3. وضعیت سرویس‌ها و webhook
+kubectl get svc -n ingress-nginx
+kubectl get validatingwebhookconfiguration ingress-nginx-admission -o yaml
+
+#قسمت ۵: اطلاعات سیستم‌عامل و شبکه روی خود nodeها (این دستورات را با SSH روی هر node اجرا کنید)
+#روی k8s-worker-02 (ماشین اصلی مشکل‌دار)
+
+# با دستور ssh k8s-worker-02 وارد شوید و این دستورات را اجرا کنید:
+
+# 5.1. اطلاعات سیستم‌عامل و هسته
+uname -a
+cat /etc/os-release
+
+# 5.2. وضعیت پورت‌های مورد نیاز Calico (179 برای BGP، 4789 برای VXLAN)
+sudo ss -tulpn | grep -E ':(179|4789|5473|9099)'
+
+# 5.3. لاگ‌های مربوط به bird (اگر روی سیستم نصب است) و containerd
+sudo journalctl -u containerd --since "5 minutes ago" | grep -i error
+sudo journalctl -u kubelet --since "10 minutes ago" | grep -E "Error|Fail|Crash|calico|bird"
+
+# 5.4. اطلاعات شبکه و مسیریابی
+ip addr show
+ip route show
+ping -c 3 192.168.10.151   # control-plane
+ping -c 3 192.168.10.152   # worker-01
+ping -c 3 192.168.10.154   # collab-01
+
+# 5.5. تست اتصال به رجیستری داخلی
+curl -v https://alefba2.ir/v2/
+curl -v https://rr.alefba2.ir/v2/  # باید 401 بدهد، یعنی اتصال برقرار است
+
+# روی k8s-worker-01 (برای مقایسه)
+
+# با دستور ssh k8s-worker-01 وارد شوید:
+
+# 5.6. وضعیت پورت‌ها
+sudo ss -tulpn | grep -E ':(179|4789|5473|9099)'
+
+# 5.7. لاگ‌های کوتاه kubelet و containerd
+sudo journalctl -u kubelet --since "10 minutes ago" | grep -E "Error|Fail|calico"
+sudo journalctl -u containerd --since "5 minutes ago" | grep -i error
+
+# 5.8. تست اتصال به رجیستری
+curl -v https://alefba2.ir/v2/
+
+#قسمت ۶: اطلاعات نهایی
+
+# 6.1. تمام رویدادهای namespaceهای مهم در 30 دقیقه اخیر
+kubectl get events -n calico-system --sort-by='.lastTimestamp' | tail -30
+kubectl get events -n ingress-nginx --sort-by='.lastTimestamp' | tail -20
+
+
+```
 
 <div align="center">
 
