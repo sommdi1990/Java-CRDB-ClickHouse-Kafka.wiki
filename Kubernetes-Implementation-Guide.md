@@ -1647,8 +1647,8 @@ helm install jira my-nexus/jira \
   --set persistence.size=200Gi \
   --set service.type=ClusterIP \
   --set ingress.enabled=true \
-  --set ingress.hostname=jira.alefba4.ir \
-  --set ingress.tls[0].hosts[0]=jira.alefba4.ir
+  --set ingress.hostname=jira.alefba2.ir \
+  --set ingress.tls[0].hosts[0]=jira.alefba2.ir
 
 # یا اگر chart در Nexus نیست، از منبع اصلی pull کنید و به Nexus push کنید
 ```
@@ -1685,8 +1685,8 @@ helm install confluence my-nexus/confluence \
   --set persistence.size=200Gi \
   --set service.type=ClusterIP \
   --set ingress.enabled=true \
-  --set ingress.hostname=confluence.alefba4.ir \
-  --set ingress.tls[0].hosts[0]=confluence.alefba4.ir
+  --set ingress.hostname=confluence.alefba2.ir \
+  --set ingress.tls[0].hosts[0]=confluence.alefba2.ir
 ```
 
 #### 12.3.2. بررسی Status
@@ -1720,8 +1720,8 @@ helm install nextcloud my-nexus/nextcloud \
   --set persistence.size=300Gi \
   --set service.type=ClusterIP \
   --set ingress.enabled=true \
-  --set ingress.hostname=cloud.alefba4.ir \
-  --set ingress.tls[0].hosts[0]=cloud.alefba4.ir
+  --set ingress.hostname=cloud.alefba2.ir \
+  --set ingress.tls[0].hosts[0]=cloud.alefba2.ir
 ```
 
 #### 12.4.2. بررسی Status
@@ -1740,7 +1740,7 @@ kubectl get svc -n infrastructure -l app=nextcloud
 # روی Control Plane Node (k8s-cp-01)
 helm install gitlab my-nexus/gitlab \
   --namespace infrastructure \
-  --set global.hosts.domain=git.alefba4.ir \
+  --set global.hosts.domain=git.alefba2.ir \
   --set global.imageRegistry=rr.alefba2.ir
 ```
 
